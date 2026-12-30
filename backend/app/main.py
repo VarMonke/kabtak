@@ -34,8 +34,8 @@ def stop_words(q: str) -> list[str]:
     return [w for w in words if w not in stop and len(w) > 2]
 
 
-def score_scheme(query_words: list[str], skey: str) -> int:
-    return sum(1 for w in query_words if w in skey)
+def score_scheme(query_words: list[str], match_text: str) -> int:
+    return sum(1 for w in query_words if w in match_text)
 
 
 def deadline_dict(dl: Deadline, notice: Notice, extraction: Extraction) -> dict:
@@ -94,7 +94,15 @@ def scheme_detail(key: str, db: Session = Depends(get_db)):
 def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
     words = stop_words(q)
     keys = [r[0] for r in db.query(Deadline.scheme_key).distinct()]
-    scored = sorted(((score_scheme(words, k), k) for k in keys), reverse=True)
+    # match against key + every extracted scheme name for that key —
+    # acronym keys like 'csss' must still match 'central sector'
+    names_by_key = {}
+    for k in keys:
+        names = (db.query(Extraction.scheme_name)
+                 .join(Deadline, Deadline.extraction_id == Extraction.id)
+                 .filter(Deadline.scheme_key == k).distinct().all())
+        names_by_key[k] = (k + " " + " ".join(n[0] or "" for n in names)).lower()
+    scored = sorted(((score_scheme(words, names_by_key[k]), k) for k in keys), reverse=True)
     best_score, best = scored[0] if scored else (0, None)
 
     if not best or best_score == 0:
