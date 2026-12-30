@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T12:43:27+00:00",
+  "generatedAt": "2026-12-30T12:47:56+00:00",
   "title": "Design System: KabTak",
   "extensions": {
     "colorMeta": {
@@ -561,18 +561,18 @@
       "kind": "card",
       "refersTo": "proof",
       "description": "The quoted sentence, with the answer's date picked out.",
-      "html": "<div class=\"ds-proof\"><blockquote>“…extended the last date for submission of applications… till <mark>November 15, 2026</mark>.”</blockquote><div><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg><span>Verbatim, verified</span><span>Press Information Bureau</span><a href=\"#\">Open official page <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></a></div></div>",
+      "html": "<div class=\"ds-proof\"><blockquote>“…extended the last date for submission of applications… till <mark>November 15, 2026</mark>.”</blockquote><div><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg><span>Matches the page</span><span>Press Information Bureau</span><a href=\"#\">Open official page <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></a></div></div>",
       "css": ".ds-proof{border:1px solid #e8e8e8;border-radius:10px;background:#fff;font-family:Geist,Poppins,system-ui,sans-serif;}.ds-proof blockquote{margin:0;padding:18px 20px;font-size:16px;line-height:1.6;color:#525252;}.ds-proof mark{background:none;color:#b0125b;font-weight:600;white-space:nowrap;}.ds-proof div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:11px 20px;border-top:1px solid #e8e8e8;font-size:13px;color:#6b6b6b;}.ds-proof a{margin-left:auto;color:#171717;font-weight:500;text-decoration:none;}.ds-proof a:hover{text-decoration:underline;text-underline-offset:3px;}.ds-proof a:focus-visible{outline:2px solid #0068d6;outline-offset:2px;}"
     },
     {
       "name": "Date History",
       "kind": "custom",
       "description": "Oldest first. Replaced dates are struck; the current one is a solid Rani dot.",
-      "html": "<ol class=\"ds-steps\"><li><i></i><s>31 Oct 2026</s><span>Moved 31 days later, then replaced</span></li><li class=\"ds-now\"><i></i><b>15 Nov 2026</b><span>Moved 15 days later, current last date</span></li></ol>",
+      "html": "<ol class=\"ds-steps\"><li><i></i><s>31 Oct 2026</s><span>Extended by 31 days</span></li><li class=\"ds-now\"><i></i><b>15 Nov 2026</b><span>Extended by 15 days (current)</span></li></ol>",
       "css": ".ds-steps{list-style:none;margin:0;padding:0;font-size:14px;color:#6b6b6b;font-family:Geist,Poppins,system-ui,sans-serif;}.ds-steps li{position:relative;display:grid;grid-template-columns:8px 124px 1fr;gap:0 14px;align-items:center;padding:8px 0;}.ds-steps li:not(:last-child)::after{content:'';position:absolute;left:3.5px;top:calc(50% + 9px);height:calc(100% - 18px);width:1px;background:#d4d4d4;}.ds-steps i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #6b6b6b;}.ds-now i{background:#b0125b;box-shadow:none;}.ds-now b{color:#171717;font-weight:600;}"
     },
     {
-      "name": "Ledger Row",
+      "name": "Scheme Row",
       "kind": "custom",
       "refersTo": "ledger-row",
       "description": "One scheme on record; pressing it asks about that scheme.",
@@ -648,6 +648,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "7ba08a595c90478dab358322d551606a750ec65dadef488cf2467f9d41af0e5a"
+    "digest": "56322222a42cc28680131411be73de192d3578af24b0ae5ac522a674c05b4fa6"
   }
 }

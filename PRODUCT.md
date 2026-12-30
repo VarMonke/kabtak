@@ -30,7 +30,7 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 ## Operating Context
 
-- One page: ask a question, read one answer, open the official page to confirm. Below it, the Ledger lists every scheme on record.
+- One page: ask a question, read one answer, open the official page to confirm. Below it, a list shows every scheme on record.
 - People ask in English or in Hinglish typed in English letters ("csss form kab tak bhar sakte hain").
 - Answers can be sent on over WhatsApp. A shared message carries the date it was seen and a link back, because forwards outlive the dates in them.
 - Users are told to confirm on the official portal before acting. KabTak does not take applications.
@@ -40,19 +40,19 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 **An answer can contain:** open or closed status, the last date, days left or days since closing, the scheme name, the quoted official line, a link to the source page, when it was last checked, the replaced dates with links, other dates for the same scheme, and the eligibility phrases that matched the user's situation.
 
-**When nothing matches,** KabTak says no checked notice covers the question and lists the schemes it does hold. It never guesses.
+**When nothing matches,** KabTak says it does not have that one yet and lists the schemes it does have. It never guesses.
 
 **Kinds of date:** student last date, institute verification, L2 verification, renewal last date, in force from. These are different deadlines and must not be presented as one another.
 
-**Coverage today:** scholarship notices from the National Scholarship Portal (NSP) and Press Information Bureau (PIB) releases, covering a handful of schemes. Broader notices such as eGazette are planned, not available. The interface must not imply wider coverage than the Ledger holds.
+**Coverage today:** scholarship notices from the National Scholarship Portal (NSP) and Press Information Bureau (PIB) releases, covering a handful of schemes. Broader notices such as eGazette are planned, not available. The interface must not imply wider coverage than the scheme list holds.
 
-**Technical:** a FastAPI service with SQLite (Postgres through `DATABASE_URL`). It serves one vanilla HTML/CSS/JS file, `backend/app/static/index.html`, with no build step. An empty database refills itself on first boot, so the Ledger can be briefly empty.
+**Technical:** a FastAPI service with SQLite (Postgres through `DATABASE_URL`). It serves one vanilla HTML/CSS/JS file, `backend/app/static/index.html`, with no build step. An empty database refills itself on first boot, so the scheme list can be briefly empty.
 
 **Languages:** the interface is in English and Hindi, and remembers the choice. Scheme names and official lines stay as published. Questions must contain English letters or numbers: a question written only in Hindi script is not understood yet, and the page says so. The Hindi wording has not been reviewed by a fluent reader.
 
 **Links:** each question has its own address (`/?q=...`), so an answer can be shared or refreshed.
 
-**Terms:** "the Ledger" (schemes on record), "the exact line" (the quoted official sentence), "what it replaced" (the chain of earlier dates), "checked" (when the source was last read).
+**Terms:** "Schemes we track" (the scheme list, `ledger` in the code), "What the notice says" (the quoted official sentence), "Date changes" (the current date and the ones before it).
 
 **Undecided:** languages beyond English and Hindi; any life after the hackathon.
 
@@ -60,7 +60,7 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 - Name: KabTak, paired with कब तक?. "Manthan" was the Round 1 working name and is retired.
 - Line used in the pitch and deck: "You do the hard part. We do the boring part."
-- Voice in the product: plain, short, and open about what it does not know.
+- Voice in the product: the way a helpful senior would text you. Short everyday words, "we" for the team, and open about what is missing. No em dashes, slogans, paired contrasts ("not X, but Y") or grand names for ordinary things.
 
 ## Evidence on Hand
 

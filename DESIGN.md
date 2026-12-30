@@ -192,8 +192,8 @@ One family does everything, ranked by size and weight. Both fonts are served fro
 - **Message** (600, 20px, 1.3): the no-match heading.
 - **Reading** (400, 16px, 1.6): the official line and the search field. The scheme name uses this size at 500.
 - **Body** (400, 15px, 1.55): supporting sentences. The KabTak wordmark uses this size at 600.
-- **Label** (500, 14px, 20px line): section headings, status and buttons. Ledger rows and the date history use this size at 400.
-- **Small** (400, 13px): source details, examples, secondary Ledger text and the footer.
+- **Label** (500, 14px, 20px line): section headings, status and buttons. Scheme rows and the date history use this size at 400.
+- **Small** (400, 13px): source details, examples, secondary scheme list text and the footer.
 - **Key hint** (400, 12px): the `/` shortcut mark only.
 
 ### Named Rules
@@ -205,13 +205,13 @@ One family does everything, ranked by size and weight. Both fonts are served fro
 
 ## Layout
 
-One centred column, 688px wide including 24px side padding. A 56px top bar holds the wordmark, the origin note and the language switch.
+One centred column, 688px wide including 24px side padding. A 56px top bar holds the wordmark, the event note and the language switch.
 
-Before a question, the page shows the intro with the kolam beside it, the search field, example questions and the Ledger. After a question, the intro and examples leave and the answer takes their place, 40px below the field.
+Before a question, the page shows the intro with the kolam beside it, the search field, example questions and the scheme list. After a question, the intro and examples leave and the answer takes their place, 40px below the field.
 
-Parts of an answer sit 32px apart, and the Ledger 64px below. Groups are held together by space and thin lines, not boxes.
+Parts of an answer sit 32px apart, and the scheme list 64px below. Groups are held together by space and thin lines, not boxes.
 
-There is one breakpoint, at 600px. Below it, side padding drops to 16px, the kolam moves above the intro and leaves the answer, notes in the date history move under their dates, and the origin note and key hint are hidden. The page holds without sideways scrolling down to 320px.
+There is one breakpoint, at 600px. Below it, side padding drops to 16px, the kolam moves above the intro and leaves the answer, notes in the date history move under their dates, and the event note and key hint are hidden. The page holds without sideways scrolling down to 320px.
 
 ## Elevation & Depth
 
@@ -225,7 +225,7 @@ Flat. Thin lines do the separating.
 
 ## Shapes
 
-Corners are gently rounded: 10px on the search field and the official line, 6px on buttons, examples and Ledger rows, 4px on the key hint. Borders are 1px.
+Corners are gently rounded: 10px on the search field and the official line, 6px on buttons, examples and Scheme rows, 4px on the key hint. Borders are 1px.
 
 The dot and the line are the shared form. A kolam is a grid of dots with looping lines around them. A status is an 8px dot. A date history is dots joined by a line.
 
@@ -258,11 +258,11 @@ The quoted sentence in a bordered block, in Text Secondary, with the answer's da
 ### Date History (signature)
 Dates run downward, oldest first, joined by a line. Replaced dates are hollow dots and struck text. The current date is a solid Rani dot at 600. Each row says how many days the date moved and links to its own notice.
 
-### The Ledger
+### Scheme List
 A ruled list of every scheme, open ones first. Each row has a status dot, the scheme name, the date and the time left or passed. A date that is not the student last date says what it is. The whole row is a button, and choosing one moves focus to the answer.
 
 ### Loading, Empty and Error
-Three grey bars appear only if an answer takes longer than 0.2 seconds. No match says so plainly and points to the Ledger. Errors are one line of Closed Red text that says what to do next. All of them are announced to screen readers.
+Three grey bars appear only if an answer takes longer than 0.2 seconds. No match says so plainly and points to the scheme list. Errors are one line of Closed Red text that says what to do next. All of them are announced to screen readers.
 
 ### Motion
 An answer rises 4px as it fades in, over 0.18 seconds. Hover changes take 0.15 seconds. The kolam is the only drawn animation. All of it stops when the device asks for reduced motion.
