@@ -101,7 +101,12 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
         names = (db.query(Extraction.scheme_name)
                  .join(Deadline, Deadline.extraction_id == Extraction.id)
                  .filter(Deadline.scheme_key == k).distinct().all())
-        names_by_key[k] = (k + " " + " ".join(n[0] or "" for n in names)).lower()
+        titles = (db.query(Notice.title)
+                  .join(Extraction, Extraction.notice_id == Notice.id)
+                  .join(Deadline, Deadline.extraction_id == Extraction.id)
+                  .filter(Deadline.scheme_key == k).distinct().all())
+        names_by_key[k] = (k + " " + " ".join(n[0] or "" for n in names)
+                           + " " + " ".join(t[0] or "" for t in titles)).lower()
     scored = sorted(((score_scheme(words, names_by_key[k]), k) for k in keys), reverse=True)
     best_score, best = scored[0] if scored else (0, None)
 
