@@ -211,7 +211,9 @@ Before a question, the page shows the intro with the kolam beside it, the search
 
 Parts of an answer sit 32px apart, and the scheme list 64px below. Groups are held together by space and thin lines, not boxes.
 
-There is one breakpoint, at 600px. Below it, side padding drops to 16px, the kolam moves above the intro and leaves the answer, notes in the date history move under their dates, and the event note and key hint are hidden. The page holds without sideways scrolling down to 320px.
+On screens wider than 600px, the start page fits the window without scrolling when the list is short, down to 640px tall. Its spacing and kolam shrink as the window gets shorter, and below 700px the border strip is left out.
+
+There is one width breakpoint, at 600px. Below it, side padding drops to 16px, the kolam moves above the intro and leaves the answer, notes in the date history move under their dates, and the event note and key hint are hidden. The page holds without sideways scrolling down to 320px.
 
 ## Elevation & Depth
 
@@ -248,9 +250,9 @@ The wordmark returns to the start. Every question has its own address, so back, 
 
 ### The Kolam (signature)
 A diamond of 25 dots with looping lines, 1.5 units thick on a 184-unit canvas.
-- **Intro:** 168px, drawn once in 1.2 seconds as the page opens. 88px on phones.
+- **Intro:** 120px to 168px depending on window height, drawn once in 1.2 seconds as the page opens. 88px on phones.
 - **Answer:** 116px. Full colour while the scheme is open, faded to Line Strong once it has closed. It is decoration, so the words beside it always say the same thing.
-- **Border:** a 48px repeating strip along the foot of the page.
+- **Border:** a 48px repeating strip along the foot of the page, left out of the start page on windows under 700px tall.
 
 ### The Official Line (signature)
 The quoted sentence in a bordered block, in Text Secondary, with the answer's date picked out in Rani at 600. A thin line divides it from the check mark, source, time checked and official link. If the date's wording is not found in the sentence, nothing is picked out.

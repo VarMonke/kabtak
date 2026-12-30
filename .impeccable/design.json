@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T12:52:32+00:00",
+  "generatedAt": "2026-12-30T13:01:43+00:00",
   "title": "Design System: KabTak",
   "extensions": {
     "colorMeta": {
@@ -648,6 +648,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "5beba87c50a76741cbe258448696e454e5f60e65a046a9105d5098ffab985504"
+    "digest": "f6c62a57609d117a08da15c17733324ccd88c2a911396460fb70932f691279b7"
   }
 }
