@@ -6,8 +6,21 @@
 <title>KabTak कब तक?</title>
 <meta name="description" content="Find the current last date for a scholarship, any earlier dates it replaced, and the line from the official notice.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
+<script>
+  // runs before first paint so a saved theme never flashes. no saved theme: follow the device
+  const deviceDark = matchMedia('(prefers-color-scheme: dark)');
+  function applyTheme() {
+    let t; try { t = localStorage.theme; } catch {}
+    if (t !== 'light' && t !== 'dark') t = deviceDark.matches ? 'dark' : 'light';
+    setTheme(t);
+  }
+  function setTheme(t) {
+    document.documentElement.dataset.theme = t;
+    document.querySelector('meta[name=theme-color]').content = t === 'dark' ? '#0c0c0c' : '#ffffff';
+  }
+  applyTheme();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171717'/%3E%3Cpath d='M16 7v12' stroke='%23858585' stroke-width='2'/%3E%3Ccircle cx='16' cy='7.5' r='2.5' fill='%23858585'/%3E%3Ccircle cx='16' cy='22' r='5' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -17,21 +30,20 @@
   @font-face { font-family: "Poppins"; font-weight: 500 600; font-display: swap; src: url("/fonts/poppins-devanagari-600.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC; }
 
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
     --bg: #ffffff; --raised: #ffffff; --hover: #f5f5f5; --line: #e8e8e8; --line-strong: #d4d4d4;
     --text: #171717; --text-2: #525252; --text-3: #6b6b6b;
     --open: #18794e; --soon: #8f5600; --closed: #c02a2f; --focus: #0068d6;
     --accent: #b0125b; --fill: #b0125b; --fill-hover: #8f0c49;
     --lift: 0 1px 2px rgba(0,0,0,.05), 0 4px 12px rgba(0,0,0,.04);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0c0c0c; --raised: #141414; --hover: #1a1a1a; --line: #262626; --line-strong: #3a3a3a;
-      --text: #ededed; --text-2: #a8a8a8; --text-3: #8f8f8f;
-      --open: #4cc38a; --soon: #f0a83c; --closed: #ff7b80; --focus: #52a8ff;
-      --accent: #f27bb0; --fill: #bd1a68; --fill-hover: #d02a7a;
-      --lift: 0 1px 2px rgba(0,0,0,.4);
-    }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --bg: #0c0c0c; --raised: #141414; --hover: #1a1a1a; --line: #262626; --line-strong: #3a3a3a;
+    --text: #ededed; --text-2: #a8a8a8; --text-3: #8f8f8f;
+    --open: #4cc38a; --soon: #f0a83c; --closed: #ff7b80; --focus: #52a8ff;
+    --accent: #f27bb0; --fill: #bd1a68; --fill-hover: #d02a7a;
+    --lift: 0 1px 2px rgba(0,0,0,.4);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -59,9 +71,11 @@
   h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
   h1 a { display: block; padding: 6px 0; color: var(--text); text-decoration: none; }
   h1 span { color: var(--accent); font-weight: 600; margin-left: 7px; }
-  .top .end { display: flex; align-items: center; gap: 20px; }
+  .top .end { display: flex; align-items: center; gap: 8px; }
+  .est { margin-right: 12px; }
   .lang { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text); transition: background-color .15s; }
   .lang:hover { background: var(--hover); }
+  .theme { display: grid; place-items: center; width: 32px; padding: 0; }
 
   main.col { flex: 1; padding-top: 80px; }
   .asked main.col { padding-top: 32px; }
@@ -195,7 +209,7 @@
 <header class="top">
   <div class="col">
     <h1><a href="/" id="home">KabTak<span lang="hi">कब तक?</span></a></h1>
-    <div class="end"><span class="est">Made for CodeSolstice 2026</span><button type="button" class="lang" id="lang" lang="hi">हिन्दी</button></div>
+    <div class="end"><span class="est">Made for CodeSolstice 2026</span><button type="button" class="lang" id="lang" lang="hi">हिन्दी</button><button type="button" class="lang theme" id="theme" aria-label="Switch to dark theme"></button></div>
   </div>
 </header>
 
@@ -242,6 +256,8 @@ const out = $('out'), q = $('q'), go = $('go'), say = $('say'), ledger = $('sche
 const icon = d => '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="' + d + '"/></svg>';
 const ICON_OUT = icon('M5 11 11 5M6 5h5v5');
 const ICON_CHECK = icon('m3.5 8.5 3 3 6-7');
+const ICON_MOON = icon('M13.5 9.5A5.75 5.75 0 0 1 6.5 2.5a5.75 5.75 0 1 0 7 7z');
+const ICON_SUN = icon('M10.75 8a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 0 1 5.5 0M8 1.5v1M8 13.5v1M1.5 8h1M13.5 8h1M3.4 3.4l.7.7M11.9 11.9l.7.7M3.4 12.6l.7-.7M11.9 4.1l.7-.7');
 const ICON_CHAT = icon('M3 13l.8-2.6A5.5 5.5 0 1 1 5.7 12.3z');
 
 const plural = n => Math.abs(n) + ' day' + (Math.abs(n) === 1 ? '' : 's');
@@ -250,6 +266,7 @@ const EN = {
   months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   short: m => m.slice(0, 3),
   question: 'Your question', placeholder: 'Is the Central Sector Scholarship still open?', go: 'Ask',
+  toDark: 'Switch to dark theme', toLight: 'Switch to light theme',
   ask1: 'When is the last date?',
   ask2: "Type a scholarship name or describe your situation. You'll see the current last date, any earlier dates it replaced, and the line from the official notice.",
   ledger: 'Schemes we track', reading: 'Loading schemes…', empty: 'No schemes added yet.',
@@ -276,6 +293,7 @@ const HI = {
   months: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
   short: m => m,
   question: 'आपका सवाल', placeholder: 'nmmss ki last date kab tak hai', go: 'पूछें',
+  toDark: 'डार्क थीम चालू करें', toLight: 'लाइट थीम चालू करें',
   ask1: 'अंतिम तिथि कब तक है?',
   ask2: 'छात्रवृत्ति का नाम लिखें या अपनी स्थिति बताएँ। आपको मौजूदा अंतिम तिथि, पहले की तारीखें और आधिकारिक सूचना की पंक्ति दिखेगी।',
   ledger: 'हमारे पास ये योजनाएँ हैं', reading: 'योजनाएँ लोड हो रही हैं…', empty: 'अभी कोई योजना नहीं जोड़ी गई है।',
@@ -342,12 +360,24 @@ addEventListener('popstate', fromUrl);
 $('lang').addEventListener('click', () => {
   setLang(L === EN ? HI : EN); try { localStorage.lang = L.code; } catch {}
 });
+const isDark = () => document.documentElement.dataset.theme === 'dark';
+function paintTheme() {
+  const b = $('theme'), label = isDark() ? L.toLight : L.toDark;
+  b.innerHTML = isDark() ? ICON_SUN : ICON_MOON; b.title = label; b.setAttribute('aria-label', label);
+}
+$('theme').addEventListener('click', () => {
+  const t = isDark() ? 'light' : 'dark';
+  // back to the device's own setting: forget the choice and follow the device again
+  try { if ((t === 'dark') === deviceDark.matches) localStorage.removeItem('theme'); else localStorage.theme = t; } catch {}
+  setTheme(t); paintTheme();
+});
+deviceDark.addEventListener('change', () => { applyTheme(); paintTheme(); });
 function setLang(l) {
   L = l; document.documentElement.lang = l.code;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L[e.dataset.t]; });
   q.placeholder = L.placeholder; q.setAttribute('aria-label', L.question);
   $('lang').textContent = l === EN ? 'हिन्दी' : 'English'; $('lang').lang = l === EN ? 'hi' : 'en';
-  paintOut(); paintLedger();
+  paintOut(); paintLedger(); paintTheme();
 }
 addEventListener('keydown', e => {
   if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); }
@@ -469,6 +499,7 @@ function paintLedger() {
     '<span class="when">' + fmtShort(main.date) + '<small>' + L.brief(main.days_left) + '</small></span></button></li>').join('') + '</ul>';
 }
 
+paintTheme();
 try { if (localStorage.lang === 'hi') setLang(HI); } catch {}
 loadSchemes();
 if (location.search) fromUrl(); else if (matchMedia('(pointer: fine)').matches) q.focus();

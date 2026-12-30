@@ -149,7 +149,7 @@ It is not an AI chatbot, so there are no bubbles, sparkles or typing effects. It
 - Neutral greys and one accent, rani pink
 - Dots and thin lines shared by the kolam, the status marks and the date history
 - English and Hindi as equals
-- Light and dark, following the device
+- Light and dark themes, starting from the device setting
 
 ## Colors
 
@@ -205,7 +205,7 @@ One family does everything, ranked by size and weight. Both fonts are served fro
 
 ## Layout
 
-One centred column, 688px wide including 24px side padding. A 56px top bar holds the wordmark, the event note and the language switch.
+One centred column, 688px wide including 24px side padding. A 56px top bar holds the wordmark, the event note, the language switch and the theme button.
 
 Before a question, the page shows the intro with the kolam beside it, the search field, example questions and the scheme list. After a question, the intro and examples leave and the answer takes their place, 40px below the field.
 
@@ -234,7 +234,7 @@ The dot and the line are the shared form. A kolam is a grid of dots with looping
 ### Buttons
 Small and exact.
 - **Ask:** Rani fill, white text, 36px tall, 6px corners, inside the search field. Hover deepens the fill. While an answer loads it drops to half opacity with a wait cursor and keeps keyboard focus.
-- **Quiet** (share, language): 1px border, no fill; hover fills with Hover. The language switch is 32px tall and always shows the other language's name in its own script.
+- **Quiet** (share, language, theme): 1px border, no fill; hover fills with Hover. The language switch is 32px tall and always shows the other language's name in its own script. The theme button is a 32px square showing the theme it switches to: a moon in light, a sun in dark. A choice is remembered. Switching back to the device's own theme makes the page follow the device again.
 - **Focus:** a 2px Focus Blue ring, 2px clear of the control.
 
 ### Chips

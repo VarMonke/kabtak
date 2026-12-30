@@ -35,7 +35,7 @@ There is no AI involved when someone asks a question. That part is a database se
 - *"Did the NMMSS date move again?"* Closed on Nov 15. It also shows Sep 30 and Oct 31, each linked to its PIB release.
 - *"csss form kab tak bhar sakte hain"* Hinglish works too. Hindi script doesn't yet.
 
-You can switch the page to Hindi, share an answer on WhatsApp, or copy its link (`/?q=...`).
+You can switch the page to Hindi or a dark theme, share an answer on WhatsApp, or copy its link (`/?q=...`).
 
 ## Stack
 

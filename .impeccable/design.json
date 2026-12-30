@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T12:47:56+00:00",
+  "generatedAt": "2026-12-30T12:52:32+00:00",
   "title": "Design System: KabTak",
   "extensions": {
     "colorMeta": {
@@ -588,7 +588,7 @@
       "Neutral greys and one accent, rani pink",
       "Dots and thin lines shared by the kolam, the status marks and the date history",
       "English and Hindi as equals",
-      "Light and dark, following the device"
+      "Light and dark themes, starting from the device setting"
     ],
     "rules": [
       {
@@ -648,6 +648,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "56322222a42cc28680131411be73de192d3578af24b0ae5ac522a674c05b4fa6"
+    "digest": "5beba87c50a76741cbe258448696e454e5f60e65a046a9105d5098ffab985504"
   }
 }
