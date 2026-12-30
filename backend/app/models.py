@@ -1,6 +1,7 @@
 """Core tables. Design rule from the pitch: plain code decides what you see —
 every extracted fact must trace back to a verbatim line in a stored snapshot."""
 import hashlib
+import re
 from datetime import datetime, date
 
 from sqlalchemy import (Column, Integer, String, Text, DateTime, Date, Boolean,
@@ -40,7 +41,10 @@ class Notice(Base):
 
     @staticmethod
     def hash_text(t: str) -> str:
-        return hashlib.sha256(t.encode("utf-8")).hexdigest()
+        # whitespace-insensitive: stripping inline artifacts (visitor counters etc.)
+        # must not make identical content look like a new version
+        norm = re.sub(r"\s+", " ", t).strip()
+        return hashlib.sha256(norm.encode("utf-8")).hexdigest()
 
 
 class Extraction(Base):

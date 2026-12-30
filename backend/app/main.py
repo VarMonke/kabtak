@@ -154,7 +154,8 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
             "source": notice.source.key,
             "last_checked": notice.last_checked_at.isoformat(),
             "replaced": [{"date": r["date"], "verbatim": r.get("verbatim"),
-                          "source_url": r.get("source_url")} for r in reversed(replaced)],
+                          "source_url": r.get("source_url")}
+                         for r in reversed(replaced) if r["date"] != primary.date_value.isoformat()],
             "other_deadlines": [
                 {"kind": d.kind, "date": d.date_value.isoformat(),
                  "days_left": (d.date_value - today).days}

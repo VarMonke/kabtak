@@ -11,6 +11,7 @@ from html import unescape
 from pathlib import Path
 
 import httpx
+from tenacity import retry, stop_after_attempt, wait_fixed
 from sqlalchemy.orm import Session
 
 from ..models import Notice, Source
@@ -54,6 +55,9 @@ def parse_release(html: str) -> dict | None:
     text = re.sub(r"<[^>]+>", " ", text)
     text = unescape(text)
     text = re.sub(r"[ \t]+", " ", text)
+    # the visitor counter increments on every view — strip it or every fetch
+    # looks like a content change and spawns a bogus new notice version
+    text = re.sub(r"Visitor Counter\s*:\s*\d+", "", text)
     text = re.sub(r"\n\s*\n+", "\n\n", text).strip()
 
     return {"title": title, "posted": posted, "text": text}
@@ -85,6 +89,7 @@ def store_release(db: Session, prid: int, html: str, parsed: dict, snap: Path) -
     return n, True
 
 
+@retry(stop=stop_after_attempt(3), wait=wait_fixed(2))
 def fetch_release(db: Session, prid: int, client: httpx.Client) -> tuple[bool, str]:
     r = client.get(BASE.format(prid=prid))
     if r.status_code != 200:
