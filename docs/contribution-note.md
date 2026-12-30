@@ -17,6 +17,7 @@ by Devin in pair-programming sessions with the team:
 - The extraction pipeline: Gemini-backed proposal extraction, verbatim verification, supersession
   linking — iterated against real government notices
 - Deployment: VPS provisioning, systemd service, self-healing bootstrap
+- Persona/eligibility matching: natural-language situation queries matched to verbatim-verified eligibility phrases
 - This contribution note's skeleton and the demo video script structure
 
 **Gemini 3.5 Flash-Lite (Google) — inside the product itself.** Used at runtime for exactly one

@@ -25,13 +25,22 @@ scholarships.gov.in, the institute and L2 verification dates, when we last check
 straight to the official notice."**
 - Click the source link to prove it's real. Come back.
 
-## 1:50–2:50 — live demo part 2: the money query
+## 1:50–2:20 — live demo part 2: the money query
 - Type: "did the NMMSS date move again"
 **"Closed — November 15th. But here's what no portal shows you: the chain. It replaced October
 31st, which replaced September 30th. Every step has its own verbatim proof from its own Press
 Information Bureau release — three different official pages, reconciled into one timeline.
 Click any proof line, you're on the ministry's own press release."**
 - Click one of the replaced-date source links, show the PIB page, come back.
+
+## 2:20–2:50 — live demo part 3: ask like a human
+- Type: "i'm in grade 11 and can't pay my fees"
+**"No scheme names, no jargon — just a kid describing their situation. KabTak matches it to
+NMMSS because the eligibility was extracted the same way the dates were: copied verbatim from
+the ministry's own words. Look — 'why this matches you': meritorious students from economically
+weaker sections. Even the match-making is evidence."**
+- Optional contrast: type "i'm an arts student, anything for me" — the index honestly says it
+  doesn't know. **"A system that admits what it doesn't know. That's the whole point."**
 
 ## 2:50–3:50 — the code walkthrough (screen-share the repo in editor)
 Walk these files in order, one sentence each:
