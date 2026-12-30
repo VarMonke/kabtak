@@ -134,7 +134,10 @@ async function ask() {
     const data = await r.json();
     out.innerHTML = data.answer ? renderAnswer(data.answer) :
       '<div class="card nope">no checked notice covers that yet.<br><small>(' +
-      (data.reason || '') + ' — the index only answers from verified sources)</small></div>';
+      (data.reason || '') + ' — the index only answers from verified sources)' +
+      (data.known_schemes && data.known_schemes.length
+        ? '<br><br>the index currently knows: ' + data.known_schemes.join(' · ') : '') +
+      '</small></div>';
   } catch (e) {
     out.innerHTML = '<div class="err">something broke: ' + e.message + '</div>';
   }

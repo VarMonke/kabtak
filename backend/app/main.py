@@ -111,8 +111,12 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
     best_score, best = scored[0] if scored else (0, None)
 
     if not best or best_score == 0:
+        known = sorted({(db.query(Extraction.scheme_name)
+                         .join(Deadline, Deadline.extraction_id == Extraction.id)
+                         .filter(Deadline.scheme_key == k).first() or [None])[0] or k
+                        for k in keys if k != "unknown"})
         return {"answer": None, "reason": "no matching scheme in checked notices",
-                "checked_schemes": len(keys)}
+                "checked_schemes": len(keys), "known_schemes": known}
 
     current = (db.query(Deadline)
                .filter_by(scheme_key=best, is_current=True)
