@@ -1,0 +1,666 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T13:11:04+00:00",
+  "title": "Design System: KabTak",
+  "extensions": {
+    "colorMeta": {
+      "rani": {
+        "role": "primary",
+        "displayName": "Rani",
+        "canonical": "#b0125b",
+        "tonalRamp": [
+          "#1d0009",
+          "#4a0022",
+          "#7c013d",
+          "#ae145a",
+          "#d6437b",
+          "#f8719e",
+          "#ffafc5",
+          "#ffe8ed"
+        ]
+      },
+      "rani-deep": {
+        "role": "primary",
+        "displayName": "Rani Deep",
+        "canonical": "#8f0c49",
+        "tonalRamp": [
+          "#1e000a",
+          "#4a0022",
+          "#7a093d",
+          "#a52b5c",
+          "#cc507c",
+          "#ee7a9f",
+          "#feafc5",
+          "#ffe8ed"
+        ]
+      },
+      "open-green": {
+        "role": "secondary",
+        "displayName": "Open Green",
+        "canonical": "#18794e",
+        "tonalRamp": [
+          "#000f06",
+          "#012e1a",
+          "#005030",
+          "#117349",
+          "#3e9669",
+          "#6cb88e",
+          "#9fd9b7",
+          "#d7f8e4"
+        ]
+      },
+      "soon-amber": {
+        "role": "secondary",
+        "displayName": "Soon Amber",
+        "canonical": "#8f5600",
+        "tonalRamp": [
+          "#140800",
+          "#371e00",
+          "#5f3700",
+          "#8a5301",
+          "#ae7430",
+          "#cf985e",
+          "#ecc093",
+          "#feebd8"
+        ]
+      },
+      "closed-red": {
+        "role": "secondary",
+        "displayName": "Closed Red",
+        "canonical": "#c02a2f",
+        "tonalRamp": [
+          "#1f0001",
+          "#4d0006",
+          "#800011",
+          "#b21b25",
+          "#db4847",
+          "#fc756f",
+          "#feb3ac",
+          "#ffe9e6"
+        ]
+      },
+      "focus-blue": {
+        "role": "tertiary",
+        "displayName": "Focus Blue",
+        "canonical": "#0068d6",
+        "tonalRamp": [
+          "#000a21",
+          "#002350",
+          "#003f86",
+          "#005dc0",
+          "#297fee",
+          "#66a6fe",
+          "#a7ccff",
+          "#e5effe"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Hover",
+        "canonical": "#f5f5f5",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#e8e8e8",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#d4d4d4",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Text",
+        "canonical": "#171717",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "text-secondary": {
+        "role": "neutral",
+        "displayName": "Text Secondary",
+        "canonical": "#404040",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Text Muted",
+        "canonical": "#595959",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "rani-dark": {
+        "role": "primary",
+        "displayName": "Rani Dark",
+        "canonical": "#f27bb0",
+        "tonalRamp": [
+          "#1d000d",
+          "#480029",
+          "#751347",
+          "#9f3168",
+          "#c65589",
+          "#e77eac",
+          "#feadce",
+          "#fee8f0"
+        ]
+      },
+      "rani-fill-dark": {
+        "role": "primary",
+        "displayName": "Rani Fill Dark",
+        "canonical": "#bd1a68",
+        "tonalRamp": [
+          "#1d000a",
+          "#490024",
+          "#7b0240",
+          "#b0055e",
+          "#d93e7f",
+          "#fa6ea2",
+          "#ffaec7",
+          "#fee8ee"
+        ]
+      },
+      "rani-fill-hover-dark": {
+        "role": "primary",
+        "displayName": "Rani Fill Hover Dark",
+        "canonical": "#d02a7a",
+        "tonalRamp": [
+          "#1d000b",
+          "#490125",
+          "#7a0143",
+          "#b00262",
+          "#da3983",
+          "#fc6ba6",
+          "#feaeca",
+          "#ffe7ee"
+        ]
+      },
+      "open-green-dark": {
+        "role": "secondary",
+        "displayName": "Open Green Dark",
+        "canonical": "#4cc38a",
+        "tonalRamp": [
+          "#000f06",
+          "#002e1a",
+          "#034f31",
+          "#017449",
+          "#149a64",
+          "#57bc8a",
+          "#92dcb3",
+          "#d0fae2"
+        ]
+      },
+      "soon-amber-dark": {
+        "role": "secondary",
+        "displayName": "Soon Amber Dark",
+        "canonical": "#f0a83c",
+        "tonalRamp": [
+          "#130900",
+          "#352001",
+          "#5b3a02",
+          "#845604",
+          "#b07407",
+          "#d6973b",
+          "#f1bf7e",
+          "#ffebd3"
+        ]
+      },
+      "closed-red-dark": {
+        "role": "secondary",
+        "displayName": "Closed Red Dark",
+        "canonical": "#ff7b80",
+        "tonalRamp": [
+          "#1f0003",
+          "#4c000e",
+          "#7d0c20",
+          "#a92d3a",
+          "#d0535a",
+          "#f17d80",
+          "#feb2b2",
+          "#ffe8e8"
+        ]
+      },
+      "focus-blue-dark": {
+        "role": "tertiary",
+        "displayName": "Focus Blue Dark",
+        "canonical": "#52a8ff",
+        "tonalRamp": [
+          "#000b1d",
+          "#012648",
+          "#014379",
+          "#0263ae",
+          "#2e85d8",
+          "#5faaf7",
+          "#a1cefe",
+          "#e4f0fe"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Ground Dark",
+        "canonical": "#0c0c0c",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "raised-dark": {
+        "role": "neutral",
+        "displayName": "Raised Dark",
+        "canonical": "#141414",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "hover-dark": {
+        "role": "neutral",
+        "displayName": "Hover Dark",
+        "canonical": "#1a1a1a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Line Dark",
+        "canonical": "#262626",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Line Strong Dark",
+        "canonical": "#3a3a3a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "Text Dark",
+        "canonical": "#ededed",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "text-secondary-dark": {
+        "role": "neutral",
+        "displayName": "Text Secondary Dark",
+        "canonical": "#c2c2c2",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "text-muted-dark": {
+        "role": "neutral",
+        "displayName": "Text Muted Dark",
+        "canonical": "#a3a3a3",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "date": {
+        "displayName": "Date",
+        "purpose": "The answer. One per page."
+      },
+      "date-narrow": {
+        "displayName": "Date-Narrow",
+        "purpose": "The answer date on phones."
+      },
+      "intro": {
+        "displayName": "Intro",
+        "purpose": "Opening line before a question."
+      },
+      "intro-narrow": {
+        "displayName": "Intro-Narrow",
+        "purpose": "Opening line on phones."
+      },
+      "message": {
+        "displayName": "Message",
+        "purpose": "The no-match heading."
+      },
+      "reading": {
+        "displayName": "Reading",
+        "purpose": "The official line and the search field."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Supporting sentences."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section headings, status and buttons."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Source details, examples and footer."
+      },
+      "key-hint": {
+        "displayName": "Key-Hint",
+        "purpose": "The / shortcut mark."
+      }
+    },
+    "shadows": [
+      {
+        "name": "field-lift",
+        "value": "0 1px 2px rgba(0,0,0,.05), 0 4px 12px rgba(0,0,0,.04)",
+        "purpose": "The search field only."
+      },
+      {
+        "name": "field-lift-dark",
+        "value": "0 1px 2px rgba(0,0,0,.4)",
+        "purpose": "The search field in dark mode."
+      }
+    ],
+    "motion": [
+      {
+        "name": "arrive",
+        "value": "180ms ease-out",
+        "purpose": "An answer fading in with a 4px rise."
+      },
+      {
+        "name": "hover",
+        "value": "150ms ease",
+        "purpose": "Hover colour changes."
+      },
+      {
+        "name": "kolam-draw",
+        "value": "1200ms cubic-bezier(.3,0,.1,1)",
+        "purpose": "The kolam drawing itself once."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ask Field",
+      "kind": "input",
+      "refersTo": "field-ask",
+      "description": "The one place to act: search field with the Ask button inside.",
+      "html": "<div class=\"ds-ask\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0m-1 3 3 3\"/></svg><input aria-label=\"Your question\" placeholder=\"Is the Central Sector Scholarship still open?\"><button>Ask</button></div>",
+      "css": ".ds-ask{display:flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 16px;box-sizing:border-box;background:#fff;color:#595959;border:1px solid #d4d4d4;border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 12px rgba(0,0,0,.04);font-family:Geist,Poppins,system-ui,sans-serif;}.ds-ask:hover{border-color:#595959;}.ds-ask:focus-within{border-color:#171717;box-shadow:0 0 0 1px #171717;}.ds-ask input{flex:1;min-width:0;border:0;outline:0;background:none;color:#171717;font:400 16px Geist,Poppins,system-ui,sans-serif;}.ds-ask input::placeholder{color:#595959;opacity:1;}.ds-ask button{height:36px;padding:0 16px;border:0;border-radius:6px;background:#b0125b;color:#fff;font:500 15px Geist,Poppins,system-ui,sans-serif;cursor:pointer;}.ds-ask button:hover{background:#8f0c49;}.ds-ask button:focus-visible{outline:2px solid #0068d6;outline-offset:2px;}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Open official page: the one main action on an answer.",
+      "html": "<button class=\"ds-main\">Open official page <svg width=\"14\" height=\"14\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 11 11 5M6 5h5v5\"/></svg></button>",
+      "css": ".ds-main{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:6px;background:#b0125b;color:#fff;font:500 15px Geist,Poppins,system-ui,sans-serif;cursor:pointer;}.ds-main:hover{background:#8f0c49;}.ds-main:focus-visible{outline:2px solid #0068d6;outline-offset:2px;}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Share and other secondary actions.",
+      "html": "<button class=\"ds-quiet\">Share on WhatsApp</button>",
+      "css": ".ds-quiet{height:40px;padding:0 16px;border:1px solid #d4d4d4;border-radius:6px;background:none;color:#171717;font:500 15px Geist,Poppins,system-ui,sans-serif;cursor:pointer;}.ds-quiet:hover{background:#f5f5f5;}.ds-quiet:focus-visible{outline:2px solid #0068d6;outline-offset:2px;}"
+    },
+    {
+      "name": "Example Question",
+      "kind": "chip",
+      "refersTo": "chip-example",
+      "description": "A question the visitor can press to ask.",
+      "html": "<button class=\"ds-chip\">csss form kab tak bhar sakte hain</button>",
+      "css": ".ds-chip{padding:6px 11px;border:1px solid #d4d4d4;border-radius:6px;background:none;color:#404040;font:400 14px/20px Geist,Poppins,system-ui,sans-serif;cursor:pointer;}.ds-chip:hover{background:#f5f5f5;color:#171717;}.ds-chip:focus-visible{outline:2px solid #0068d6;outline-offset:2px;}"
+    },
+    {
+      "name": "Status: Open",
+      "kind": "custom",
+      "description": "More than a week left. Solid dot.",
+      "html": "<span class=\"ds-open\"><i></i>Open, 21 days left</span>",
+      "css": ".ds-open{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:#18794e;font-family:Geist,Poppins,system-ui,sans-serif;}.ds-open i{width:8px;height:8px;border-radius:50%;background:#18794e;}"
+    },
+    {
+      "name": "Status: Soon",
+      "kind": "custom",
+      "description": "Seven days or fewer left. Solid dot.",
+      "html": "<span class=\"ds-soon\"><i></i>Open, 1 day left</span>",
+      "css": ".ds-soon{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:#8f5600;font-family:Geist,Poppins,system-ui,sans-serif;}.ds-soon i{width:8px;height:8px;border-radius:50%;background:#8f5600;}"
+    },
+    {
+      "name": "Status: Closed",
+      "kind": "custom",
+      "description": "The date has passed. Hollow dot.",
+      "html": "<span class=\"ds-closed\"><i></i>Closed 45 days ago</span>",
+      "css": ".ds-closed{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:#c02a2f;font-family:Geist,Poppins,system-ui,sans-serif;}.ds-closed i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 2px #c02a2f;}"
+    },
+    {
+      "name": "Kolam",
+      "kind": "custom",
+      "description": "Full colour while open; faded once closed.",
+      "html": "<div class=\"ds-kolams\"><svg class=\"ds-kolam\" viewBox=\"-1 -1 184 184\" fill=\"none\" stroke-linecap=\"round\" aria-hidden=\"true\"><path stroke=\"#b0125b\" stroke-width=\"1.5\" d=\"M13 80.6C18.5 80.6 20.5 85.5 26 91C31.5 96.5 33.5 98.5 39 104C44.5 109.5 46.5 111.5 52 117C57.5 122.5 59.5 124.5 65 130C70.5 135.5 72.5 137.5 78 143C83.5 148.5 85.5 150.5 91 156C96.5 161.5 101.4 163.5 101.4 169C101.4 174.5 96.5 179.4 91 179.4C85.5 179.4 80.6 174.5 80.6 169C80.6 163.5 85.5 161.5 91 156C96.5 150.5 98.5 148.5 104 143C109.5 137.5 111.5 135.5 117 130C122.5 124.5 124.5 122.5 130 117C135.5 111.5 137.5 109.5 143 104C148.5 98.5 150.5 96.5 156 91C161.5 85.5 163.5 80.6 169 80.6C174.5 80.6 179.4 85.5 179.4 91C179.4 96.5 174.5 101.4 169 101.4C163.5 101.4 161.5 96.5 156 91C150.5 85.5 148.5 83.5 143 78C137.5 72.5 135.5 70.5 130 65C124.5 59.5 122.5 57.5 117 52C111.5 46.5 109.5 44.5 104 39C98.5 33.5 96.5 31.5 91 26C85.5 20.5 80.6 18.5 80.6 13C80.6 7.5 85.5 2.6 91 2.6C96.5 2.6 101.4 7.5 101.4 13C101.4 18.5 96.5 20.5 91 26C85.5 31.5 83.5 33.5 78 39C72.5 44.5 70.5 46.5 65 52C59.5 57.5 57.5 59.5 52 65C46.5 70.5 44.5 72.5 39 78C33.5 83.5 31.5 85.5 26 91C20.5 96.5 18.5 101.4 13 101.4C7.5 101.4 2.6 96.5 2.6 91C2.6 85.5 7.5 80.6 13 80.6Z\"/><path stroke=\"#b0125b\" stroke-width=\"1.5\" d=\"M39 54.6C44.5 54.6 46.5 59.5 52 65C57.5 70.5 59.5 75.4 65 75.4C70.5 75.4 75.4 70.5 75.4 65C75.4 59.5 70.5 57.5 65 52C59.5 46.5 54.6 44.5 54.6 39C54.6 33.5 59.5 28.6 65 28.6C70.5 28.6 72.5 33.5 78 39C83.5 44.5 85.5 46.5 91 52C96.5 57.5 101.4 59.5 101.4 65C101.4 70.5 96.5 72.5 91 78C85.5 83.5 83.5 85.5 78 91C72.5 96.5 70.5 101.4 65 101.4C59.5 101.4 57.5 96.5 52 91C46.5 85.5 44.5 83.5 39 78C33.5 72.5 28.6 70.5 28.6 65C28.6 59.5 33.5 54.6 39 54.6Z\"/><path stroke=\"#b0125b\" stroke-width=\"1.5\" d=\"M52 91C46.5 96.5 44.5 98.5 39 104C33.5 109.5 28.6 111.5 28.6 117C28.6 122.5 33.5 127.4 39 127.4C44.5 127.4 46.5 122.5 52 117C57.5 111.5 59.5 106.6 65 106.6C70.5 106.6 75.4 111.5 75.4 117C75.4 122.5 70.5 124.5 65 130C59.5 135.5 54.6 137.5 54.6 143C54.6 148.5 59.5 153.4 65 153.4C70.5 153.4 72.5 148.5 78 143C83.5 137.5 85.5 135.5 91 130C96.5 124.5 101.4 122.5 101.4 117C101.4 111.5 96.5 109.5 91 104C85.5 98.5 83.5 96.5 78 91C72.5 85.5 70.5 80.6 65 80.6C59.5 80.6 57.5 85.5 52 91Z\"/><path stroke=\"#b0125b\" stroke-width=\"1.5\" d=\"M104 39C98.5 44.5 96.5 46.5 91 52C85.5 57.5 80.6 59.5 80.6 65C80.6 70.5 85.5 72.5 91 78C96.5 83.5 98.5 85.5 104 91C109.5 96.5 111.5 101.4 117 101.4C122.5 101.4 124.5 96.5 130 91C135.5 85.5 137.5 83.5 143 78C148.5 72.5 153.4 70.5 153.4 65C153.4 59.5 148.5 54.6 143 54.6C137.5 54.6 135.5 59.5 130 65C124.5 70.5 122.5 75.4 117 75.4C111.5 75.4 106.6 70.5 106.6 65C106.6 59.5 111.5 57.5 117 52C122.5 46.5 127.4 44.5 127.4 39C127.4 33.5 122.5 28.6 117 28.6C111.5 28.6 109.5 33.5 104 39Z\"/><path stroke=\"#b0125b\" stroke-width=\"1.5\" d=\"M104 91C98.5 96.5 96.5 98.5 91 104C85.5 109.5 80.6 111.5 80.6 117C80.6 122.5 85.5 124.5 91 130C96.5 135.5 98.5 137.5 104 143C109.5 148.5 111.5 153.4 117 153.4C122.5 153.4 127.4 148.5 127.4 143C127.4 137.5 122.5 135.5 117 130C111.5 124.5 106.6 122.5 106.6 117C106.6 111.5 111.5 106.6 117 106.6C122.5 106.6 124.5 111.5 130 117C135.5 122.5 137.5 127.4 143 127.4C148.5 127.4 153.4 122.5 153.4 117C153.4 111.5 148.5 109.5 143 104C137.5 98.5 135.5 96.5 130 91C124.5 85.5 122.5 80.6 117 80.6C111.5 80.6 109.5 85.5 104 91Z\"/><path stroke=\"#171717\" stroke-width=\"4\" d=\"M13 91h0M39 65h0M39 91h0M39 117h0M65 39h0M65 65h0M65 91h0M65 117h0M65 143h0M91 13h0M91 39h0M91 65h0M91 91h0M91 117h0M91 143h0M91 169h0M117 39h0M117 65h0M117 91h0M117 117h0M117 143h0M143 65h0M143 91h0M143 117h0M169 91h0\"/></svg><svg class=\"ds-kolam\" viewBox=\"-1 -1 184 184\" fill=\"none\" stroke-linecap=\"round\" aria-hidden=\"true\"><path stroke=\"#d4d4d4\" stroke-width=\"1.5\" d=\"M13 80.6C18.5 80.6 20.5 85.5 26 91C31.5 96.5 33.5 98.5 39 104C44.5 109.5 46.5 111.5 52 117C57.5 122.5 59.5 124.5 65 130C70.5 135.5 72.5 137.5 78 143C83.5 148.5 85.5 150.5 91 156C96.5 161.5 101.4 163.5 101.4 169C101.4 174.5 96.5 179.4 91 179.4C85.5 179.4 80.6 174.5 80.6 169C80.6 163.5 85.5 161.5 91 156C96.5 150.5 98.5 148.5 104 143C109.5 137.5 111.5 135.5 117 130C122.5 124.5 124.5 122.5 130 117C135.5 111.5 137.5 109.5 143 104C148.5 98.5 150.5 96.5 156 91C161.5 85.5 163.5 80.6 169 80.6C174.5 80.6 179.4 85.5 179.4 91C179.4 96.5 174.5 101.4 169 101.4C163.5 101.4 161.5 96.5 156 91C150.5 85.5 148.5 83.5 143 78C137.5 72.5 135.5 70.5 130 65C124.5 59.5 122.5 57.5 117 52C111.5 46.5 109.5 44.5 104 39C98.5 33.5 96.5 31.5 91 26C85.5 20.5 80.6 18.5 80.6 13C80.6 7.5 85.5 2.6 91 2.6C96.5 2.6 101.4 7.5 101.4 13C101.4 18.5 96.5 20.5 91 26C85.5 31.5 83.5 33.5 78 39C72.5 44.5 70.5 46.5 65 52C59.5 57.5 57.5 59.5 52 65C46.5 70.5 44.5 72.5 39 78C33.5 83.5 31.5 85.5 26 91C20.5 96.5 18.5 101.4 13 101.4C7.5 101.4 2.6 96.5 2.6 91C2.6 85.5 7.5 80.6 13 80.6Z\"/><path stroke=\"#d4d4d4\" stroke-width=\"1.5\" d=\"M39 54.6C44.5 54.6 46.5 59.5 52 65C57.5 70.5 59.5 75.4 65 75.4C70.5 75.4 75.4 70.5 75.4 65C75.4 59.5 70.5 57.5 65 52C59.5 46.5 54.6 44.5 54.6 39C54.6 33.5 59.5 28.6 65 28.6C70.5 28.6 72.5 33.5 78 39C83.5 44.5 85.5 46.5 91 52C96.5 57.5 101.4 59.5 101.4 65C101.4 70.5 96.5 72.5 91 78C85.5 83.5 83.5 85.5 78 91C72.5 96.5 70.5 101.4 65 101.4C59.5 101.4 57.5 96.5 52 91C46.5 85.5 44.5 83.5 39 78C33.5 72.5 28.6 70.5 28.6 65C28.6 59.5 33.5 54.6 39 54.6Z\"/><path stroke=\"#d4d4d4\" stroke-width=\"1.5\" d=\"M52 91C46.5 96.5 44.5 98.5 39 104C33.5 109.5 28.6 111.5 28.6 117C28.6 122.5 33.5 127.4 39 127.4C44.5 127.4 46.5 122.5 52 117C57.5 111.5 59.5 106.6 65 106.6C70.5 106.6 75.4 111.5 75.4 117C75.4 122.5 70.5 124.5 65 130C59.5 135.5 54.6 137.5 54.6 143C54.6 148.5 59.5 153.4 65 153.4C70.5 153.4 72.5 148.5 78 143C83.5 137.5 85.5 135.5 91 130C96.5 124.5 101.4 122.5 101.4 117C101.4 111.5 96.5 109.5 91 104C85.5 98.5 83.5 96.5 78 91C72.5 85.5 70.5 80.6 65 80.6C59.5 80.6 57.5 85.5 52 91Z\"/><path stroke=\"#d4d4d4\" stroke-width=\"1.5\" d=\"M104 39C98.5 44.5 96.5 46.5 91 52C85.5 57.5 80.6 59.5 80.6 65C80.6 70.5 85.5 72.5 91 78C96.5 83.5 98.5 85.5 104 91C109.5 96.5 111.5 101.4 117 101.4C122.5 101.4 124.5 96.5 130 91C135.5 85.5 137.5 83.5 143 78C148.5 72.5 153.4 70.5 153.4 65C153.4 59.5 148.5 54.6 143 54.6C137.5 54.6 135.5 59.5 130 65C124.5 70.5 122.5 75.4 117 75.4C111.5 75.4 106.6 70.5 106.6 65C106.6 59.5 111.5 57.5 117 52C122.5 46.5 127.4 44.5 127.4 39C127.4 33.5 122.5 28.6 117 28.6C111.5 28.6 109.5 33.5 104 39Z\"/><path stroke=\"#d4d4d4\" stroke-width=\"1.5\" d=\"M104 91C98.5 96.5 96.5 98.5 91 104C85.5 109.5 80.6 111.5 80.6 117C80.6 122.5 85.5 124.5 91 130C96.5 135.5 98.5 137.5 104 143C109.5 148.5 111.5 153.4 117 153.4C122.5 153.4 127.4 148.5 127.4 143C127.4 137.5 122.5 135.5 117 130C111.5 124.5 106.6 122.5 106.6 117C106.6 111.5 111.5 106.6 117 106.6C122.5 106.6 124.5 111.5 130 117C135.5 122.5 137.5 127.4 143 127.4C148.5 127.4 153.4 122.5 153.4 117C153.4 111.5 148.5 109.5 143 104C137.5 98.5 135.5 96.5 130 91C124.5 85.5 122.5 80.6 117 80.6C111.5 80.6 109.5 85.5 104 91Z\"/><path stroke=\"#595959\" stroke-width=\"4\" d=\"M13 91h0M39 65h0M39 91h0M39 117h0M65 39h0M65 65h0M65 91h0M65 117h0M65 143h0M91 13h0M91 39h0M91 65h0M91 91h0M91 117h0M91 143h0M91 169h0M117 39h0M117 65h0M117 91h0M117 117h0M117 143h0M143 65h0M143 91h0M143 117h0M169 91h0\"/></svg></div>",
+      "css": ".ds-kolams{display:flex;gap:32px;}.ds-kolam{width:116px;height:116px;overflow:visible;}"
+    },
+    {
+      "name": "Official Line",
+      "kind": "card",
+      "refersTo": "proof",
+      "description": "The quoted sentence, with the answer's date picked out.",
+      "html": "<div class=\"ds-proof\"><blockquote>“…extended the last date for submission of applications… till <mark>November 15, 2026</mark>.”</blockquote><div><svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3.5 8.5 3 3 6-7\"/></svg><span>Matches the page</span><span>Press Information Bureau</span><span>Checked 14 min ago</span></div></div>",
+      "css": ".ds-proof{border:1px solid #e8e8e8;border-radius:10px;background:#fff;font-family:Geist,Poppins,system-ui,sans-serif;}.ds-proof blockquote{margin:0;padding:20px;font-size:17px;line-height:1.65;color:#171717;}.ds-proof mark{background:none;color:#b0125b;font-weight:600;white-space:nowrap;}.ds-proof div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 20px;border-top:1px solid #e8e8e8;font-size:14px;color:#595959;}"
+    },
+    {
+      "name": "Date History",
+      "kind": "custom",
+      "description": "Oldest first. Replaced dates are struck; the current one is a solid Rani dot.",
+      "html": "<ol class=\"ds-steps\"><li><i></i><s>31 Oct 2026</s><span>Extended by 31 days</span></li><li class=\"ds-now\"><i></i><b>15 Nov 2026</b><span>Extended by 15 days (current)</span></li></ol>",
+      "css": ".ds-steps{list-style:none;margin:0;padding:0;font-size:15px;color:#595959;font-family:Geist,Poppins,system-ui,sans-serif;}.ds-steps li{position:relative;display:grid;grid-template-columns:8px 132px 1fr;gap:0 14px;align-items:center;padding:8px 0;}.ds-steps li:not(:last-child)::after{content:'';position:absolute;left:3.5px;top:calc(50% + 9px);height:calc(100% - 18px);width:1px;background:#d4d4d4;}.ds-steps i{width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #595959;}.ds-now i{background:#b0125b;box-shadow:none;}.ds-now b{color:#171717;font-weight:600;}"
+    },
+    {
+      "name": "Scheme Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "One scheme on record; pressing it asks about that scheme.",
+      "html": "<button class=\"ds-row\"><i></i><span>National Means-cum-Merit Scholarship Scheme (NMMSS)</span><span>15 Nov 2026<small>Closed 45 days ago</small></span></button>",
+      "css": ".ds-row{display:grid;grid-template-columns:8px 1fr auto;gap:0 14px;width:100%;padding:12px;border:0;border-radius:6px;background:none;color:#171717;text-align:left;font:400 15px/23px Geist,Poppins,system-ui,sans-serif;cursor:pointer;}.ds-row:hover{background:#f5f5f5;}.ds-row:focus-visible{outline:2px solid #0068d6;outline-offset:-2px;}.ds-row i{width:8px;height:8px;margin-top:7px;border-radius:50%;box-shadow:inset 0 0 0 2px #c02a2f;}.ds-row span:last-child{text-align:right;white-space:nowrap;}.ds-row small{display:block;font-size:14px;line-height:20px;font-weight:500;color:#c02a2f;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Morning Kolam",
+    "overview": "A kolam is drawn at the doorstep each morning, dot by dot, and by the next day it has to be drawn again. KabTak treats a deadline the same way: it is true today, and it gets checked again. The drawing sits at the edge of a very quiet page, and the page itself is all answer.\n\nThe interface takes its craft from Linear and Vercel: one narrow column, sharp small type, thin lines and almost no colour. What makes it Indian does a job. Hindi is a full second language, example questions are written the way people type, and answers are made to be sent on WhatsApp.\n\nIt is not an AI chatbot, so there are no bubbles, sparkles or typing effects. It is not a government site, so there is no tricolour, emblem or link wall. It is not a metrics dashboard, so there are no stat cards or decorative gradients. The earlier cream paper, serif type and stamp look is retired.",
+    "keyCharacteristics": [
+      "One 640px column, with the answer directly under the search field",
+      "Neutral greys and one accent, rani pink",
+      "Dots and thin lines shared by the kolam, the status marks and the date history",
+      "English and Hindi as equals",
+      "Light and dark themes, starting from the device setting"
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Rani is the only brand colour. A new element that needs emphasis uses weight or position first.",
+        "section": "colors"
+      },
+      {
+        "name": "The Say It Too Rule",
+        "body": "A status colour always comes with its words, and closed marks are hollow while open marks are solid. Colour never carries the status alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Readable Grey Rule",
+        "body": "Every text colour is at least 4.5:1 on the surface behind it, in light and dark, hover included. The two greys are at least 6:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Date First Rule",
+        "body": "Nothing on the page is larger than the answer date.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Small Print Rule",
+        "body": "Nothing people need to read is smaller than 14px. If space runs short, trim the gaps, not the text.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Languages Rule",
+        "body": "Every interface string exists in English and Hindi. Scheme names and official lines stay exactly as published, in both.",
+        "section": "typography"
+      },
+      {
+        "name": "The Room for Matras Rule",
+        "body": "Hindi headings use a 1.4 line height and no negative tracking, and the Hindi answer date a 1.3 line height, so marks above and below the letters are not crowded.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Lift Rule",
+        "body": "Only the search field casts a shadow, because it is the one place to act.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the answer directly under the search field, in the single 640px column.",
+      "Do write every new interface string in both English and Hindi.",
+      "Do quote official wording exactly, whichever language is on.",
+      "Do include the date it was seen in anything made to be forwarded.",
+      "Do pair every status colour with its words.",
+      "Do build new drawings from kolam dots and lines, in Rani (#b0125b) and Text (#171717)."
+    ],
+    "donts": [
+      "Don't use the tricolour, national emblems or anything that suggests government endorsement.",
+      "Don't use chat bubbles, sparkles, typing effects or anything that suggests an AI is answering.",
+      "Don't add a second accent colour, or large blocks of saturated colour.",
+      "Don't use weights above 600.",
+      "Don't add stat cards, decorative gradients, or shadows beyond the search field.",
+      "Don't bring back the cream paper, serif type, striped edge or stamp.",
+      "Don't colour a kolam in full beside a scheme that has closed."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "ae28bceba5f43002cd091df7a7ea58a364483406bb7814122ad7479c21de6a70"
+  }
+}

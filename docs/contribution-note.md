@@ -1,37 +1,39 @@
-# Contribution note — CodeSolstice Round 2
+# Contribution note: CodeSolstice Round 2
 
 ## Team roles
-*(edit the human parts — this is the honest skeleton)*
 
-- **Devesh Kedia** — pitch narrative, presentation design, [fill in]
-- **Sreyash Satpathy** — [fill in]
-- **Varshith S Reddy** — product direction, source research, live deployment, demo recording
-- **Yatharth Gupta** — [fill in]
+- **Devesh Kedia:** pitch narrative, presentation design, [fill in]
+- **Sreyash Satpathy:** [fill in]
+- **Varshith S Reddy:** product direction, source research, live deployment, demo recording
+- **Yatharth Gupta:** [fill in]
 
-## AI tools used, and exactly where
+## AI tools we used
 
-**Devin (Cognition) — primary development agent.** The bulk of the Round 2 codebase was written
-by Devin in pair-programming sessions with the team:
+**Devin (Cognition)** wrote most of the Round 2 code in pair-programming sessions with the team:
 
-- Architecture implementation: fetchers (NSP, PIB), SQLite storage layer, FastAPI service, UI
-- The extraction pipeline: Gemini-backed proposal extraction, verbatim verification, supersession
-  linking — iterated against real government notices
-- Deployment: VPS provisioning, systemd service, self-healing bootstrap
-- Persona/eligibility matching: natural-language situation queries matched to verbatim-verified eligibility phrases
-- This contribution note's skeleton and the demo video script structure
+- NSP and PIB fetchers, SQLite storage, the FastAPI service and the first UI
+- The extraction pipeline: Gemini suggestions, checking them against the page, and linking
+  date changes. We tested and fixed this on real government notices.
+- Deployment: VPS setup, systemd service, automatic database fill on first boot
+- Matching a student's situation to the eligibility text in the notices
+- First drafts of this note and the demo video script
 
-**Gemini 3.5 Flash-Lite (Google) — inside the product itself.** Used at runtime for exactly one
-job: reading saved official notices and proposing structured facts (scheme, dates, verbatim
-sentences). Proposals are accepted only if plain code verifies them against the source text;
-the model is never in the answering path.
+**Claude Code (Anthropic)** redesigned the web page on 30 December. A team member chose the
+visual direction and rejected earlier versions. It did:
 
-**ChatGPT/Claude/Gemini consumer chat** — used ad hoc by team members for copy editing and
-brainstorming during Round 1 pitch preparation. [edit to taste]
+- The current page: layout, light and dark themes, kolam artwork, keyboard and screen reader support
+- The page text in English and Hindi, WhatsApp sharing and links to individual answers
+- `DESIGN.md`, `PRODUCT.md`, and edits to the README and this note
 
-## What humans did vs what AI did
+**Gemini 3.5 Flash-Lite (Google)** runs inside the product. It reads saved official notices and
+suggests the scheme, dates and sentences. Our code checks each suggestion against the page text
+before saving it. Gemini isn't used when someone asks a question.
 
-The judgment calls were human: which sources to trust, the decision that verification must be
-verbatim-or-drop, the demo narrative, all design and presentation work, and every acceptance
-test. The typing was largely machine: implementation, debugging, and iteration speed came from
-the AI pair-programmer. We consider this division — humans decide what's true, machines do the
-boring part — to be the point of the product itself.
+**ChatGPT, Claude and Gemini chat** were used by team members for copy editing and brainstorming
+during the Round 1 pitch. [edit to taste]
+
+## What we did ourselves
+
+We chose which sources to trust, decided to drop any date that can't be found in the notice,
+wrote the demo story, picked the visual direction, made the presentation and did the acceptance
+testing. AI tools did most of the implementation and debugging.

@@ -1,47 +1,47 @@
-# KabTak — कब तक?
+# KabTak (कब तक?)
 
-**Ask about any scholarship or government notice. Get today's last date, what it replaced, and the exact line on the official page that says so.**
+**Find the current last date for a scholarship, any earlier dates it replaced, and the line from the official notice.**
 
-Built in 3 days for CodeSolstice 2026 (NSUT) · Theme: Decode the Boring
+Built in 3 days for CodeSolstice 2026 (NSUT). Theme: Decode the Boring.
 
-## Why
+## Why we built it
 
-Indian government deadlines move. Extension notices don't say what they replace,
-students land on stale pages, and a date that has passed looks identical to one that
-hasn't. Example: the NMMSS 2026-27 deadline moved **three times** this year
-(Aug 31 → Sep 30 → Oct 31 → Nov 15), each extension announced a day after the
-previous one closed. 11,085 students applied *after* the first deadline because
-they couldn't tell which date still held.
+Government deadlines in India keep changing. Extension notices often don't mention the date
+they replace, so students end up on old pages and can't tell whether a date still counts.
+The NMMSS 2026-27 deadline moved **three times** this year (Aug 31 → Sep 30 → Oct 31 → Nov 15),
+and each extension came a day after the previous date had passed. 11,085 students applied
+*after* the first deadline because they couldn't tell which date still held.
 
-## The one rule
+## How we keep the dates honest
 
-**AI reads the notice; plain code decides what you see.**
+An LLM reads official pages and suggests dates. Our code then looks for the same sentence in
+the saved copy of the page, and drops the date if it isn't there.
 
-An LLM extracts candidate facts from official pages, but a date only ships if it
-matches the saved page *word for word* — otherwise the record is dropped. Answering
-a question uses **no AI at all**: it's a database search over verified records.
-The model never supplies a date on its own.
+There is no AI involved when someone asks a question. That part is a database search.
 
-## Architecture
+## How it works
 
 ```
-1. COLLECT  Python + httpx      snapshot official pages (NSP, PIB), hash + store raw text
-2. READ     Gemini Flash-Lite   extract scheme, dates, exact sentences as JSON proposals
-3. LINK     plain code          same scheme across sources merged; newer replaces older
-4. CHECK    plain code          verbatim must appear in the snapshot or the fact is dropped
-5. ANSWER   FastAPI + vanilla   one dated answer: today's date, what it replaced, the proof
+1. COLLECT  Python + httpx      save official pages (NSP, PIB) with a hash and the raw text
+2. READ     Gemini Flash-Lite   suggest scheme, dates and sentences as JSON
+3. CHECK    plain code          drop any date whose sentence isn't in the saved page
+4. LINK     plain code          group notices by scheme, newer dates replace older ones
+5. ANSWER   FastAPI + JS        show the current date, the earlier ones and the notice
 ```
 
-## What it answers today
+## Try these
 
-- *"Is the Central Sector Scholarship still open?"* → yes, Dec 31 — with the verbatim line from scholarships.gov.in
-- *"Did the NMMSS date move again?"* → closed Nov 15 — with the full replaced-chain (Sep 30, Oct 31) and per-release proof from PIB
+- *"Is the Central Sector Scholarship still open?"* Open till Dec 31, with the line from scholarships.gov.in.
+- *"Did the NMMSS date move again?"* Closed on Nov 15. It also shows Sep 30 and Oct 31, each linked to its PIB release.
+- *"csss form kab tak bhar sakte hain"* Hinglish works too. Hindi script doesn't yet.
+
+You can switch the page to Hindi or a dark theme, share an answer on WhatsApp, or copy its link (`/?q=...`).
 
 ## Stack
 
-FastAPI · SQLAlchemy + SQLite (Postgres-ready via `DATABASE_URL`) · Gemini 3.5 Flash-Lite
-for extraction · vanilla JS single-page UI served by the same service · Render deploy
-(`render.yaml` blueprint, self-healing: an empty database re-ingests on boot)
+FastAPI, SQLAlchemy and SQLite (or Postgres through `DATABASE_URL`). Gemini 3.5 Flash-Lite
+reads the notices. The page is plain HTML, CSS and JS served by the same app. `render.yaml`
+has the Render setup, and an empty database fills itself on first boot.
 
 ## Run it
 
@@ -49,9 +49,11 @@ for extraction · vanilla JS single-page UI served by the same service · Render
 python3.11 -m venv .venv && .venv/bin/pip install -r requirements.txt
 echo "GEMINI_API_KEY=..." > .env
 .venv/bin/python -m uvicorn backend.app.main:app --port 8377
-# open http://localhost:8377 — first boot ingests + extracts automatically
+# open http://localhost:8377 (the first boot takes a while to fetch and read the notices)
 ```
+
+More detail: [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md)
 
 ## Team
 
-Devesh Kedia · Sreyash Satpathy · Varshith S Reddy · Yatharth Gupta
+Devesh Kedia, Sreyash Satpathy, Varshith S Reddy, Yatharth Gupta

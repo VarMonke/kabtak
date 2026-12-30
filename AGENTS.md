@@ -70,3 +70,6 @@ Product name: **KabTak** (कब तक?). Live stack: FastAPI+SQLite+vanilla JS
 - Deliverables state: demo script docs/demo-video-script.md, contribution note skeleton
   docs/contribution-note.md, round-2 deck final/kabtak-round2.pptx (user restyles),
   video recorded by user.
+- UI: single file `backend/app/static/index.html`, English + Hindi strings in the `EN` / `HI` objects (add
+  every new string to both). Fonts are self-hosted and served at `/fonts`. Read DESIGN.md before changing the
+  look and PRODUCT.md before changing copy. `final/shots` still shows the earlier design.
