@@ -52,3 +52,21 @@ Vercel+Render/Fly deploy.
 - final team roster + names on slide 1
 - product name (Manthan vs alternative)
 - LLM API access/budget for the sprint
+
+
+## ROUND 2 BUILD — STATUS (30 Dec, evening)
+Product name: **KabTak** (कब तक?). Live stack: FastAPI+SQLite+vanilla JS single service.
+- Deployed on user VPS root@62.238.43.159 (Ubuntu 24.04, /opt/kabtak, systemd unit `kabtak`,
+  uvicorn on 127.0.0.1:8377). Caddy runs in docker container `caddy-caddy-1`, config
+  /opt/caddy/Caddyfile — reload with `docker exec caddy-caddy-1 caddy reload --config
+  /etc/caddy/Caddyfile --adapter caddyfile`. Public URL: kabtak.varmonke.com (via Cloudflare,
+  needs the DNS A record for `kabtak` -> 62.238.43.159, proxied).
+- Repo: github.com/VarMonke/kabtak (public). gemini.key is local-only, NEVER commit it.
+  Gemini model: gemini-3.5-flash-lite (older names removed by Google).
+- Pipeline: LLM proposes, verify.py accepts only verbatim-in-snapshot. Answering is pure DB.
+- Schemes in corpus: csss (open 2026-12-31), nmmss (chain 9/30→10/31→11/15 closed),
+  prematric scholarship/beedi (closed 9/30). PIB PRIDs seeded: 2305633, 2317657, 2330936, 2307444.
+- Query matching: key + extraction scheme names + notice titles (acronyms alone don't match).
+- Deliverables state: demo script docs/demo-video-script.md, contribution note skeleton
+  docs/contribution-note.md, round-2 deck final/kabtak-round2.pptx (user restyles),
+  video recorded by user.
