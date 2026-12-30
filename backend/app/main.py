@@ -76,6 +76,12 @@ def schemes(db: Session = Depends(get_db)):
     by_scheme = {}
     for skey, kind, dv, cur in rows:
         e = by_scheme.setdefault(skey, {"scheme_key": skey, "deadlines": []})
+        if not e.get("name"):
+            row = (db.query(Extraction.scheme_name)
+                   .join(Deadline, Deadline.extraction_id == Extraction.id)
+                   .filter(Deadline.scheme_key == skey, Extraction.scheme_name.isnot(None))
+                   .first())
+            e["name"] = row[0] if row else skey
         e["deadlines"].append({"kind": kind, "date": dv.isoformat(),
                                "days_left": (dv - date.today()).days})
     return {"schemes": sorted(by_scheme.values(), key=lambda x: x["scheme_key"])}
@@ -147,7 +153,8 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
             "source_url": notice.source_url,
             "source": notice.source.key,
             "last_checked": notice.last_checked_at.isoformat(),
-            "replaced": [{"date": r["date"], "verbatim": r.get("verbatim")} for r in replaced],
+            "replaced": [{"date": r["date"], "verbatim": r.get("verbatim"),
+                          "source_url": r.get("source_url")} for r in reversed(replaced)],
             "other_deadlines": [
                 {"kind": d.kind, "date": d.date_value.isoformat(),
                  "days_left": (d.date_value - today).days}

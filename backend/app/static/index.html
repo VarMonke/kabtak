@@ -6,80 +6,142 @@
 <title>KabTak — कब तक?</title>
 <style>
   :root {
-    --ink: #0d1321; --ink2: #161f33; --saffron: #f49c2b; --teal: #3fc1c9;
-    --white: #f2f4f8; --grey: #9aa5b8; --red: #e85d5d; --green: #4ecb71;
+    --paper: #f6f2e9; --paper2: #efe9db; --ink: #1c1913; --ink-soft: #4a4437;
+    --ink-faint: #8a8172; --rule: #d8d0be; --saffron: #c8551b; --saffron-soft: #e8a05c;
+    --green: #2e7d43; --red: #b3382c; --blue: #2c5aa0; --hl: #ffe9a8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16.5px; }
   body {
-    background: var(--ink); color: var(--white);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--paper);
+    background-image: radial-gradient(#00000008 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     min-height: 100vh;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
-  .brand { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
-  .brand h1 { font-size: 34px; letter-spacing: -0.5px; }
-  .brand .hi { color: var(--saffron); font-size: 20px; }
-  .tag { color: var(--grey); font-size: 14px; margin-bottom: 28px; }
-  .askbar { display: flex; gap: 8px; margin-bottom: 10px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 44px 22px 90px; }
+
+  /* masthead */
+  .masthead { border-bottom: 3px double var(--ink); padding-bottom: 18px; margin-bottom: 26px; }
+  .masthead .row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+  h1 { font-size: 44px; letter-spacing: -1px; font-weight: 800; }
+  h1 .hi { color: var(--saffron); font-weight: 400; font-size: 30px; margin-left: 8px; }
+  .dateline { font-size: 13px; color: var(--ink-faint); font-style: italic; }
+  .tagline { margin-top: 8px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; }
+  .tagline b { color: var(--ink); }
+
+  /* ask bar */
+  .askbar { display: flex; gap: 0; margin: 22px 0 8px; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; background: #fffdf7; box-shadow: 4px 4px 0 var(--rule); }
   input[type=text] {
-    flex: 1; background: var(--ink2); border: 1px solid #2a3752; color: var(--white);
-    padding: 14px 16px; border-radius: 10px; font-size: 16px; outline: none;
+    flex: 1; border: none; background: transparent; color: var(--ink);
+    padding: 15px 16px; font-size: 16.5px; outline: none; font-family: inherit;
   }
-  input[type=text]:focus { border-color: var(--saffron); }
+  input[type=text]::placeholder { color: var(--ink-faint); font-style: italic; }
   button {
-    background: var(--saffron); color: #1a1a1a; border: none; padding: 14px 22px;
-    border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer;
+    background: var(--ink); color: var(--paper); border: none; padding: 0 26px;
+    font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; letter-spacing: 0.3px;
   }
+  button:hover { background: var(--saffron); }
   button:disabled { opacity: 0.5; cursor: wait; }
-  .examples { margin-bottom: 28px; font-size: 13px; color: var(--grey); }
-  .examples span {
-    cursor: pointer; color: var(--teal); margin-right: 12px; text-decoration: underline dotted;
-  }
+  .examples { font-size: 13.5px; color: var(--ink-faint); margin-bottom: 30px; }
+  .examples span { cursor: pointer; color: var(--blue); margin-right: 14px; border-bottom: 1px dashed var(--blue); }
+  .examples span:hover { color: var(--saffron); border-color: var(--saffron); }
+
+  /* answer card — the document */
   .card {
-    background: var(--ink2); border: 1px solid #2a3752; border-radius: 14px;
-    padding: 24px; margin-bottom: 18px;
+    background: #fffdf7; border: 1px solid var(--rule); border-radius: 3px;
+    padding: 30px 30px 24px; margin-bottom: 20px; position: relative;
+    box-shadow: 0 1px 0 var(--rule), 6px 8px 0 rgba(28,25,19,0.05);
   }
-  .status { display: inline-block; font-weight: 700; font-size: 13px; padding: 4px 12px;
-    border-radius: 999px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .status.open { background: rgba(78,203,113,0.15); color: var(--green); }
-  .status.closed { background: rgba(232,93,93,0.15); color: var(--red); }
-  .bigdate { font-size: 44px; font-weight: 800; letter-spacing: -1px; margin: 4px 0; }
-  .days { color: var(--saffron); font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: repeating-linear-gradient(90deg, var(--saffron) 0 22px, var(--ink) 22px 44px);
+    border-radius: 3px 3px 0 0;
+  }
+  .statusline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .status { font-weight: 800; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 12px; border: 2px solid; border-radius: 3px; }
+  .status.open { color: var(--green); border-color: var(--green); }
+  .status.closed { color: var(--red); border-color: var(--red); }
+  .kindlbl { font-size: 13px; color: var(--ink-faint); font-style: italic; }
+
+  .bigdate { font-size: 52px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin: 14px 0 2px; }
+  .days { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+  .days.left { color: var(--saffron); }
   .days.past { color: var(--red); }
-  .scheme-name { color: var(--grey); font-size: 14px; margin-bottom: 14px; line-height: 1.4; }
+  .scheme-name { color: var(--ink-soft); font-size: 14.5px; line-height: 1.45; margin-bottom: 4px; }
+
+  /* the verbatim evidence — highlighter strip */
+  .evidence { margin: 20px 0 8px; }
+  .evidence .lbl, .chain .lbl, .others .lbl {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--ink-faint); margin-bottom: 8px; font-family: ui-monospace, Menlo, monospace;
+  }
   .verbatim {
-    border-left: 3px solid var(--saffron); background: rgba(244,156,43,0.07);
-    padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.55;
-    margin: 12px 0; color: var(--white); font-style: italic;
+    background: linear-gradient(104deg, transparent 0%, var(--hl) 4%, var(--hl) 96%, transparent 100%);
+    padding: 10px 14px; font-size: 15.5px; line-height: 1.6; font-style: italic; color: var(--ink);
   }
-  .metaline { font-size: 12.5px; color: var(--grey); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 14px; }
-  .metaline a { color: var(--teal); text-decoration: none; }
-  .metaline a:hover { text-decoration: underline; }
-  .replaced { margin-top: 14px; font-size: 13.5px; }
-  .replaced .lbl { color: var(--grey); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
-  .replaced .old { color: var(--grey); text-decoration: line-through; margin-right: 8px; }
-  .others { margin-top: 14px; font-size: 13.5px; color: var(--grey); }
-  .others b { color: var(--white); font-weight: 600; }
-  .nope { color: var(--grey); text-align: center; padding: 30px; font-size: 15px; }
-  h2.section { font-size: 15px; color: var(--grey); text-transform: uppercase;
-    letter-spacing: 1px; margin: 34px 0 12px; }
+  .stamp {
+    display: inline-block; margin-top: 10px; padding: 3px 10px;
+    border: 2px solid var(--green); color: var(--green); border-radius: 3px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 700;
+    letter-spacing: 1.5px; text-transform: uppercase; transform: rotate(-1.5deg); opacity: 0.9;
+  }
+  .metaline { font-size: 13px; color: var(--ink-faint); margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+  .metaline a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue); font-weight: 600; }
+  .metaline a:hover { color: var(--saffron); border-color: var(--saffron); }
+
+  /* chain timeline */
+  .chain { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--rule); }
+  .chainrow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; margin-top: 4px; }
+  .node { display: inline-flex; flex-direction: column; align-items: center; padding: 2px 6px; }
+  .node a { text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; }
+  .node .d { font-size: 14.5px; font-weight: 700; color: var(--ink-faint); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
+  .node.cur .d { color: var(--ink); text-decoration: none; font-size: 16px; background: var(--hl); padding: 1px 8px; }
+  .node .tick { font-size: 10px; color: var(--ink-faint); margin-top: 2px; }
+  .node.cur .tick { color: var(--saffron); font-weight: 700; }
+  .node a:hover .d { color: var(--blue); }
+  .arrow { color: var(--ink-faint); font-size: 15px; padding: 0 2px; align-self: flex-start; margin-top: 4px; }
+  .chainnote { font-size: 12.5px; color: var(--ink-faint); font-style: italic; margin-top: 8px; }
+
+  .others { margin-top: 16px; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
+  .others b { color: var(--ink); }
+
+  .nope { text-align: center; padding: 34px 26px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.7; }
+  .nope small { color: var(--ink-faint); }
+
+  /* the ledger */
+  h2.section {
+    font-size: 13px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 3px;
+    margin: 40px 0 4px; font-family: ui-monospace, Menlo, monospace; font-weight: 600;
+  }
+  .secrule { border: none; border-top: 1px solid var(--rule); margin-bottom: 14px; }
   .scheme-row {
-    background: var(--ink2); border: 1px solid #2a3752; border-radius: 10px;
-    padding: 14px 16px; margin-bottom: 8px; font-size: 14px; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    background: transparent; border-bottom: 1px solid var(--rule);
+    padding: 13px 4px; font-size: 15px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
   }
-  .scheme-row:hover { border-color: var(--saffron); }
-  .scheme-row .d { color: var(--saffron); font-weight: 700; white-space: nowrap; }
-  .scheme-row .d.past { color: var(--red); }
-  .spin { color: var(--grey); font-size: 14px; padding: 20px; text-align: center; }
+  .scheme-row:hover { background: var(--paper2); }
+  .scheme-row .nm { line-height: 1.35; }
+  .scheme-row .nm small { display: block; color: var(--ink-faint); font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
+  .scheme-row .d { color: var(--saffron); font-weight: 700; white-space: nowrap; font-size: 14.5px; }
+  .scheme-row .d.past { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: var(--red); }
+
+  .spin { color: var(--ink-faint); font-size: 14.5px; padding: 26px; text-align: center; font-style: italic; }
   .err { color: var(--red); font-size: 14px; padding: 12px 0; }
-  footer { margin-top: 50px; font-size: 12px; color: #556; text-align: center; }
+  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-faint); text-align: center; font-style: italic; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><h1>KabTak</h1><span class="hi">कब तक?</span></div>
-  <div class="tag">Ask about any scholarship or government notice. Get today's last date, what it replaced, and the line that proves it.</div>
+  <div class="masthead">
+    <div class="row">
+      <h1>KabTak<span class="hi">कब तक?</span></h1>
+      <div class="dateline">est. CodeSolstice '26 · New Delhi</div>
+    </div>
+    <div class="tagline">Ask about any scholarship or government notice. Get <b>today's</b> last date,
+      <b>what it replaced</b>, and <b>the exact line that proves it</b> — read from official pages, verified word for word.</div>
+  </div>
 
   <div class="askbar">
     <input type="text" id="q" placeholder="Is the Central Sector Scholarship still open?" autofocus>
@@ -88,16 +150,18 @@
   <div class="examples">
     try:
     <span onclick="tryq(this)">central sector scholarship</span>
-    <span onclick="tryq(this)">yasasvi top class education</span>
-    <span onclick="tryq(this)">is nmmss still open</span>
+    <span onclick="tryq(this)">did the nmmss date move again</span>
+    <span onclick="tryq(this)">beedi workers scholarship</span>
   </div>
 
   <div id="out"></div>
 
-  <h2 class="section">In the index</h2>
-  <div id="schemes"><div class="spin">loading…</div></div>
+  <h2 class="section">The Ledger</h2>
+  <hr class="secrule">
+  <div id="schemes"><div class="spin">reading the record…</div></div>
 
-  <footer>every answer cites the official page it came from · confirm on the portal before you act</footer>
+  <footer>every answer cites the official page it came from — confirm on the portal before you act ·
+    ai reads the notices; plain code decides what you see</footer>
 </div>
 
 <script>
@@ -109,6 +173,10 @@ function tryq(el) { q.value = el.textContent; ask(); }
 function fmtDate(iso) {
   const d = new Date(iso + 'T00:00:00');
   return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function fmtShort(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
 }
 function ago(iso) {
   if (!iso) return '';
@@ -123,6 +191,7 @@ function kindLabel(k) {
     l2_verification: 'L2 verification', renewal_last_date: 'renewal last date',
     effective_date: 'in force from', other: 'date' }[k] || k;
 }
+function esc(s) { return (s || '').replace(/</g, '&lt;'); }
 
 async function ask() {
   const query = q.value.trim();
@@ -133,10 +202,10 @@ async function ask() {
     const r = await fetch('/api/ask?q=' + encodeURIComponent(query));
     const data = await r.json();
     out.innerHTML = data.answer ? renderAnswer(data.answer) :
-      '<div class="card nope">no checked notice covers that yet.<br><small>(' +
-      (data.reason || '') + ' — the index only answers from verified sources)' +
+      '<div class="card nope">no checked notice covers that yet.' +
+      '<br><small>the index only answers from verified sources — no notice, no answer.' +
       (data.known_schemes && data.known_schemes.length
-        ? '<br><br>the index currently knows: ' + data.known_schemes.join(' · ') : '') +
+        ? '<br><br>the ledger currently holds:<br>' + data.known_schemes.map(esc).join('<br>') : '') +
       '</small></div>';
   } catch (e) {
     out.innerHTML = '<div class="err">something broke: ' + e.message + '</div>';
@@ -150,21 +219,36 @@ function renderAnswer(a) {
     ? (a.days_left === 0 ? 'closes today' : a.days_left + ' day' + (a.days_left === 1 ? '' : 's') + ' left')
     : 'closed ' + Math.abs(a.days_left) + ' day' + (Math.abs(a.days_left) === 1 ? '' : 's') + ' ago';
   let h = '<div class="card">';
-  h += '<span class="status ' + a.status + '">' + (open ? 'Yes — open' : 'Closed') + '</span>';
+  h += '<div class="statusline"><span class="status ' + a.status + '">' +
+       (open ? 'Open' : 'Closed') + '</span>' +
+       '<span class="kindlbl">' + kindLabel(a.kind) + '</span></div>';
   h += '<div class="bigdate">' + fmtDate(a.date) + '</div>';
-  h += '<div class="days' + (open ? '' : ' past') + '">' + daysTxt + ' · ' + kindLabel(a.kind) + '</div>';
-  h += '<div class="scheme-name">' + a.scheme_name + '</div>';
-  h += '<div class="verbatim">“' + a.verbatim.replace(/</g, '&lt;') + '”</div>';
-  h += '<div class="metaline"><a href="' + a.source_url + '" target="_blank" rel="noopener">open official page ↗</a>' +
-       '<span>source: ' + a.source + '</span><span>checked ' + ago(a.last_checked) + '</span></div>';
+  h += '<div class="days ' + (open ? 'left' : 'past') + '">' + daysTxt + '</div>';
+  h += '<div class="scheme-name">' + esc(a.scheme_name) + '</div>';
+
+  h += '<div class="evidence"><div class="lbl">the exact line</div>' +
+       '<div class="verbatim">“' + esc(a.verbatim) + '”</div>' +
+       '<span class="stamp">✓ verbatim · verified</span></div>';
+
+  h += '<div class="metaline"><a href="' + a.source_url + '" target="_blank" rel="noopener">open the official page ↗</a>' +
+       '<span>source: ' + esc(a.source) + '</span><span>checked ' + ago(a.last_checked) + '</span></div>';
+
   if (a.replaced && a.replaced.length) {
-    h += '<div class="replaced"><div class="lbl">what it replaced</div>';
-    for (const r of a.replaced) h += '<div><span class="old">' + fmtDate(r.date) + '</span></div>';
-    h += '</div>';
+    const chain = a.replaced.slice().reverse(); // oldest → newest
+    h += '<div class="chain"><div class="lbl">what it replaced</div><div class="chainrow">';
+    chain.forEach((r, i) => {
+      h += '<span class="node"><a href="' + (r.source_url || '#') + '" target="_blank" rel="noopener">' +
+           '<span class="d">' + fmtShort(r.date) + '</span>' +
+           '<span class="tick">proof ↗</span></a></span><span class="arrow">→</span>';
+    });
+    h += '<span class="node cur"><span class="d">' + fmtShort(a.date) + '</span>' +
+         '<span class="tick">today\'s date</span></span>';
+    h += '</div><div class="chainnote">each struck date is its own official notice — click one, read the proof yourself</div></div>';
   }
+
   if (a.other_deadlines && a.other_deadlines.length) {
-    h += '<div class="others">also: ' + a.other_deadlines.map(d =>
-      '<b>' + fmtDate(d.date) + '</b> ' + kindLabel(d.kind)).join(' · ') + '</div>';
+    h += '<div class="others"><div class="lbl">also on the record</div>' + a.other_deadlines.map(d =>
+      '<b>' + fmtDate(d.date) + '</b> — ' + kindLabel(d.kind)).join('<br>') + '</div>';
   }
   h += '</div>';
   return h;
@@ -176,15 +260,16 @@ async function loadSchemes() {
     const data = await r.json();
     const el = document.getElementById('schemes');
     if (!data.schemes.length) { el.innerHTML = '<div class="spin">nothing indexed yet</div>'; return; }
-    el.innerHTML = data.schemes.map(s => {
+    el.innerHTML = data.schemes.filter(s => s.scheme_key !== 'unknown').map(s => {
       const main = s.deadlines.find(d => d.kind === 'student_last_date') || s.deadlines[0];
       const cls = main.days_left < 0 ? ' past' : '';
-      return '<div class="scheme-row" onclick="q.value=\'' + s.scheme_key.replace(/'/g, '') + '\';ask()">' +
-        '<span>' + s.scheme_key + '</span>' +
+      const qtext = (s.name || s.scheme_key).replace(/'/g, '');
+      return '<div class="scheme-row" onclick="q.value=\'' + qtext + '\';ask()">' +
+        '<span class="nm">' + esc(s.name || s.scheme_key) + '<small>' + esc(s.scheme_key) + '</small></span>' +
         '<span class="d' + cls + '">' + fmtDate(main.date) + '</span></div>';
     }).join('');
   } catch (e) {
-    document.getElementById('schemes').innerHTML = '<div class="err">failed to load index</div>';
+    document.getElementById('schemes').innerHTML = '<div class="err">failed to load ledger</div>';
   }
 }
 loadSchemes();
