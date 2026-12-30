@@ -7,7 +7,7 @@ GET /api/scheme/{key} -> full date history for one scheme
 GET /api/health
 """
 import re
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from fastapi import FastAPI, Depends, Query
@@ -25,6 +25,14 @@ bootstrap()
 
 app = FastAPI(title="KabTak", version="0.1.0")
 app.mount("/fonts", StaticFiles(directory=Path(__file__).parent / "static" / "fonts"), name="fonts")
+
+
+IST = timezone(timedelta(hours=5, minutes=30))  # fixed offset: India has no daylight saving
+
+
+def today_ist() -> date:
+    """Today's date in India, wherever the server runs. Deadlines end at midnight IST."""
+    return datetime.now(IST).date()
 
 
 def stop_words(q: str) -> list[str]:
@@ -116,7 +124,7 @@ def deadline_dict(dl: Deadline, notice: Notice, extraction: Extraction) -> dict:
     return {
         "kind": dl.kind,
         "date": dl.date_value.isoformat(),
-        "days_left": (dl.date_value - date.today()).days,
+        "days_left": (dl.date_value - today_ist()).days,
         "is_current": dl.is_current,
         "verbatim": dl.raw_text,
         "source_url": notice.source_url,
@@ -157,7 +165,7 @@ def schemes(db: Session = Depends(get_db)):
                    .first())
             e["name"] = row[0] if row else skey
         e["deadlines"].append({"kind": kind, "date": dv.isoformat(),
-                               "days_left": (dv - date.today()).days})
+                               "days_left": (dv - today_ist()).days})
     return {"schemes": sorted(by_scheme.values(), key=lambda x: x["scheme_key"])}
 
 
@@ -224,7 +232,7 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
     ext = db.get(Extraction, primary.extraction_id)
     notice = db.get(Notice, ext.notice_id)
 
-    today = date.today()
+    today = today_ist()
     days_left = (primary.date_value - today).days
     status = "open" if days_left >= 0 else "closed"
 
