@@ -95,6 +95,9 @@ def regex_proposals(text: str) -> list[dict]:
     return out
 
 
+_last_meta = {"eligibility": [], "scheme_name": None}
+
+
 LLM_PROMPT = """You are reading an Indian government notice. Extract deadline/date facts as JSON.
 
 Rules:
@@ -103,10 +106,15 @@ Rules:
 - scheme_name: the scheme this notice is about, exactly as written (null if unclear).
 - notice_type: one of extension | announcement | correction | result | other.
 
+Also extract ELIGIBILITY: who may apply, as short verbatim phrases copied exactly from the text
+(e.g. "meritorious students from economically weaker sections", "Class IX students",
+"wards of Beedi, Cinema, and Mine workers"). Copy exact phrases only, never paraphrase.
+
 Return ONLY JSON of this shape:
 {{
   "scheme_name": str | null,
   "notice_type": str,
+  "eligibility": ["exact phrase", ...],
   "deadlines": [
     {{"kind": "student_last_date|institute_verification|l2_verification|renewal_last_date|effective_date|other",
       "date_text": "the date exactly as written",
@@ -137,6 +145,9 @@ def llm_proposals(text: str) -> list[dict]:
         parsed = json.loads(raw)
     except Exception:
         return []
+    global _last_meta
+    _last_meta = {"eligibility": parsed.get("eligibility") or [],
+                  "scheme_name": parsed.get("scheme_name")}
     out = []
     for d in parsed.get("deadlines", []):
         if d.get("verbatim") and d.get("date_text"):
@@ -149,3 +160,7 @@ def llm_proposals(text: str) -> list[dict]:
                 "notice_type": parsed.get("notice_type"),
             })
     return out
+
+
+def llm_last_meta() -> dict:
+    return _last_meta or {"eligibility": [], "scheme_name": None}

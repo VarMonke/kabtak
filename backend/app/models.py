@@ -56,6 +56,7 @@ class Extraction(Base):
     scheme_key = Column(String, index=True)          # normalized for linking
     notice_type = Column(String)                     # extension | announcement | correction | result | other
     verbatim_sentence = Column(Text)                 # exact line the date came from
+    eligibility = Column(Text)                       # JSON list of verbatim-verified phrases
     verified = Column(Boolean, default=False)        # verbatim found in raw_text
     model = Column(String)
     created_at = Column(DateTime, default=datetime.utcnow)

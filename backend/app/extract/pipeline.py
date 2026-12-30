@@ -1,12 +1,13 @@
 """Extraction pipeline: propose (regex fast path, LLM fallback) -> verify -> store."""
+import json
 import re
 from datetime import datetime, date
 
 from sqlalchemy.orm import Session
 
 from ..models import Notice, Extraction, Deadline
-from .llm import regex_proposals, llm_proposals
-from .verify import verify_proposal
+from .llm import regex_proposals, llm_proposals, llm_last_meta
+from .verify import verify_proposal, normalize
 
 
 NAME_CANDIDATE_RE = re.compile(
@@ -76,6 +77,11 @@ def process_notice(db: Session, notice: Notice) -> dict:
         proposals = proposals + [r for r in regex_proposals(notice.raw_text)
                                  if r["date_text"] not in {p["date_text"] for p in proposals}]
 
+    # eligibility phrases face the same judge: verbatim in the notice or dropped
+    norm_text = normalize(notice.raw_text)
+    elig = [ph for ph in (llm_last_meta().get("eligibility") if proposals else [])
+            if ph and normalize(ph) in norm_text]
+
     verified, dropped = [], 0
     for p in proposals:
         v = verify_proposal(p, notice.raw_text)
@@ -94,6 +100,7 @@ def process_notice(db: Session, notice: Notice) -> dict:
         scheme_key=skey,
         notice_type=first.get("notice_type") or "announcement",
         verbatim_sentence=first["verbatim"],
+        eligibility=json.dumps(elig),
         verified=True,
         model=first.get("source", "regex"),
     )
