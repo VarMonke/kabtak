@@ -56,6 +56,9 @@ def regex_proposals(text: str) -> list[dict]:
             before = low[max(0, m.start() - 40):m.start()]
             if re.search(r"as on\s*$", before):
                 continue
+            # skip opening dates — 'open with effect from X' is a start, not a deadline
+            if re.search(r"(open|wef|with effect)\s+(for|from|w\.e\.f)", low) and "last date" not in low:
+                continue
             window = low[max(0, m.start() - 90):m.start()]
             # verification hints beat everything when present near the date —
             # 'last date for INO verification' is a verification deadline, not student
