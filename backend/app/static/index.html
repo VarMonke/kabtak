@@ -4,286 +4,475 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KabTak — कब तक?</title>
+<meta name="description" content="Ask about any scholarship or government notice. Get today's last date, what it replaced, and the exact line that proves it.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171717'/%3E%3Cpath d='M16 7v12' stroke='%23858585' stroke-width='2'/%3E%3Ccircle cx='16' cy='7.5' r='2.5' fill='%23858585'/%3E%3Ccircle cx='16' cy='22' r='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  @font-face { font-family: "Geist"; font-weight: 400 600; font-display: swap; src: url("/fonts/geist-latin.woff2") format("woff2"); }
+  /* Devanagari only: fetched when Hindi is on screen */
+  @font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("/fonts/poppins-devanagari-400.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC; }
+  @font-face { font-family: "Poppins"; font-weight: 500 600; font-display: swap; src: url("/fonts/poppins-devanagari-600.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC; }
+
   :root {
-    --paper: #f6f2e9; --paper2: #efe9db; --ink: #1c1913; --ink-soft: #4a4437;
-    --ink-faint: #8a8172; --rule: #d8d0be; --saffron: #c8551b; --saffron-soft: #e8a05c;
-    --green: #2e7d43; --red: #b3382c; --blue: #2c5aa0; --hl: #ffe9a8;
+    color-scheme: light dark;
+    --bg: #ffffff; --raised: #ffffff; --hover: #f5f5f5; --line: #e8e8e8; --line-strong: #d4d4d4;
+    --text: #171717; --text-2: #525252; --text-3: #6b6b6b;
+    --open: #18794e; --soon: #8f5600; --closed: #c02a2f; --focus: #0068d6;
+    --accent: #b0125b; --fill: #b0125b; --fill-hover: #8f0c49;
+    --lift: 0 1px 2px rgba(0,0,0,.05), 0 4px 12px rgba(0,0,0,.04);
   }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0c0c0c; --raised: #141414; --hover: #1a1a1a; --line: #262626; --line-strong: #3a3a3a;
+      --text: #ededed; --text-2: #a8a8a8; --text-3: #8f8f8f;
+      --open: #4cc38a; --soon: #f0a83c; --closed: #ff7b80; --focus: #52a8ff;
+      --accent: #f27bb0; --fill: #bd1a68; --fill-hover: #d02a7a;
+      --lift: 0 1px 2px rgba(0,0,0,.4);
+    }
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { font-size: 16.5px; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background: var(--paper);
-    background-image: radial-gradient(#00000008 1px, transparent 1px);
-    background-size: 22px 22px;
-    color: var(--ink);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    min-height: 100vh;
+    background: var(--bg); color: var(--text); min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column;
+    font: 400 15px/1.55 "Geist", "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 44px 22px 90px; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; }
+  a { color: inherit; }
+  ol, ul { list-style: none; }
+  ::selection { background: var(--text); color: var(--bg); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
-  /* masthead */
-  .masthead { border-bottom: 3px double var(--ink); padding-bottom: 18px; margin-bottom: 26px; }
-  .masthead .row { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
-  h1 { font-size: 44px; letter-spacing: -1px; font-weight: 800; }
-  h1 .hi { color: var(--saffron); font-weight: 400; font-size: 30px; margin-left: 8px; }
-  .dateline { font-size: 13px; color: var(--ink-faint); font-style: italic; }
-  .tagline { margin-top: 8px; font-size: 15.5px; color: var(--ink-soft); line-height: 1.5; }
-  .tagline b { color: var(--ink); }
+  .col { width: 100%; max-width: 688px; margin: 0 auto; padding: 0 24px; }
 
-  /* ask bar */
-  .askbar { display: flex; gap: 0; margin: 22px 0 8px; border: 2px solid var(--ink); border-radius: 4px; overflow: hidden; background: #fffdf7; box-shadow: 4px 4px 0 var(--rule); }
-  input[type=text] {
-    flex: 1; border: none; background: transparent; color: var(--ink);
-    padding: 15px 16px; font-size: 16.5px; outline: none; font-family: inherit;
-  }
-  input[type=text]::placeholder { color: var(--ink-faint); font-style: italic; }
-  button {
-    background: var(--ink); color: var(--paper); border: none; padding: 0 26px;
-    font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; letter-spacing: 0.3px;
-  }
-  button:hover { background: var(--saffron); }
-  button:disabled { opacity: 0.5; cursor: wait; }
-  .examples { font-size: 13.5px; color: var(--ink-faint); margin-bottom: 30px; }
-  .examples span { cursor: pointer; color: var(--blue); margin-right: 14px; border-bottom: 1px dashed var(--blue); }
-  .examples span:hover { color: var(--saffron); border-color: var(--saffron); }
+  /* top bar */
+  .top { border-bottom: 1px solid var(--line); }
+  .top .col { max-width: none; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--text-3); }
+  h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 a { display: block; padding: 6px 0; color: var(--text); text-decoration: none; }
+  h1 span { color: var(--accent); font-weight: 600; margin-left: 7px; }
+  .top .end { display: flex; align-items: center; gap: 20px; }
+  .lang { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text); transition: background-color .15s; }
+  .lang:hover { background: var(--hover); }
 
-  /* answer card — the document */
-  .card {
-    background: #fffdf7; border: 1px solid var(--rule); border-radius: 3px;
-    padding: 30px 30px 24px; margin-bottom: 20px; position: relative;
-    box-shadow: 0 1px 0 var(--rule), 6px 8px 0 rgba(28,25,19,0.05);
-  }
-  .card::before {
-    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
-    background: repeating-linear-gradient(90deg, var(--saffron) 0 22px, var(--ink) 22px 44px);
-    border-radius: 3px 3px 0 0;
-  }
-  .statusline { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .status { font-weight: 800; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 12px; border: 2px solid; border-radius: 3px; }
-  .status.open { color: var(--green); border-color: var(--green); }
-  .status.closed { color: var(--red); border-color: var(--red); }
-  .kindlbl { font-size: 13px; color: var(--ink-faint); font-style: italic; }
+  main.col { flex: 1; padding-top: 80px; }
+  .asked main.col { padding-top: 32px; }
 
-  .bigdate { font-size: 52px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin: 14px 0 2px; }
-  .days { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
-  .days.left { color: var(--saffron); }
-  .days.past { color: var(--red); }
-  .scheme-name { color: var(--ink-soft); font-size: 14.5px; line-height: 1.45; margin-bottom: 4px; }
+  /* intro: steps aside once there is an answer to read */
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
+  .intro .kolam { width: 168px; }
+  .intro p:first-child { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+  .intro p + p { margin-top: 12px; color: var(--text-2); max-width: 58ch; text-wrap: pretty; }
+  :lang(hi) .intro p:first-child, :lang(hi) .none p:first-child { line-height: 1.4; letter-spacing: 0; }
 
-  /* the verbatim evidence — highlighter strip */
-  .evidence { margin: 20px 0 8px; }
-  .evidence .lbl, .chain .lbl, .others .lbl, .whychips .lbl {
-    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
-    color: var(--ink-faint); margin-bottom: 8px; font-family: ui-monospace, Menlo, monospace;
-  }
-  .verbatim {
-    background: linear-gradient(104deg, transparent 0%, var(--hl) 4%, var(--hl) 96%, transparent 100%);
-    padding: 10px 14px; font-size: 15.5px; line-height: 1.6; font-style: italic; color: var(--ink);
-  }
-  .stamp {
-    display: inline-block; margin-top: 10px; padding: 3px 10px;
-    border: 2px solid var(--green); color: var(--green); border-radius: 3px;
-    font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; font-weight: 700;
-    letter-spacing: 1.5px; text-transform: uppercase; transform: rotate(-1.5deg); opacity: 0.9;
-  }
-  .metaline { font-size: 13px; color: var(--ink-faint); margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
-  .metaline a { color: var(--blue); text-decoration: none; border-bottom: 1px solid var(--blue); font-weight: 600; }
-  .metaline a:hover { color: var(--saffron); border-color: var(--saffron); }
+  /* kolam: drawn afresh each morning. whole while a scheme is open, washed out once it closes */
+  .kolam { flex: none; aspect-ratio: 1; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; overflow: visible; }
+  .kolam .dots { stroke: var(--text); stroke-width: 4; }
+  .kolam .line { animation: draw 1.2s cubic-bezier(.3,0,.1,1); }
+  .kolam.faded { stroke: var(--line-strong); } .kolam.faded .dots { stroke: var(--text-3); } .kolam.faded .line { animation: none; }
+  @keyframes draw { from { stroke-dasharray: 0 1; } to { stroke-dasharray: 1 0; } }
+  .border { display: block; width: 100%; height: 48px; margin-bottom: 24px; }
+  .border path { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; } .border .dots { stroke: var(--text); stroke-width: 3; }
+  .asked .intro, .asked .examples { display: none; }
 
-  /* chain timeline */
-  .chain { margin-top: 20px; padding-top: 16px; border-top: 1px dashed var(--rule); }
-  .chainrow { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 0; margin-top: 4px; }
-  .node { display: inline-flex; flex-direction: column; align-items: center; padding: 2px 6px; }
-  .node a { text-decoration: none; color: inherit; display: flex; flex-direction: column; align-items: center; }
-  .node .d { font-size: 14.5px; font-weight: 700; color: var(--ink-faint); text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 2px; }
-  .node.cur .d { color: var(--ink); text-decoration: none; font-size: 16px; background: var(--hl); padding: 1px 8px; }
-  .node .tick { font-size: 10px; color: var(--ink-faint); margin-top: 2px; }
-  .node.cur .tick { color: var(--saffron); font-weight: 700; }
-  .node a:hover .d { color: var(--blue); }
-  .arrow { color: var(--ink-faint); font-size: 15px; padding: 0 2px; align-self: flex-start; margin-top: 4px; }
-  .chainnote { font-size: 12.5px; color: var(--ink-faint); font-style: italic; margin-top: 8px; }
-
-  .whychips { margin-top: 14px; }
-  .whychips .chip {
-    display: inline-block; background: var(--paper2); border: 1px solid var(--rule);
-    border-radius: 999px; padding: 3px 12px; margin: 0 6px 6px 0; font-size: 13px;
-    color: var(--ink-soft); font-style: italic;
+  /* ask */
+  .ask {
+    display: flex; align-items: center; height: 52px; padding: 0 8px 0 16px; gap: 12px;
+    background: var(--raised); border: 1px solid var(--line-strong); border-radius: 10px; box-shadow: var(--lift);
+    transition: border-color .15s;
   }
-  .others { margin-top: 16px; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
-  .others b { color: var(--ink); }
+  .ask:hover { border-color: var(--text-3); }
+  .ask:has(input:focus) { border-color: var(--text); box-shadow: 0 0 0 1px var(--text), var(--lift); }
+  .ask > .ico { color: var(--text-3); }
+  .ask input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: 16px; }
+  .ask input::placeholder { color: var(--text-3); opacity: 1; }
+  kbd { font: inherit; font-size: 12px; line-height: 20px; min-width: 20px; text-align: center; color: var(--text-3); border: 1px solid var(--line); border-radius: 4px; }
+  .ask:focus-within kbd { visibility: hidden; }
+  .ask button { height: 36px; padding: 0 16px; border-radius: 6px; background: var(--fill); color: #fff; font-size: 14px; font-weight: 500; transition: background-color .15s, opacity .15s; }
+  .ask button:hover { background: var(--fill-hover); }
+  .ask button[aria-disabled=true] { opacity: .5; cursor: wait; }
 
-  .nope { text-align: center; padding: 34px 26px; color: var(--ink-soft); font-size: 15.5px; line-height: 1.7; }
-  .nope small { color: var(--ink-faint); }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .examples button { padding: 5px 11px; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; line-height: 20px; color: var(--text-2); text-align: left; transition: background-color .15s, color .15s; }
+  .examples button:hover { background: var(--hover); color: var(--text); }
 
-  /* the ledger */
-  h2.section {
-    font-size: 13px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 3px;
-    margin: 40px 0 4px; font-family: ui-monospace, Menlo, monospace; font-weight: 600;
+  /* answer */
+  #out { outline: 0; }
+  #out:not(:empty) { margin-top: 40px; }
+  .answer { animation: arrive .18s ease-out; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(4px); } }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .answer .kolam { width: 116px; }
+  .share { display: inline-flex; align-items: center; gap: 8px; height: 36px; margin-top: 16px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background-color .15s; }
+  .share:hover { background: var(--hover); }
+  .state { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--tone); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--tone); }
+  .t-closed .dot, .dot.t-closed { background: none; box-shadow: inset 0 0 0 2px var(--tone); }
+  .t-open { --tone: var(--open); } .t-soon { --tone: var(--soon); } .t-closed { --tone: var(--closed); }
+  .date { margin-top: 6px; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: normal; }
+  .name { margin-top: 8px; font-size: 16px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+  .kind { color: var(--text-2); }
+
+  .part { margin-top: 32px; }
+  h3, h2.cap { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--text-2); margin-bottom: 10px; }
+  .proof { border: 1px solid var(--line); border-radius: 10px; background: var(--raised); }
+  .proof blockquote { padding: 18px 20px; font-size: 16px; line-height: 1.6; color: var(--text-2); overflow-wrap: anywhere; }
+  .proof mark { background: none; color: var(--accent); font-weight: 600; white-space: nowrap; }
+  .proof footer { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 11px 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--text-3); }
+  .proof footer .ok { display: inline-flex; align-items: center; gap: 6px; color: var(--text-2); }
+  .link { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; color: var(--text); font-weight: 500; text-decoration: none; white-space: nowrap; }
+  .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .link .ico { width: 14px; height: 14px; color: var(--text-3); }
+  .proof footer .link { margin-left: auto; }
+
+  /* history: each date the notice has carried, oldest first */
+  .steps li { position: relative; display: grid; grid-template-columns: 8px 124px 1fr auto; gap: 0 14px; align-items: center; padding: 8px 0; font-size: 14px; }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 3.5px; top: calc(50% + 9px); height: calc(100% - 18px); width: 1px; background: var(--line-strong); }
+  .steps .pt { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--text-3); }
+  .steps s { color: var(--text-3); }
+  .steps .note { color: var(--text-3); }
+  .steps .now .pt { background: var(--accent); box-shadow: none; }
+  .steps .now b { font-weight: 600; } .steps .now .note { color: var(--text-2); }
+  .steps .link { font-size: 13px; }
+
+  .facts div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; font-size: 14px; border-bottom: 1px solid var(--line); }
+  .facts div:first-child { border-top: 1px solid var(--line); }
+  .facts dt { color: var(--text-2); }
+  .quotes li + li { margin-top: 4px; }
+
+  .none p { color: var(--text-2); }
+  .none p:first-child { font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--text); margin-bottom: 6px; }
+  .err { color: var(--closed); }
+
+  /* waiting: only appears if the answer is slow */
+  .wait { animation: show 0s .2s both; }
+  .wait i { display: block; height: 14px; border-radius: 4px; background: var(--hover); margin-top: 12px; }
+  .wait i:nth-child(2) { height: 40px; width: 62%; } .wait i:nth-child(1) { width: 24%; } .wait i:nth-child(3) { width: 80%; }
+  @keyframes show { from { visibility: hidden; } }
+
+  /* ledger */
+  .ledger { margin-top: 64px; }
+  .ledger ul { border-top: 1px solid var(--line); }
+  .row { display: grid; grid-template-columns: 8px 1fr auto; gap: 0 14px; width: calc(100% + 24px); margin: 0 -12px; padding: 12px; text-align: left; border-radius: 6px; transition: background-color .15s; }
+  .ledger li { border-bottom: 1px solid var(--line); }
+  .row:hover { background: var(--hover); }
+  .row:focus-visible { outline-offset: -2px; }
+  .row .dot { margin-top: 7px; }
+  .row .nm { min-width: 0; font-size: 14px; line-height: 22px; overflow-wrap: anywhere; }
+  .row .when { font-size: 14px; line-height: 22px; text-align: right; white-space: nowrap; }
+  .row small { display: block; font-size: 13px; line-height: 18px; color: var(--text-3); }
+  .quiet { padding: 14px 0; font-size: 14px; color: var(--text-3); }
+
+  .foot.col { padding-top: 56px; padding-bottom: 32px; font-size: 13px; color: var(--text-3); text-wrap: pretty; }
+
+  @media (max-width: 600px) {
+    .col { padding: 0 16px; }
+    .est { display: none; }
+    main.col { padding-top: 48px; } .asked main.col { padding-top: 20px; }
+    .intro { flex-direction: column-reverse; align-items: flex-start; gap: 20px; } .intro .kolam { width: 88px; } .answer .kolam { display: none; }
+    .intro p:first-child { font-size: 26px; }
+    kbd { display: none; }
+    .date { font-size: 34px; }
+    .proof footer .link { margin-left: 0; width: 100%; padding: 6px 0; }
+    .steps li { grid-template-columns: 8px 1fr auto; }
+    .steps .note { grid-column: 2; grid-row: 2; font-size: 13px; }
+    .steps .link { grid-column: 3; grid-row: 1 / span 2; padding: 8px 0; }
+    .steps .pt { grid-row: 1 / span 2; }
+    .examples button { padding: 7px 11px; }
   }
-  .secrule { border: none; border-top: 1px solid var(--rule); margin-bottom: 14px; }
-  .scheme-row {
-    background: transparent; border-bottom: 1px solid var(--rule);
-    padding: 13px 4px; font-size: 15px; cursor: pointer;
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-  }
-  .scheme-row:hover { background: var(--paper2); }
-  .scheme-row .nm { line-height: 1.35; }
-  .scheme-row .nm small { display: block; color: var(--ink-faint); font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
-  .scheme-row .d { color: var(--saffron); font-weight: 700; white-space: nowrap; font-size: 14.5px; }
-  .scheme-row .d.past { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: var(--red); }
-
-  .spin { color: var(--ink-faint); font-size: 14.5px; padding: 26px; text-align: center; font-style: italic; }
-  .err { color: var(--red); font-size: 14px; padding: 12px 0; }
-  footer { margin-top: 56px; padding-top: 14px; border-top: 1px solid var(--rule); font-size: 12.5px; color: var(--ink-faint); text-align: center; font-style: italic; }
+  @media (prefers-reduced-motion: reduce) { .answer, .kolam .line { animation: none; } * { transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="masthead">
-    <div class="row">
-      <h1>KabTak<span class="hi">कब तक?</span></h1>
-      <div class="dateline">est. CodeSolstice '26 · New Delhi</div>
+<header class="top">
+  <div class="col">
+    <h1><a href="/" id="home">KabTak<span lang="hi">कब तक?</span></a></h1>
+    <div class="end"><span class="est">est. CodeSolstice '26 · New Delhi</span><button type="button" class="lang" id="lang" lang="hi">हिन्दी</button></div>
+  </div>
+</header>
+
+<main class="col">
+  <div class="intro">
+    <div>
+    <p data-t="ask1">Ask about any scholarship or government notice.</p>
+    <p data-t="ask2">Get today's last date, what it replaced, and the exact line that proves it. Read from official pages, verified word for word.</p>
     </div>
-    <div class="tagline">Ask about any scholarship or government notice. Get <b>today's</b> last date,
-      <b>what it replaced</b>, and <b>the exact line that proves it</b> — read from official pages, verified word for word.</div>
+    <svg class="kolam" id="kolam" viewBox="-1 -1 184 184" aria-hidden="true"><path class="line" pathLength="1" d="M13 80.6C18.5 80.6 20.5 85.5 26 91C31.5 96.5 33.5 98.5 39 104C44.5 109.5 46.5 111.5 52 117C57.5 122.5 59.5 124.5 65 130C70.5 135.5 72.5 137.5 78 143C83.5 148.5 85.5 150.5 91 156C96.5 161.5 101.4 163.5 101.4 169C101.4 174.5 96.5 179.4 91 179.4C85.5 179.4 80.6 174.5 80.6 169C80.6 163.5 85.5 161.5 91 156C96.5 150.5 98.5 148.5 104 143C109.5 137.5 111.5 135.5 117 130C122.5 124.5 124.5 122.5 130 117C135.5 111.5 137.5 109.5 143 104C148.5 98.5 150.5 96.5 156 91C161.5 85.5 163.5 80.6 169 80.6C174.5 80.6 179.4 85.5 179.4 91C179.4 96.5 174.5 101.4 169 101.4C163.5 101.4 161.5 96.5 156 91C150.5 85.5 148.5 83.5 143 78C137.5 72.5 135.5 70.5 130 65C124.5 59.5 122.5 57.5 117 52C111.5 46.5 109.5 44.5 104 39C98.5 33.5 96.5 31.5 91 26C85.5 20.5 80.6 18.5 80.6 13C80.6 7.5 85.5 2.6 91 2.6C96.5 2.6 101.4 7.5 101.4 13C101.4 18.5 96.5 20.5 91 26C85.5 31.5 83.5 33.5 78 39C72.5 44.5 70.5 46.5 65 52C59.5 57.5 57.5 59.5 52 65C46.5 70.5 44.5 72.5 39 78C33.5 83.5 31.5 85.5 26 91C20.5 96.5 18.5 101.4 13 101.4C7.5 101.4 2.6 96.5 2.6 91C2.6 85.5 7.5 80.6 13 80.6Z"/><path class="line" pathLength="1" d="M39 54.6C44.5 54.6 46.5 59.5 52 65C57.5 70.5 59.5 75.4 65 75.4C70.5 75.4 75.4 70.5 75.4 65C75.4 59.5 70.5 57.5 65 52C59.5 46.5 54.6 44.5 54.6 39C54.6 33.5 59.5 28.6 65 28.6C70.5 28.6 72.5 33.5 78 39C83.5 44.5 85.5 46.5 91 52C96.5 57.5 101.4 59.5 101.4 65C101.4 70.5 96.5 72.5 91 78C85.5 83.5 83.5 85.5 78 91C72.5 96.5 70.5 101.4 65 101.4C59.5 101.4 57.5 96.5 52 91C46.5 85.5 44.5 83.5 39 78C33.5 72.5 28.6 70.5 28.6 65C28.6 59.5 33.5 54.6 39 54.6Z"/><path class="line" pathLength="1" d="M52 91C46.5 96.5 44.5 98.5 39 104C33.5 109.5 28.6 111.5 28.6 117C28.6 122.5 33.5 127.4 39 127.4C44.5 127.4 46.5 122.5 52 117C57.5 111.5 59.5 106.6 65 106.6C70.5 106.6 75.4 111.5 75.4 117C75.4 122.5 70.5 124.5 65 130C59.5 135.5 54.6 137.5 54.6 143C54.6 148.5 59.5 153.4 65 153.4C70.5 153.4 72.5 148.5 78 143C83.5 137.5 85.5 135.5 91 130C96.5 124.5 101.4 122.5 101.4 117C101.4 111.5 96.5 109.5 91 104C85.5 98.5 83.5 96.5 78 91C72.5 85.5 70.5 80.6 65 80.6C59.5 80.6 57.5 85.5 52 91Z"/><path class="line" pathLength="1" d="M104 39C98.5 44.5 96.5 46.5 91 52C85.5 57.5 80.6 59.5 80.6 65C80.6 70.5 85.5 72.5 91 78C96.5 83.5 98.5 85.5 104 91C109.5 96.5 111.5 101.4 117 101.4C122.5 101.4 124.5 96.5 130 91C135.5 85.5 137.5 83.5 143 78C148.5 72.5 153.4 70.5 153.4 65C153.4 59.5 148.5 54.6 143 54.6C137.5 54.6 135.5 59.5 130 65C124.5 70.5 122.5 75.4 117 75.4C111.5 75.4 106.6 70.5 106.6 65C106.6 59.5 111.5 57.5 117 52C122.5 46.5 127.4 44.5 127.4 39C127.4 33.5 122.5 28.6 117 28.6C111.5 28.6 109.5 33.5 104 39Z"/><path class="line" pathLength="1" d="M104 91C98.5 96.5 96.5 98.5 91 104C85.5 109.5 80.6 111.5 80.6 117C80.6 122.5 85.5 124.5 91 130C96.5 135.5 98.5 137.5 104 143C109.5 148.5 111.5 153.4 117 153.4C122.5 153.4 127.4 148.5 127.4 143C127.4 137.5 122.5 135.5 117 130C111.5 124.5 106.6 122.5 106.6 117C106.6 111.5 111.5 106.6 117 106.6C122.5 106.6 124.5 111.5 130 117C135.5 122.5 137.5 127.4 143 127.4C148.5 127.4 153.4 122.5 153.4 117C153.4 111.5 148.5 109.5 143 104C137.5 98.5 135.5 96.5 130 91C124.5 85.5 122.5 80.6 117 80.6C111.5 80.6 109.5 85.5 104 91Z"/><path class="dots" d="M13 91h0M39 65h0M39 91h0M39 117h0M65 39h0M65 65h0M65 91h0M65 117h0M65 143h0M91 13h0M91 39h0M91 65h0M91 91h0M91 117h0M91 143h0M91 169h0M117 39h0M117 65h0M117 91h0M117 117h0M117 143h0M143 65h0M143 91h0M143 117h0M169 91h0"/></svg>
   </div>
 
-  <div class="askbar">
-    <input type="text" id="q" placeholder="Is the Central Sector Scholarship still open?" autofocus>
-    <button id="go" onclick="ask()">Ask</button>
+  <form class="ask" id="askform" role="search">
+    <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+    <input type="text" id="q" aria-label="Your question" placeholder="Is the Central Sector Scholarship still open?" autocomplete="off" enterkeyhint="search">
+    <kbd aria-hidden="true">/</kbd>
+    <button id="go" data-t="go">Ask</button>
+  </form>
+  <div class="examples" role="group" aria-label="Example questions">
+    <button type="button">csss form kab tak bhar sakte hain</button>
+    <button type="button">did the nmmss date move again</button>
+    <button type="button">i'm in grade 11 and can't pay my fees</button>
+    <button type="button">my father works in a mine</button>
   </div>
-  <div class="examples">
-    try:
-    <span onclick="tryq(this)">did the nmmss date move again</span>
-    <span onclick="tryq(this)">i'm in grade 11 and can't pay my fees</span>
-    <span onclick="tryq(this)">my father works in a mine</span>
-    <span onclick="tryq(this)">central sector scholarship</span>
-  </div>
 
-  <div id="out"></div>
+  <div id="out" tabindex="-1"></div>
+  <div id="say" class="sr" role="status"></div>
 
-  <h2 class="section">The Ledger</h2>
-  <hr class="secrule">
-  <div id="schemes"><div class="spin">reading the record…</div></div>
+  <section class="ledger">
+    <h2 class="cap" data-t="ledger">The Ledger</h2>
+    <div id="schemes"><p class="quiet" data-t="reading">Reading the record…</p></div>
+  </section>
+</main>
 
-  <footer>every answer cites the official page it came from — confirm on the portal before you act ·
-    ai reads the notices; plain code decides what you see</footer>
-</div>
+<footer>
+<p class="foot col" data-t="foot">Every answer cites the official page it came from. Confirm on the portal before you act. AI reads the notices; plain code decides what you see.</p>
+<svg class="border" aria-hidden="true"><defs><pattern id="edge" width="40" height="60" patternUnits="userSpaceOnUse" patternTransform="scale(.8)"><path d="M10 22C14.2 22 15.8 25.8 20 30M20 30C15.8 34.2 14.2 38 10 38M10 38C5.8 38 4.2 34.2 0 30M0 30C4.2 25.8 5.8 22 10 22M30 2C34.2 2 38 5.8 38 10M38 10C38 14.2 34.2 15.8 30 20M30 20C25.8 15.8 22 14.2 22 10M22 10C22 5.8 25.8 2 30 2M30 20C34.2 24.2 35.8 25.8 40 30M40 30C35.8 34.2 34.2 35.8 30 40M30 40C25.8 35.8 24.2 34.2 20 30M20 30C24.2 25.8 25.8 24.2 30 20M30 40C34.2 44.2 38 45.8 38 50M38 50C38 54.2 34.2 58 30 58M30 58C25.8 58 22 54.2 22 50M22 50C22 45.8 25.8 44.2 30 40"/><path class="dots" d="M10 30h0M30 10h0M30 30h0M30 50h0"/></pattern></defs><rect width="100%" height="48" fill="url(#edge)"/></svg>
+</footer>
 
 <script>
-const out = document.getElementById('out');
-const q = document.getElementById('q');
-q.addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
-function tryq(el) { q.value = el.textContent; ask(); }
+const $ = id => document.getElementById(id);
+const out = $('out'), q = $('q'), go = $('go'), say = $('say'), ledger = $('schemes');
 
-function fmtDate(iso) {
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-}
-function fmtShort(iso) {
-  const d = new Date(iso + 'T00:00:00');
-  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-}
-function ago(iso) {
-  if (!iso) return '';
+const icon = d => '<svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="' + d + '"/></svg>';
+const ICON_OUT = icon('M5 11 11 5M6 5h5v5');
+const ICON_CHECK = icon('m3.5 8.5 3 3 6-7');
+const ICON_CHAT = icon('M3 13l.8-2.6A5.5 5.5 0 1 1 5.7 12.3z');
+
+const plural = n => Math.abs(n) + ' day' + (Math.abs(n) === 1 ? '' : 's');
+const EN = {
+  code: 'en',
+  months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  short: m => m.slice(0, 3),
+  question: 'Your question', placeholder: 'Is the Central Sector Scholarship still open?', go: 'Ask',
+  ask1: 'Ask about any scholarship or government notice.',
+  ask2: "Get today's last date, what it replaced, and the exact line that proves it. Read from official pages, verified word for word.",
+  ledger: 'The Ledger', reading: 'Reading the record…', empty: 'Nothing indexed yet.',
+  foot: 'Every answer cites the official page it came from. Confirm on the portal before you act. AI reads the notices; plain code decides what you see.',
+  kinds: { student_last_date: 'Student last date', institute_verification: 'Institute verification', l2_verification: 'L2 verification',
+    renewal_last_date: 'Renewal last date', effective_date: 'In force from', other: 'Date' },
+  sources: { pib: 'Press Information Bureau', nsp_home: 'National Scholarship Portal' },
+  state: n => n < 0 ? 'Closed ' + plural(n) + ' ago' : n === 0 ? 'Open, closes today' : 'Open, ' + plural(n) + ' left',
+  brief: n => n < 0 ? 'Closed ' + plural(n) + ' ago' : n === 0 ? 'Closes today' : plural(n) + ' left',
+  checked: (n, unit) => 'Checked ' + (unit === 'now' ? 'just now' : unit === 'd' ? plural(n) + ' ago' : n + (unit === 'm' ? ' min ago' : ' h ago')),
+  why: 'Why this matches you', line: 'The exact line', verified: 'Verbatim, verified', open: 'Open official page',
+  replaced: 'What it replaced', others: 'Also on the record', notice: 'Notice', noticeFor: d => 'for ' + d, first: 'Replaced',
+  moved: (n, now) => 'Moved ' + plural(n) + (n < 0 ? ' earlier' : ' later') + (now ? ', current last date' : ', then replaced'),
+  share: 'Share on WhatsApp', seen: d => 'As seen on ' + d + '. Dates can move, so check again: ', page: 'Official page: ',
+  busy: 'Reading checked notices…', none: 'No checked notice covers that yet.',
+  none2: 'KabTak only answers from verified sources: no notice, no answer. Everything on record is listed below.',
+  tooShort: 'Type at least 3 characters, such as a scheme name.',
+  script: 'Questions work in English letters for now, for example: nmmss kab tak hai',
+  failed: "Couldn't get an answer just now. Check your connection, then ask again.",
+  ledgerFailed: "Couldn't load the ledger. Reload the page to try again."
+};
+const HI = {
+  code: 'hi',
+  months: ['जनवरी', 'फ़रवरी', 'मार्च', 'अप्रैल', 'मई', 'जून', 'जुलाई', 'अगस्त', 'सितंबर', 'अक्टूबर', 'नवंबर', 'दिसंबर'],
+  short: m => m,
+  question: 'आपका सवाल', placeholder: 'nmmss ki last date kab tak hai', go: 'पूछें',
+  ask1: 'किसी भी छात्रवृत्ति या सरकारी सूचना के बारे में पूछें।',
+  ask2: 'जानें आज की अंतिम तिथि, उससे पहले की तारीखें, और इसे साबित करने वाली सटीक पंक्ति। आधिकारिक पन्नों से पढ़ी गई, शब्द-दर-शब्द जाँची गई।',
+  ledger: 'दर्ज योजनाएँ', reading: 'रिकॉर्ड पढ़ा जा रहा है…', empty: 'अभी कुछ दर्ज नहीं है।',
+  foot: 'हर जवाब के साथ उसके आधिकारिक पन्ने का लिंक है। आगे बढ़ने से पहले पोर्टल पर पुष्टि करें। AI सूचनाएँ पढ़ता है; आपको क्या दिखेगा, यह सामान्य कोड तय करता है।',
+  kinds: { student_last_date: 'छात्रों के लिए अंतिम तिथि', institute_verification: 'संस्थान सत्यापन', l2_verification: 'L2 सत्यापन',
+    renewal_last_date: 'नवीनीकरण की अंतिम तिथि', effective_date: 'लागू होने की तिथि', other: 'तिथि' },
+  sources: { pib: 'पत्र सूचना कार्यालय', nsp_home: 'राष्ट्रीय छात्रवृत्ति पोर्टल' },
+  state: n => n < 0 ? Math.abs(n) + ' दिन पहले बंद हुई' : n === 0 ? 'खुली है, आज अंतिम दिन' : 'खुली है, ' + n + ' दिन बाकी',
+  brief: n => n < 0 ? Math.abs(n) + ' दिन पहले बंद हुई' : n === 0 ? 'आज अंतिम दिन' : n + ' दिन बाकी',
+  checked: (n, unit) => (unit === 'now' ? 'अभी' : n + { m: ' मिनट', h: ' घंटे', d: ' दिन' }[unit] + ' पहले') + ' जाँचा गया',
+  why: 'यह आपसे क्यों मेल खाती है', line: 'सटीक पंक्ति', verified: 'हूबहू, सत्यापित', open: 'आधिकारिक पन्ना खोलें',
+  replaced: 'पहले की तारीखें', others: 'अन्य दर्ज तारीखें', notice: 'सूचना', noticeFor: d => d, first: 'बदली गई',
+  moved: (n, now) => Math.abs(n) + ' दिन ' + (n < 0 ? 'पहले' : 'आगे') + ' की गई, ' + (now ? 'अभी यही मान्य' : 'फिर बदली गई'),
+  share: 'WhatsApp पर भेजें', seen: d => d + ' को देखा गया। तारीख बदल सकती है, फिर से जाँचें: ', page: 'आधिकारिक पन्ना: ',
+  busy: 'जाँची हुई सूचनाएँ पढ़ी जा रही हैं…', none: 'इस पर अभी कोई जाँची हुई सूचना नहीं है।',
+  none2: 'KabTak सिर्फ़ सत्यापित स्रोतों से जवाब देता है: सूचना नहीं, तो जवाब नहीं। जो दर्ज है, वह नीचे है।',
+  tooShort: 'कम से कम 3 अक्षर लिखें, जैसे योजना का नाम।',
+  script: 'अभी सवाल अंग्रेज़ी अक्षरों में ही लिखें, जैसे: nmmss kab tak hai',
+  failed: 'अभी जवाब नहीं मिल सका। इंटरनेट जाँचें और फिर पूछें।',
+  ledgerFailed: 'योजनाएँ लोड नहीं हो सकीं। पन्ना फिर से खोलें।'
+};
+let L = EN;
+
+const parts = iso => iso.split('-').map(Number);
+function fmtDate(iso) { const [y, m, d] = parts(iso); return d + ' ' + L.months[m - 1] + ' ' + y; }
+function fmtShort(iso) { const [y, m, d] = parts(iso); return d + ' ' + L.short(L.months[m - 1]) + ' ' + y; }
+function daysBetween(a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 864e5); }
+function checked(iso) {
   const s = Math.floor((Date.now() - new Date(iso + 'Z')) / 1000);
-  if (s < 90) return 'just now';
-  if (s < 3600) return Math.floor(s/60) + ' min ago';
-  if (s < 86400) return Math.floor(s/3600) + ' h ago';
-  return Math.floor(s/86400) + ' d ago';
+  if (s < 90) return L.checked(0, 'now');
+  if (s < 3600) return L.checked(Math.floor(s / 60), 'm');
+  return s < 86400 ? L.checked(Math.floor(s / 3600), 'h') : L.checked(Math.floor(s / 86400), 'd');
 }
-function kindLabel(k) {
-  return { student_last_date: 'student last date', institute_verification: 'institute verification',
-    l2_verification: 'L2 verification', renewal_last_date: 'renewal last date',
-    effective_date: 'in force from', other: 'date' }[k] || k;
+const kindLabel = k => L.kinds[k] || k;
+const sourceLabel = k => L.sources[k] || k;
+function esc(s) {
+  return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 }
-function esc(s) { return (s || '').replace(/</g, '&lt;'); }
+function link(url, text, hidden) {
+  if (!/^https?:\/\//i.test(url || '')) return '';
+  return '<a class="link" href="' + esc(url) + '" target="_blank" rel="noopener">' + text +
+    (hidden ? '<span class="sr"> ' + hidden + '</span>' : '') + ICON_OUT + '</a>';
+}
+const tone = n => n < 0 ? 'closed' : n <= 7 ? 'soon' : 'open';
+// pick the answer's date out of the official sentence, however the notice wrote it
+function markDate(text, iso) {
+  const [y, m, d] = parts(iso), mon = EN.months[m - 1], M = '(?:' + mon + '|' + mon.slice(0, 3) + ')\\.?', D = '0?' + d + '(?:st|nd|rd|th)?';
+  const re = new RegExp('\\b(?:' + M + '\\s+' + D + ',?\\s+' + y + '|' + D + '\\s+' + M + ',?\\s+' + y + '|0?' + d + '[-./]0?' + m + '[-./]' + y + ')', 'i');
+  const hit = re.exec(text || '');
+  if (!hit) return esc(text);
+  return esc(text.slice(0, hit.index)) + '<mark>' + esc(hit[0]) + '</mark>' + esc(text.slice(hit.index + hit[0].length));
+}
 
-async function ask() {
+$('askform').addEventListener('submit', e => { e.preventDefault(); ask(); });
+document.querySelector('.examples').addEventListener('click', e => pick(e.target.closest('button')));
+ledger.addEventListener('click', e => pick(e.target.closest('.row')));
+function pick(b) { if (b) { q.value = b.dataset.q || b.textContent; ask(true); } }
+
+$('home').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault(); history.pushState(null, '', '/'); reset(); q.focus();
+});
+addEventListener('popstate', fromUrl);
+$('lang').addEventListener('click', () => {
+  setLang(L === EN ? HI : EN); try { localStorage.lang = L.code; } catch {}
+});
+function setLang(l) {
+  L = l; document.documentElement.lang = l.code;
+  document.querySelectorAll('[data-t]').forEach(e => { e.textContent = L[e.dataset.t]; });
+  q.placeholder = L.placeholder; q.setAttribute('aria-label', L.question);
+  $('lang').textContent = l === EN ? 'हिन्दी' : 'English'; $('lang').lang = l === EN ? 'hi' : 'en';
+  paintOut(); paintLedger();
+}
+addEventListener('keydown', e => {
+  if (e.key === '/' && !e.metaKey && !e.ctrlKey && !e.altKey && document.activeElement !== q) { e.preventDefault(); q.focus(); q.select(); }
+});
+function reset() {
+  turn++; q.value = ''; view = null; paintOut(); say.textContent = '';
+  go.removeAttribute('aria-disabled'); document.body.classList.remove('asked'); scrollTo(0, 0);
+}
+function fromUrl() {
+  const asked = new URLSearchParams(location.search).get('q');
+  if (asked) { q.value = asked; ask(false, true); } else reset();
+}
+
+let turn = 0;    // only the latest question may write to the page
+let view = null; // what the answer area shows: { wait } | { answer } | { none } | { error: key }
+let rows = null; // ledger rows, or 'failed'
+
+async function ask(moveFocus, fromHistory) {
   const query = q.value.trim();
-  if (!query) return;
-  document.getElementById('go').disabled = true;
-  out.innerHTML = '<div class="spin">reading checked notices…</div>';
+  if (!query) { q.focus(); return; }
+  const mine = ++turn;
+  if (query.length < 3) return show({ error: 'tooShort' });
+  if (!/[a-z0-9]/i.test(query)) return show({ error: 'script' }); // the matcher only reads Latin letters
+  const url = '/?q=' + encodeURIComponent(query);
+  if (!fromHistory && location.pathname + location.search !== url) history.pushState(null, '', url);
+  document.body.classList.add('asked');
+  show({ wait: true });
+  go.setAttribute('aria-disabled', 'true');
+  if (matchMedia('(pointer: coarse)').matches) q.blur(); // put the phone keyboard away
+  scrollTo(0, 0);
+  if (moveFocus) out.focus({ preventScroll: true });
   try {
     const r = await fetch('/api/ask?q=' + encodeURIComponent(query));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
-    out.innerHTML = data.answer ? renderAnswer(data.answer) :
-      '<div class="card nope">no checked notice covers that yet.' +
-      '<br><small>the index only answers from verified sources — no notice, no answer.' +
-      (data.known_schemes && data.known_schemes.length
-        ? '<br><br>the ledger currently holds:<br>' + data.known_schemes.map(esc).join('<br>') : '') +
-      '</small></div>';
+    if (mine === turn) show(data.answer ? { answer: data.answer } : { none: true });
   } catch (e) {
-    out.innerHTML = '<div class="err">something broke: ' + e.message + '</div>';
+    if (mine === turn) show({ error: 'failed' });
   }
-  document.getElementById('go').disabled = false;
+}
+function show(v) { view = v; go.removeAttribute('aria-disabled'); paintOut(); }
+
+function paintOut() {
+  if (!view) { out.innerHTML = ''; return; }
+  const a = view.answer;
+  if (view.wait) { out.innerHTML = '<div class="wait"><i></i><i></i><i></i></div>'; say.textContent = L.busy; }
+  else if (view.error) { out.innerHTML = '<p class="err">' + L[view.error] + '</p>'; say.textContent = L[view.error]; }
+  else if (view.none) { out.innerHTML = '<div class="answer none"><p>' + L.none + '</p><p>' + L.none2 + '</p></div>'; say.textContent = L.none; }
+  else {
+    out.innerHTML = renderAnswer(a);
+    say.textContent = (a.scheme_name || '') + '. ' + kindLabel(a.kind) + ': ' + fmtDate(a.date) + '. ' + L.state(a.days_left) + '.';
+  }
+}
+
+function shareUrl(a) {
+  const now = new Date(), pad = n => String(n).padStart(2, '0');
+  const today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  // forwards outlive their dates, so the message says when it was seen and links back
+  return 'https://wa.me/?text=' + encodeURIComponent('*' + (a.scheme_name || '') + '*\n' + kindLabel(a.kind) + ': ' + fmtDate(a.date) +
+    '\n\n' + L.seen(fmtDate(today)) + location.href + (a.source_url ? '\n' + L.page + a.source_url : ''));
 }
 
 function renderAnswer(a) {
-  const open = a.status === 'open';
-  const daysTxt = a.days_left >= 0
-    ? (a.days_left === 0 ? 'closes today' : a.days_left + ' day' + (a.days_left === 1 ? '' : 's') + ' left')
-    : 'closed ' + Math.abs(a.days_left) + ' day' + (Math.abs(a.days_left) === 1 ? '' : 's') + ' ago';
-  let h = '<div class="card">';
-  h += '<div class="statusline"><span class="status ' + a.status + '">' +
-       (open ? 'Open' : 'Closed') + '</span>' +
-       '<span class="kindlbl">' + kindLabel(a.kind) + '</span></div>';
-  h += '<div class="bigdate">' + fmtDate(a.date) + '</div>';
-  h += '<div class="days ' + (open ? 'left' : 'past') + '">' + daysTxt + '</div>';
-  h += '<div class="scheme-name">' + esc(a.scheme_name) + '</div>';
+  const past = a.days_left < 0;
+  let h = '<article class="answer"><div class="head"><div>' +
+    '<p class="state t-' + tone(a.days_left) + '"><span class="dot"></span>' + L.state(a.days_left) + '</p>' +
+    '<p class="date">' + fmtDate(a.date) + '</p>' +
+    '<h2 class="name" lang="en">' + esc(a.scheme_name) + '</h2>' +
+    '<p class="kind">' + esc(kindLabel(a.kind)) + '</p></div>' +
+    '<svg class="kolam' + (past ? ' faded' : '') + '" viewBox="-1 -1 184 184" aria-hidden="true">' + $('kolam').innerHTML + '</svg></div>' +
+    '<a class="share" href="' + esc(shareUrl(a)) + '" target="_blank" rel="noopener">' + ICON_CHAT + L.share + '</a>';
 
   if (a.matched_eligibility && a.matched_eligibility.length) {
-    h += '<div class="whychips"><div class="lbl">why this matches you</div>' +
-         a.matched_eligibility.map(ph => '<span class="chip">“' + esc(ph) + '”</span>').join('') + '</div>';
+    h += '<section class="part"><h3>' + L.why + '</h3><ul class="quotes" lang="en">' +
+      a.matched_eligibility.map(p => '<li>“' + esc(p) + '”</li>').join('') + '</ul></section>';
   }
-  h += '<div class="evidence"><div class="lbl">the exact line</div>' +
-       '<div class="verbatim">“' + esc(a.verbatim) + '”</div>' +
-       '<span class="stamp">✓ verbatim · verified</span></div>';
 
-  h += '<div class="metaline"><a href="' + a.source_url + '" target="_blank" rel="noopener">open the official page ↗</a>' +
-       '<span>source: ' + esc(a.source) + '</span><span>checked ' + ago(a.last_checked) + '</span></div>';
+  h += '<section class="part"><h3>' + L.line + '</h3><div class="proof">' +
+    '<blockquote lang="en">“' + markDate(a.verbatim, a.date) + '”</blockquote>' +
+    '<footer><span class="ok">' + ICON_CHECK + L.verified + '</span><span>' + esc(sourceLabel(a.source)) + '</span>' +
+    (a.last_checked ? '<span>' + checked(a.last_checked) + '</span>' : '') +
+    link(a.source_url, L.open) + '</footer></div></section>';
 
   if (a.replaced && a.replaced.length) {
-    const chain = a.replaced.slice().reverse(); // oldest → newest
-    h += '<div class="chain"><div class="lbl">what it replaced</div><div class="chainrow">';
-    chain.forEach((r, i) => {
-      h += '<span class="node"><a href="' + (r.source_url || '#') + '" target="_blank" rel="noopener">' +
-           '<span class="d">' + fmtShort(r.date) + '</span>' +
-           '<span class="tick">proof ↗</span></a></span><span class="arrow">→</span>';
-    });
-    h += '<span class="node cur"><span class="d">' + fmtShort(a.date) + '</span>' +
-         '<span class="tick">today\'s date</span></span>';
-    h += '</div><div class="chainnote">each struck date is its own official notice — click one, read the proof yourself</div></div>';
+    const old = a.replaced.slice().reverse(); // oldest → newest
+    const step = (r, i, now) => '<li' + (now ? ' class="now"' : '') + '><span class="pt"></span>' +
+      (now ? '<b>' + fmtShort(r.date) + '</b>' : '<s>' + fmtShort(r.date) + '</s>') +
+      '<span class="note">' + (i ? L.moved(daysBetween(old[i - 1].date, r.date), now) : L.first) + '</span>' +
+      link(r.source_url, L.notice, L.noticeFor(fmtShort(r.date))) + '</li>';
+    h += '<section class="part"><h3>' + L.replaced + '</h3><ol class="steps">' +
+      old.map((r, i) => step(r, i)).join('') + step(a, old.length, true) + '</ol></section>';
   }
 
   if (a.other_deadlines && a.other_deadlines.length) {
-    h += '<div class="others"><div class="lbl">also on the record</div>' + a.other_deadlines.map(d =>
-      '<b>' + fmtDate(d.date) + '</b> — ' + kindLabel(d.kind)).join('<br>') + '</div>';
+    h += '<section class="part"><h3>' + L.others + '</h3><dl class="facts">' + a.other_deadlines.map(d =>
+      '<div><dt>' + esc(kindLabel(d.kind)) + '</dt><dd>' + fmtShort(d.date) + '</dd></div>').join('') + '</dl></section>';
   }
-  h += '</div>';
-  return h;
+  return h + '</article>';
 }
 
 async function loadSchemes() {
   try {
     const r = await fetch('/api/schemes');
-    const data = await r.json();
-    const el = document.getElementById('schemes');
-    if (!data.schemes.length) { el.innerHTML = '<div class="spin">nothing indexed yet</div>'; return; }
-    el.innerHTML = data.schemes.filter(s => s.scheme_key !== 'unknown').map(s => {
-      const main = s.deadlines.find(d => d.kind === 'student_last_date') || s.deadlines[0];
-      const cls = main.days_left < 0 ? ' past' : '';
-      const qtext = (s.name || s.scheme_key).replace(/'/g, '');
-      return '<div class="scheme-row" onclick="q.value=\'' + qtext + '\';ask()">' +
-        '<span class="nm">' + esc(s.name || s.scheme_key) + '<small>' + esc(s.scheme_key) + '</small></span>' +
-        '<span class="d' + cls + '">' + fmtDate(main.date) + '</span></div>';
-    }).join('');
-  } catch (e) {
-    document.getElementById('schemes').innerHTML = '<div class="err">failed to load ledger</div>';
-  }
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    rows = (await r.json()).schemes.filter(s => s.scheme_key !== 'unknown')
+      // a different kind of date must not pass for the student deadline
+      .map(s => ({ name: s.name || s.scheme_key, main: s.deadlines.find(d => d.kind === 'student_last_date') || s.deadlines[0] }))
+      .sort((a, b) => (a.main.days_left < 0) - (b.main.days_left < 0) || Math.abs(a.main.days_left) - Math.abs(b.main.days_left));
+  } catch (e) { rows = 'failed'; }
+  paintLedger();
 }
+function paintLedger() {
+  if (!rows) return;
+  if (rows === 'failed') { ledger.innerHTML = '<p class="quiet err">' + L.ledgerFailed + '</p>'; return; }
+  if (!rows.length) { ledger.innerHTML = '<p class="quiet">' + L.empty + '</p>'; return; }
+  ledger.innerHTML = '<ul>' + rows.map(({ name, main }) =>
+    '<li><button type="button" class="row" data-q="' + esc(name) + '"><span class="dot t-' + tone(main.days_left) + '"></span>' +
+    '<span class="nm"><span lang="en">' + esc(name) + '</span>' + (main.kind === 'student_last_date' ? '' : '<small>' + esc(kindLabel(main.kind)) + '</small>') + '</span>' +
+    '<span class="when">' + fmtShort(main.date) + '<small>' + L.brief(main.days_left) + '</small></span></button></li>').join('') + '</ul>';
+}
+
+try { if (localStorage.lang === 'hi') setLang(HI); } catch {}
 loadSchemes();
+if (location.search) fromUrl(); else if (matchMedia('(pointer: fine)').matches) q.focus();
+
 </script>
 </body>
 </html>

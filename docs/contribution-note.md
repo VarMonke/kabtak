@@ -20,6 +20,13 @@ by Devin in pair-programming sessions with the team:
 - Persona/eligibility matching: natural-language situation queries matched to verbatim-verified eligibility phrases
 - This contribution note's skeleton and the demo video script structure
 
+**Claude Code (Anthropic) — interface redesign.** Used on 30 December for the current web interface,
+directed by a team member who chose the visual direction and rejected earlier versions:
+
+- The redesigned page: layout, light and dark themes, kolam artwork, keyboard and screen reader support
+- The Hindi interface text, WhatsApp sharing and per-answer links
+- `DESIGN.md` and `PRODUCT.md`
+
 **Gemini 3.5 Flash-Lite (Google) — inside the product itself.** Used at runtime for exactly one
 job: reading saved official notices and proposing structured facts (scheme, dates, verbatim
 sentences). Proposals are accepted only if plain code verifies them against the source text;

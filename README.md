@@ -37,6 +37,15 @@ The model never supplies a date on its own.
 - *"Is the Central Sector Scholarship still open?"* → yes, Dec 31 — with the verbatim line from scholarships.gov.in
 - *"Did the NMMSS date move again?"* → closed Nov 15 — with the full replaced-chain (Sep 30, Oct 31) and per-release proof from PIB
 
+## Made for how people ask here
+
+- **Hindi and English:** one switch changes the whole interface. Scheme names and official lines stay exactly as published.
+- **Hinglish works:** try *"csss form kab tak bhar sakte hain"*. Questions typed in Hindi script are not supported yet.
+- **Share on WhatsApp:** the message carries the date it was seen and a link back, because forwards outlive deadlines.
+- **Every answer has a link:** `/?q=...` can be shared, bookmarked or refreshed.
+
+Design notes: [DESIGN.md](DESIGN.md) · Product notes: [PRODUCT.md](PRODUCT.md)
+
 ## Stack
 
 FastAPI · SQLAlchemy + SQLite (Postgres-ready via `DATABASE_URL`) · Gemini 3.5 Flash-Lite

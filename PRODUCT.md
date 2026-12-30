@@ -31,6 +31,8 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 ## Operating Context
 
 - One page: ask a question, read one answer, open the official page to confirm. Below it, the Ledger lists every scheme on record.
+- People ask in English or in Hinglish typed in English letters ("csss form kab tak bhar sakte hain").
+- Answers can be sent on over WhatsApp. A shared message carries the date it was seen and a link back, because forwards outlive the dates in them.
 - Users are told to confirm on the official portal before acting. KabTak does not take applications.
 - Shown to judges as a live site, a recorded demo of about four minutes, and a slide deck with screenshots of the answer card.
 
@@ -46,9 +48,13 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 **Technical:** a FastAPI service with SQLite (Postgres through `DATABASE_URL`). It serves one vanilla HTML/CSS/JS file, `backend/app/static/index.html`, with no build step. An empty database refills itself on first boot, so the Ledger can be briefly empty.
 
+**Languages:** the interface is in English and Hindi, and remembers the choice. Scheme names and official lines stay as published. Questions must contain English letters or numbers: a question written only in Hindi script is not understood yet, and the page says so. The Hindi wording has not been reviewed by a fluent reader.
+
+**Links:** each question has its own address (`/?q=...`), so an answer can be shared or refreshed.
+
 **Terms:** "the Ledger" (schemes on record), "the exact line" (the quoted official sentence), "what it replaced" (the chain of earlier dates), "checked" (when the source was last read).
 
-**Undecided:** interface languages beyond English; any life after the hackathon.
+**Undecided:** languages beyond English and Hindi; any life after the hackathon.
 
 ## Brand Commitments
 
@@ -59,7 +65,7 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 ## Evidence on Hand
 
 - Live site: kabtak.varmonke.com. Public repo: github.com/VarMonke/kabtak.
-- Screenshots of real answers: `final/shots/answer-csss.png`, `final/shots/answer-nmmss.png`, `final/shots/persona-grade11.png`.
+- Screenshots of real answers: `final/shots/answer-csss.png`, `final/shots/answer-nmmss.png`, `final/shots/persona-grade11.png`. The answers are real, but they show the earlier design.
 - Real replaced-date chain for NMMSS 2026-27 student applications: 30 September, then 31 October, then 15 November 2026, each from its own PIB release.
 - Notes on every data source: `docs/recon.md`.
 
@@ -79,4 +85,4 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 ## Accessibility & Inclusion
 
-No standard or specific user needs have been decided yet.
+No formal standard has been chosen. In practice the page works by keyboard, announces answers to screen readers, keeps text at 4.5:1 contrast or better, respects reduced motion, and holds down to 320px wide. New work should not fall below that.

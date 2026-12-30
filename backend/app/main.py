@@ -12,6 +12,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Depends, Query
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
 from .db import get_db, engine, Base
@@ -23,6 +24,7 @@ from .bootstrap import bootstrap
 bootstrap()
 
 app = FastAPI(title="KabTak", version="0.1.0")
+app.mount("/fonts", StaticFiles(directory=Path(__file__).parent / "static" / "fonts"), name="fonts")
 
 
 def stop_words(q: str) -> list[str]:

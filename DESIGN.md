@@ -1,256 +1,287 @@
 ---
 name: KabTak
-description: An official notice, already read for you, with the line that matters highlighted.
+description: A quiet, precise answer page with a kolam at its doorstep.
 colors:
-  saffron: "#c8551b"
-  highlighter: "#ffe9a8"
-  verified-green: "#2e7d43"
-  closed-red: "#b3382c"
-  link-blue: "#2c5aa0"
-  paper: "#f6f2e9"
-  paper-shade: "#efe9db"
-  sheet: "#fffdf7"
-  ink: "#1c1913"
-  ink-soft: "#4a4437"
-  ink-faint: "#8a8172"
-  rule: "#d8d0be"
+  rani: "#b0125b"
+  rani-deep: "#8f0c49"
+  open-green: "#18794e"
+  soon-amber: "#8f5600"
+  closed-red: "#c02a2f"
+  focus-blue: "#0068d6"
+  ground: "#ffffff"
+  hover: "#f5f5f5"
+  line: "#e8e8e8"
+  line-strong: "#d4d4d4"
+  text: "#171717"
+  text-secondary: "#525252"
+  text-muted: "#6b6b6b"
+  rani-dark: "#f27bb0"
+  rani-fill-dark: "#bd1a68"
+  rani-fill-hover-dark: "#d02a7a"
+  open-green-dark: "#4cc38a"
+  soon-amber-dark: "#f0a83c"
+  closed-red-dark: "#ff7b80"
+  focus-blue-dark: "#52a8ff"
+  ground-dark: "#0c0c0c"
+  raised-dark: "#141414"
+  hover-dark: "#1a1a1a"
+  line-dark: "#262626"
+  line-strong-dark: "#3a3a3a"
+  text-dark: "#ededed"
+  text-secondary-dark: "#a8a8a8"
+  text-muted-dark: "#8f8f8f"
 typography:
-  display:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
-    fontSize: "52px"
-    fontWeight: 800
-    lineHeight: 1.05
-    letterSpacing: "-1.5px"
-  wordmark:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
-    fontSize: "44px"
-    fontWeight: 800
-    letterSpacing: "-1px"
-  title:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
-    fontSize: "17px"
+  date:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "40px"
     fontWeight: 600
-  body:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
-    fontSize: "15.5px"
+    lineHeight: 1.15
+    letterSpacing: "-0.035em"
+  date-narrow:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "34px"
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: "-0.035em"
+  intro:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "30px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  intro-narrow:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "26px"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-0.03em"
+  message:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: "-0.02em"
+  reading:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.5
-  note:
-    fontFamily: "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif"
+    lineHeight: 1.6
+  body:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.43
+  small:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 400
-  label:
-    fontFamily: "ui-monospace, Menlo, monospace"
-    fontSize: "11px"
+  key-hint:
+    fontFamily: "Geist, Poppins, system-ui, sans-serif"
+    fontSize: "12px"
     fontWeight: 400
-    letterSpacing: "2px"
 rounded:
-  sheet: "3px"
-  control: "4px"
-  pill: "999px"
+  key: "4px"
+  control: "6px"
+  field: "10px"
 components:
   button-ask:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.paper}"
-    padding: "0 26px"
-  button-ask-hover:
-    backgroundColor: "{colors.saffron}"
-    textColor: "{colors.paper}"
-  input-ask:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.rani}"
+    textColor: "{colors.ground}"
+    typography: "{typography.label}"
     rounded: "{rounded.control}"
-    padding: "15px 16px"
-  answer-card:
-    backgroundColor: "{colors.sheet}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sheet}"
-    padding: "30px 30px 24px"
-  status-open:
-    textColor: "{colors.verified-green}"
-    rounded: "{rounded.sheet}"
-    padding: "5px 12px"
-  status-closed:
-    textColor: "{colors.closed-red}"
-    rounded: "{rounded.sheet}"
-    padding: "5px 12px"
-  exact-line:
-    backgroundColor: "{colors.highlighter}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    padding: "10px 14px"
-  verified-stamp:
-    textColor: "{colors.verified-green}"
-    rounded: "{rounded.sheet}"
-    padding: "3px 10px"
-  match-chip:
-    backgroundColor: "{colors.paper-shade}"
-    textColor: "{colors.ink-soft}"
-    rounded: "{rounded.pill}"
-    padding: "3px 12px"
+    height: "36px"
+    padding: "0 16px"
+  button-ask-hover:
+    backgroundColor: "{colors.rani-deep}"
+  button-quiet:
+    textColor: "{colors.text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "36px"
+    padding: "0 14px"
+  button-quiet-hover:
+    backgroundColor: "{colors.hover}"
+  field-ask:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.text}"
+    typography: "{typography.reading}"
+    rounded: "{rounded.field}"
+    height: "52px"
+    padding: "0 8px 0 16px"
+  chip-example:
+    textColor: "{colors.text-secondary}"
+    typography: "{typography.small}"
+    rounded: "{rounded.control}"
+    padding: "5px 11px"
+  proof:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.text-secondary}"
+    typography: "{typography.reading}"
+    rounded: "{rounded.field}"
+    padding: "18px 20px"
   ledger-row:
-    textColor: "{colors.ink}"
-    padding: "13px 4px"
+    textColor: "{colors.text}"
+    rounded: "{rounded.control}"
+    padding: "12px"
   ledger-row-hover:
-    backgroundColor: "{colors.paper-shade}"
+    backgroundColor: "{colors.hover}"
 ---
 
 # Design System: KabTak
 
 ## Overview
 
-**Creative North Star: "The Marked-Up Notice"**
+**Creative North Star: "The Morning Kolam"**
 
-KabTak looks like an official notice that someone careful has already read for you. The key line is highlighted, old dates are struck through but still legible, and a stamp shows the line was checked. Each mark does a job: the highlighter is the evidence, the strike is the history, the stamp is the check.
+A kolam is drawn at the doorstep each morning, dot by dot, and by the next day it has to be drawn again. KabTak treats a deadline the same way: it is true today, and it gets checked again. The drawing sits at the edge of a very quiet page, and the page itself is all answer.
 
-The page is warm paper with near-black ink and one bookish serif. A small monospace voice labels the parts, the way a form labels its fields. Colour is scarce and has fixed meanings, so a reader can tell open from closed, and proof from commentary, at a glance.
+The interface takes its craft from Linear and Vercel: one narrow column, sharp small type, thin lines and almost no colour. What makes it Indian does a job. Hindi is a full second language, example questions are written the way people type, and answers are made to be sent on WhatsApp.
 
-It rejects three looks. It is not an AI chatbot: no bubbles, sparkles or typing effects, because no AI answers the question. It is not a government portal: no link walls, scrolling tickers or emblems, and nothing that suggests official endorsement. It is not a SaaS dashboard: no cool greys, rounded metric cards or gradients used as decoration.
+It is not an AI chatbot, so there are no bubbles, sparkles or typing effects. It is not a government site, so there is no tricolour, emblem or link wall. It is not a metrics dashboard, so there are no stat cards or decorative gradients. The earlier cream paper, serif type and stamp look is retired.
 
 **Key Characteristics:**
-- One narrow column on dotted warm paper
-- The date is the largest thing on the page
-- Highlighter yellow marks official words and the date that holds
-- Replaced dates are struck through, never removed
-- Hard paper shadows on two objects only
+- One 640px column, with the answer directly under the search field
+- Neutral greys and one accent, rani pink
+- Dots and thin lines shared by the kolam, the status marks and the date history
+- English and Hindi as equals
+- Light and dark, following the device
 
 ## Colors
 
-Warm paper and ink, with a few working colours that each mean one thing.
+Neutral greys carry the page. Rani pink marks what is KabTak's own, and three status colours say whether a date still holds.
 
 ### Primary
-- **Saffron** (`saffron`): the brand accent. Used for कब तक?, days left, upcoming dates in the Ledger, the "today's date" tick, the card's striped top edge, and hover on buttons and links.
+- **Rani** (`rani`; `rani-dark` for text and lines in dark mode): कब तक? in the wordmark, the kolam, the date inside the official line, the current date in the history, and the Ask button. Hover deepens it to `rani-deep`. Dark mode fills the button with `rani-fill-dark`.
 
 ### Secondary
-- **Highlighter** (`highlighter`): the marker pen. Sits behind the exact official line and the current date in the replaced-date chain.
+- **Open Green** (`open-green`): open, with more than a week left.
+- **Soon Amber** (`soon-amber`): open, with seven days or fewer left.
+- **Closed Red** (`closed-red`): closed, and error text.
 
 ### Tertiary
-- **Verified Green** (`verified-green`): the Open status and the verified stamp.
-- **Closed Red** (`closed-red`): the Closed status, days since closing, the strike through a replaced date, and error text.
-- **Link Blue** (`link-blue`): anything that can be followed, including example questions and source links.
+- **Focus Blue** (`focus-blue`): the keyboard focus ring, and nothing else.
 
 ### Neutral
-- **Paper** (`paper`): page background, under a faint dot grid (1px dots of `#00000008`, every 22px).
-- **Paper Shade** (`paper-shade`): match chips and Ledger row hover.
-- **Sheet** (`sheet`): the lighter surface of the ask bar and answer card. Written as a literal in the CSS, not yet a variable.
-- **Ink** (`ink`): main text, the ask bar border and the button.
-- **Ink Soft** (`ink-soft`): tagline, scheme name and supporting text.
-- **Ink Faint** (`ink-faint`): labels, notes and timestamps.
-- **Rule** (`rule`): hairlines, card border and the ask bar shadow.
+- **Ground** (`ground`): the page. In dark mode, raised surfaces sit one step lighter (`raised-dark`).
+- **Hover** (`hover`): row and quiet button hover, and loading bars.
+- **Line** (`line`) and **Line Strong** (`line-strong`): dividers and borders; the stronger one is for the search field, the share button and the history line.
+- **Text** (`text`), **Text Secondary** (`text-secondary`), **Text Muted** (`text-muted`): three steps of emphasis. Muted is the lightest text allowed.
 
 ### Named Rules
-**The Highlighter Rule.** Highlighter marks only the official words or the date that holds today. If it is not evidence, it is not yellow.
+**The One Accent Rule.** Rani is the only brand colour. A new element that needs emphasis uses weight or position first.
 
-**The Fixed Meaning Rule.** Green means open or verified, red means closed or replaced, blue means you can follow it. None of them is used for decoration.
+**The Say It Too Rule.** A status colour always comes with its words, and closed marks are hollow while open marks are solid. Colour never carries the status alone.
 
-**Known gap.** Two text colours fall below the WCAG AA contrast of 4.5:1 at the small sizes they are used: Ink Faint (3.4:1 on Paper, 3.8:1 on Sheet) and Saffron (3.9:1 on Paper, 4.3:1 on Sheet). No accessibility standard has been chosen, so this is recorded and not yet resolved.
+**The Readable Grey Rule.** Every text colour meets 4.5:1 on every surface it sits on, in light and dark.
 
 ## Typography
 
-**Display and Body Font:** Iowan Old Style, then Palatino Linotype, Palatino, Georgia, and the system serif
-**Label Font:** the system monospace (`ui-monospace`, then Menlo)
+**Interface Font:** Geist, with the system sans as fallback
+**Hindi Font:** Poppins, Devanagari characters only
 
-One old-style serif carries everything a person reads. Monospace is the clerk's voice: field labels, scheme keys and the stamp. No web fonts are loaded, so the serif changes by device. Apple devices show Iowan Old Style; phones and Linux machines without these fonts use their default serif.
+One family does everything, ranked by size and weight. Both fonts are served from `backend/app/static/fonts`. Hindi characters load only when they appear on screen. Numerals are tabular so dates line up, except in the large answer date.
 
 ### Hierarchy
-- **Display** (800, 52px, 1.05, -1.5px): the answer date. One per answer.
-- **Wordmark** (800, 44px, -1px): "KabTak", with कब तक? beside it in Saffron (400, 30px).
-- **Title** (600, 17px): days left or days since closing.
-- **Body** (400, 14.5px to 16.5px, line height 1.45 to 1.6): tagline, question field, exact line and Ledger names. The exact line is always italic, in quotation marks.
-- **Note** (400, 12.5px to 13.5px, often italic): kind of date, source, last checked and footer.
-- **Label** (400, 11px, 2px tracking, uppercase): names each part of the answer card. The Ledger heading is the larger version (600, 13px, 3px tracking).
+- **Date** (600, 40px, 1.15, -0.035em; 34px on phones): the answer. One per page.
+- **Intro** (600, 30px, 1.2, -0.03em; 26px on phones): the opening line, before a question is asked.
+- **Message** (600, 20px, 1.3): the no-match heading.
+- **Reading** (400, 16px, 1.6): the official line and the search field. The scheme name uses this size at 500.
+- **Body** (400, 15px, 1.55): supporting sentences. The KabTak wordmark uses this size at 600.
+- **Label** (500, 14px, 20px line): section headings, status and buttons. Ledger rows and the date history use this size at 400.
+- **Small** (400, 13px): source details, examples, secondary Ledger text and the footer.
+- **Key hint** (400, 12px): the `/` shortcut mark only.
 
 ### Named Rules
 **The Date First Rule.** Nothing on the page is larger than the answer date.
 
-**The Clerk's Voice Rule.** Monospace labels the record and never speaks to the reader. Sentences are always serif.
+**The Two Languages Rule.** Every interface string exists in English and Hindi. Scheme names and official lines stay exactly as published, in both.
+
+**The Room for Matras Rule.** Hindi headings use a 1.4 line height and no negative tracking, so marks above and below the letters are not crowded.
 
 ## Layout
 
-A single centred column, 760px wide at most, with padding of 44px above, 22px at the sides and 90px below. The order is fixed: masthead, ask bar, example questions, answer, Ledger, footer.
+One centred column, 688px wide including 24px side padding. A 56px top bar holds the wordmark, the origin note and the language switch.
 
-Spacing is set by hand per element; there is no spacing scale. Parts inside the answer card sit 14px to 20px apart, and the Ledger starts 40px below the answer.
+Before a question, the page shows the intro with the kolam beside it, the search field, example questions and the Ledger. After a question, the intro and examples leave and the answer takes their place, 40px below the field.
 
-There are no breakpoints. Rows wrap as space runs out. At 375px wide the page holds without sideways scrolling, and the 52px date wraps to three lines.
+Parts of an answer sit 32px apart, and the Ledger 64px below. Groups are held together by space and thin lines, not boxes.
+
+There is one breakpoint, at 600px. Below it, side padding drops to 16px, the kolam moves above the intro and leaves the answer, notes in the date history move under their dates, and the origin note and key hint are hidden. The page holds without sideways scrolling down to 320px.
 
 ## Elevation & Depth
 
-Flat paper, with two objects lying on top of it. Their shadows are hard-edged and offset down and to the right, like a sheet on a desk. Everything else is separated by rules and borders.
+Flat. Thin lines do the separating.
 
 ### Shadow Vocabulary
-- **Ask bar** (`box-shadow: 4px 4px 0 #d8d0be`): solid offset in the Rule colour.
-- **Answer sheet** (`box-shadow: 0 1px 0 #d8d0be, 6px 8px 0 rgba(28,25,19,0.05)`): a thin bottom edge and a faint offset.
+- **Field lift** (`box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 4px 12px rgba(0,0,0,.04)`): the search field only. Dark mode uses `0 1px 2px rgba(0,0,0,.4)`.
 
 ### Named Rules
-**The Two Objects Rule.** Only the ask bar and the answer card cast a shadow. Everything else stays flat on the page.
-
-**The No Blur Rule.** Shadows have hard edges. A soft, blurred shadow belongs to a different product.
+**The One Lift Rule.** Only the search field casts a shadow, because it is the one place to act.
 
 ## Shapes
 
-Corners are nearly square, as if cut from paper: 3px on the answer card, status mark and stamp, 4px on the ask bar. The match chip is the only pill.
+Corners are gently rounded: 10px on the search field and the official line, 6px on buttons, examples and Ledger rows, 4px on the key hint. Borders are 1px.
 
-Lines carry meaning. A 3px double rule closes the masthead. Solid 1px rules divide Ledger rows. Dashed lines separate the date history and underline example questions. A 2px solid outline is kept for the ask bar, the status mark and the stamp.
-
-Two details are signatures: the 5px striped edge along the top of the card, in 22px blocks of Saffron and Ink, and the stamp's slight tilt of -1.5 degrees.
+The dot and the line are the shared form. A kolam is a grid of dots with looping lines around them. A status is an 8px dot. A date history is dots joined by a line.
 
 ## Components
 
 ### Buttons
-Plain and heavy, joined to the field it acts on.
-- **Shape:** fills the right end of the ask bar and takes its corners from it.
-- **Default:** Ink background, Paper text (700, 16px), padding 0 26px.
-- **Hover:** Saffron background, changing instantly.
-- **Disabled:** half opacity with a wait cursor while an answer loads.
-- **Focus:** browser default. No custom style exists.
-
-### Inputs
-One question field, drawn like a form box.
-- **Style:** Sheet background, 2px Ink border around the field and button together, 4px corners, hard shadow.
-- **Placeholder:** a real example question, in italic Ink Faint.
-- **Focus:** the outline is removed and nothing replaces it. This is a gap, not a pattern to copy.
-
-### Example Questions
-Link Blue text with a dashed underline, turning Saffron on hover. Selecting one fills the field and asks it. They are not reachable by keyboard yet.
+Small and exact.
+- **Ask:** Rani fill, white text, 36px tall, 6px corners, inside the search field. Hover deepens the fill. While an answer loads it drops to half opacity with a wait cursor and keeps keyboard focus.
+- **Quiet** (share, language): 1px border, no fill; hover fills with Hover. The language switch is 32px tall and always shows the other language's name in its own script.
+- **Focus:** a 2px Focus Blue ring, 2px clear of the control.
 
 ### Chips
-Quiet quotations, not controls. The match chip shows an eligibility phrase copied from the notice, in italic and quotation marks, on Paper Shade with a 1px Rule border. It has no interactive states.
+Example questions the visitor can press. 1px Line border, Text Secondary, 13px. Hover fills with Hover and darkens the text. At least one example is in Hinglish, and each should be a question KabTak can answer.
 
-### Cards
-The answer card is the marked-up notice itself.
-- **Style:** Sheet background, 1px Rule border, 3px corners, striped top edge, answer sheet shadow, padding 30px 30px 24px.
-- **Order:** status and kind of date, the date, days left, scheme name, why it matches, the exact line and stamp, source, what it replaced, other dates.
-- **No match:** the same card with centred text that says no checked notice covers the question, then lists what the Ledger holds.
+### Inputs
+One search field, 52px tall, with a search icon, the `/` hint and the Ask button inside. Hover darkens the border. Focus turns the border to Text and doubles it to 2px. Pressing `/` anywhere moves focus here.
 
-### Status Mark
-OPEN or CLOSED in tracked capitals (800, 13px, 1.5px tracking) inside a 2px outline of the same colour. The word always appears; colour never carries the status alone.
+### Navigation
+The wordmark returns to the start. Every question has its own address, so back, refresh and sharing work.
 
-### The Exact Line (signature)
-The official sentence in italic on a highlighter strip that fades at both ends, like a marker stroke. The stamp sits directly beneath it: monospace capitals in a 2px Verified Green outline, slightly tilted.
+### The Kolam (signature)
+A diamond of 25 dots with looping lines, 1.5 units thick on a 184-unit canvas.
+- **Intro:** 168px, drawn once in 1.2 seconds as the page opens. 88px on phones.
+- **Answer:** 116px. Full colour while the scheme is open, faded to Line Strong once it has closed. It is decoration, so the words beside it always say the same thing.
+- **Border:** a 48px repeating strip along the foot of the page.
 
-### Replaced-Date Chain (signature)
-Earlier dates run left to right, oldest first, joined by arrows. Each is Ink Faint with a 2px Closed Red strike, links to its own notice and carries a small "proof" tick. The chain ends on the current date, highlighted and unstruck.
+### The Official Line (signature)
+The quoted sentence in a bordered block, in Text Secondary, with the answer's date picked out in Rani at 600. A thin line divides it from the check mark, source, time checked and official link. If the date's wording is not found in the sentence, nothing is picked out.
+
+### Date History (signature)
+Dates run downward, oldest first, joined by a line. Replaced dates are hollow dots and struck text. The current date is a solid Rani dot at 600. Each row says how many days the date moved and links to its own notice.
 
 ### The Ledger
-A ruled list with no boxes. The scheme name is on the left with its key beneath in monospace; the date is on the right. Upcoming dates are Saffron, past dates are struck through. Hover fills the row with Paper Shade. Selecting a row asks about that scheme. Rows are not reachable by keyboard yet.
+A ruled list of every scheme, open ones first. Each row has a status dot, the scheme name, the date and the time left or passed. A date that is not the student last date says what it is. The whole row is a button, and choosing one moves focus to the answer.
 
-### Loading and Errors
-Loading is one line of italic Ink Faint text, such as "reading checked notices…". Errors are one line of Closed Red text. There are no spinners or skeletons, and nothing on the page animates.
+### Loading, Empty and Error
+Three grey bars appear only if an answer takes longer than 0.2 seconds. No match says so plainly and points to the Ledger. Errors are one line of Closed Red text that says what to do next. All of them are announced to screen readers.
+
+### Motion
+An answer rises 4px as it fades in, over 0.18 seconds. Hover changes take 0.15 seconds. The kolam is the only drawn animation. All of it stops when the device asks for reduced motion.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the answer date the largest element on the page (52px, 800).
-- **Do** set official wording in italic, in quotation marks, on Highlighter (#ffe9a8).
-- **Do** strike replaced dates in Closed Red (#b3382c) and keep them readable and linked.
-- **Do** pair every status colour with its word: OPEN or CLOSED.
-- **Do** label parts of a record in 11px uppercase monospace with 2px tracking.
-- **Do** keep content in the single 760px column.
+- **Do** keep the answer directly under the search field, in the single 640px column.
+- **Do** write every new interface string in both English and Hindi.
+- **Do** quote official wording exactly, whichever language is on.
+- **Do** include the date it was seen in anything made to be forwarded.
+- **Do** pair every status colour with its words.
+- **Do** build new drawings from kolam dots and lines, in Rani (#b0125b) and Text (#171717).
 
 ### Don't:
-- **Don't** use chat bubbles, sparkles, typing effects or anything else that suggests an AI is answering.
-- **Don't** use link walls, scrolling tickers, emblems or anything that suggests government endorsement.
-- **Don't** use cool greys, rounded metric cards or decorative gradients.
-- **Don't** put Highlighter (#ffe9a8) behind anything that is not official wording or the current date.
-- **Don't** show the verified stamp on anything that has not passed the check against the saved page.
-- **Don't** add shadows beyond the ask bar and answer card, or blur the ones there.
+- **Don't** use the tricolour, national emblems or anything that suggests government endorsement.
+- **Don't** use chat bubbles, sparkles, typing effects or anything that suggests an AI is answering.
+- **Don't** add a second accent colour, or large blocks of saturated colour.
+- **Don't** use weights above 600.
+- **Don't** add stat cards, decorative gradients, or shadows beyond the search field.
+- **Don't** bring back the cream paper, serif type, striped edge or stamp.
+- **Don't** colour a kolam in full beside a scheme that has closed.
