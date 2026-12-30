@@ -13,8 +13,8 @@ colors:
   line: "#e8e8e8"
   line-strong: "#d4d4d4"
   text: "#171717"
-  text-secondary: "#525252"
-  text-muted: "#6b6b6b"
+  text-secondary: "#404040"
+  text-muted: "#595959"
   rani-dark: "#f27bb0"
   rani-fill-dark: "#bd1a68"
   rani-fill-hover-dark: "#d02a7a"
@@ -28,21 +28,21 @@ colors:
   line-dark: "#262626"
   line-strong-dark: "#3a3a3a"
   text-dark: "#ededed"
-  text-secondary-dark: "#a8a8a8"
-  text-muted-dark: "#8f8f8f"
+  text-secondary-dark: "#c2c2c2"
+  text-muted-dark: "#a3a3a3"
 typography:
   date:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "40px"
+    fontSize: "44px"
     fontWeight: 600
     lineHeight: 1.15
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.03em"
   date-narrow:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "34px"
+    fontSize: "36px"
     fontWeight: 600
     lineHeight: 1.15
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.03em"
   intro:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
     fontSize: "30px"
@@ -51,7 +51,7 @@ typography:
     letterSpacing: "-0.03em"
   intro-narrow:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "26px"
+    fontSize: "28px"
     fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "-0.03em"
@@ -63,26 +63,26 @@ typography:
     letterSpacing: "-0.02em"
   reading:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "16px"
+    fontSize: "17px"
     fontWeight: 400
-    lineHeight: 1.6
+    lineHeight: 1.65
   body:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "15px"
+    fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.55
   label:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "14px"
+    fontSize: "15px"
     fontWeight: 500
-    lineHeight: 1.43
+    lineHeight: 1.33
   small:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "13px"
+    fontSize: "14px"
     fontWeight: 400
   key-hint:
     fontFamily: "Geist, Poppins, system-ui, sans-serif"
-    fontSize: "12px"
+    fontSize: "13px"
     fontWeight: 400
 rounded:
   key: "4px"
@@ -98,18 +98,27 @@ components:
     padding: "0 16px"
   button-ask-hover:
     backgroundColor: "{colors.rani-deep}"
+  button-primary:
+    backgroundColor: "{colors.rani}"
+    textColor: "{colors.ground}"
+    typography: "{typography.label}"
+    rounded: "{rounded.control}"
+    height: "40px"
+    padding: "0 16px"
+  button-primary-hover:
+    backgroundColor: "{colors.rani-deep}"
   button-quiet:
     textColor: "{colors.text}"
     typography: "{typography.label}"
     rounded: "{rounded.control}"
-    height: "36px"
-    padding: "0 14px"
+    height: "40px"
+    padding: "0 16px"
   button-quiet-hover:
     backgroundColor: "{colors.hover}"
   field-ask:
     backgroundColor: "{colors.ground}"
     textColor: "{colors.text}"
-    typography: "{typography.reading}"
+    typography: "{typography.body}"
     rounded: "{rounded.field}"
     height: "52px"
     padding: "0 8px 0 16px"
@@ -117,13 +126,13 @@ components:
     textColor: "{colors.text-secondary}"
     typography: "{typography.small}"
     rounded: "{rounded.control}"
-    padding: "5px 11px"
+    padding: "6px 11px"
   proof:
     backgroundColor: "{colors.ground}"
-    textColor: "{colors.text-secondary}"
+    textColor: "{colors.text}"
     typography: "{typography.reading}"
     rounded: "{rounded.field}"
-    padding: "18px 20px"
+    padding: "20px"
   ledger-row:
     textColor: "{colors.text}"
     rounded: "{rounded.control}"
@@ -156,7 +165,7 @@ It is not an AI chatbot, so there are no bubbles, sparkles or typing effects. It
 Neutral greys carry the page. Rani pink marks what is KabTak's own, and three status colours say whether a date still holds.
 
 ### Primary
-- **Rani** (`rani`; `rani-dark` for text and lines in dark mode): कब तक? in the wordmark, the kolam, the date inside the official line, the current date in the history, and the Ask button. Hover deepens it to `rani-deep`. Dark mode fills the button with `rani-fill-dark`.
+- **Rani** (`rani`; `rani-dark` for text and lines in dark mode): कब तक? in the wordmark, the kolam, the date inside the official line, the current date in the history, and the Ask and Open official page buttons. Hover deepens it to `rani-deep`. Dark mode fills the buttons with `rani-fill-dark`.
 
 ### Secondary
 - **Open Green** (`open-green`): open, with more than a week left.
@@ -169,7 +178,7 @@ Neutral greys carry the page. Rani pink marks what is KabTak's own, and three st
 ### Neutral
 - **Ground** (`ground`): the page. In dark mode, raised surfaces sit one step lighter (`raised-dark`).
 - **Hover** (`hover`): row and quiet button hover, and loading bars.
-- **Line** (`line`) and **Line Strong** (`line-strong`): dividers and borders; the stronger one is for the search field, the share button and the history line.
+- **Line** (`line`) and **Line Strong** (`line-strong`): dividers and borders; the stronger one is for the search field, buttons, examples and the history line.
 - **Text** (`text`), **Text Secondary** (`text-secondary`), **Text Muted** (`text-muted`): three steps of emphasis. Muted is the lightest text allowed.
 
 ### Named Rules
@@ -177,7 +186,7 @@ Neutral greys carry the page. Rani pink marks what is KabTak's own, and three st
 
 **The Say It Too Rule.** A status colour always comes with its words, and closed marks are hollow while open marks are solid. Colour never carries the status alone.
 
-**The Readable Grey Rule.** Every text colour meets 4.5:1 on every surface it sits on, in light and dark.
+**The Readable Grey Rule.** Every text colour is at least 4.5:1 on the surface behind it, in light and dark, hover included. The two greys are at least 6:1.
 
 ## Typography
 
@@ -187,21 +196,24 @@ Neutral greys carry the page. Rani pink marks what is KabTak's own, and three st
 One family does everything, ranked by size and weight. Both fonts are served from `backend/app/static/fonts`. Hindi characters load only when they appear on screen. Numerals are tabular so dates line up, except in the large answer date.
 
 ### Hierarchy
-- **Date** (600, 40px, 1.15, -0.035em; 34px on phones): the answer. One per page.
-- **Intro** (600, 30px, 1.2, -0.03em; 26px on phones): the opening line, before a question is asked.
+- **Date** (600, 44px, 1.15, -0.03em; 36px on phones): the answer. One per page.
+- **Intro** (600, 30px, 1.2, -0.03em; 28px on phones): the opening line, before a question is asked.
 - **Message** (600, 20px, 1.3): the no-match heading.
-- **Reading** (400, 16px, 1.6): the official line and the search field. The scheme name uses this size at 500.
-- **Body** (400, 15px, 1.55): supporting sentences. The KabTak wordmark uses this size at 600.
-- **Label** (500, 14px, 20px line): section headings, status and buttons. Scheme rows and the date history use this size at 400.
-- **Small** (400, 13px): source details, examples, secondary scheme list text and the footer.
-- **Key hint** (400, 12px): the `/` shortcut mark only.
+- **Scheme name** (500, 18px, 1.45): under the answer date.
+- **Reading** (400, 17px, 1.65): the official line, in Text.
+- **Body** (400, 16px, 1.55; 1.65 in Hindi): supporting sentences and the search field. The status above the date uses this size at 500, and the KabTak wordmark at 600.
+- **Label** (15px): section headings at 600 in Text, buttons at 500, scheme rows and the date history at 400. Scheme names in the list are 16px on phones.
+- **Small** (400, 14px): source details, example questions on wider screens and the footer. The time left in the list uses this size at 500.
+- **Key hint** (400, 13px): the `/` shortcut mark only.
 
 ### Named Rules
 **The Date First Rule.** Nothing on the page is larger than the answer date.
 
+**The No Small Print Rule.** Nothing people need to read is smaller than 14px. If space runs short, trim the gaps, not the text.
+
 **The Two Languages Rule.** Every interface string exists in English and Hindi. Scheme names and official lines stay exactly as published, in both.
 
-**The Room for Matras Rule.** Hindi headings use a 1.4 line height and no negative tracking, so marks above and below the letters are not crowded.
+**The Room for Matras Rule.** Hindi headings use a 1.4 line height and no negative tracking, and the Hindi answer date a 1.3 line height, so marks above and below the letters are not crowded.
 
 ## Layout
 
@@ -209,11 +221,11 @@ One centred column, 688px wide including 24px side padding. A 56px top bar holds
 
 Before a question, the page shows the intro with the kolam beside it, the search field, example questions and the scheme list. After a question, the intro and examples leave and the answer takes their place, 40px below the field.
 
-Parts of an answer sit 32px apart, and the scheme list 64px below. Groups are held together by space and thin lines, not boxes.
+Parts of an answer sit 36px apart, and the scheme list 64px below. Groups are held together by space and thin lines, not boxes.
 
 On screens wider than 600px, the start page fits the window without scrolling when the list is short, down to 640px tall. Its spacing and kolam shrink as the window gets shorter, and below 700px the border strip is left out.
 
-There is one width breakpoint, at 600px. Below it, side padding drops to 16px, the kolam moves above the intro and leaves the answer, notes in the date history move under their dates, and the event note and key hint are hidden. The page holds without sideways scrolling down to 320px.
+There is one width breakpoint, at 600px. Below it, side padding drops to 16px, the kolam moves beside the intro heading and leaves the answer, the search field grows to 56px, buttons fill the width, notes in the date history move under their dates, scheme dates move under their names, and the event note and key hint are hidden. The page holds without sideways scrolling down to 320px.
 
 ## Elevation & Depth
 
@@ -236,14 +248,15 @@ The dot and the line are the shared form. A kolam is a grid of dots with looping
 ### Buttons
 Small and exact.
 - **Ask:** Rani fill, white text, 36px tall, 6px corners, inside the search field. Hover deepens the fill. While an answer loads it drops to half opacity with a wait cursor and keeps keyboard focus.
-- **Quiet** (share, language, theme): 1px border, no fill; hover fills with Hover. The language switch is 32px tall and always shows the other language's name in its own script. The theme button is a 32px square showing the theme it switches to: a moon in light, a sun in dark. A choice is remembered. Switching back to the device's own theme makes the page follow the device again.
+- **Primary** (Open official page): Rani fill, white text, 40px tall, 48px and full width on phones. One per answer, first under the date. It is left out when a notice has no web address.
+- **Quiet** (share, language, theme): 1px border, no fill; hover fills with Hover. Share matches the primary button in size. The language switch is 36px tall and always shows the other language's name in its own script. The theme button is a 36px square showing the theme it switches to: a moon in light, a sun in dark. Both are 44px on phones. A choice is remembered. Switching back to the device's own theme makes the page follow the device again.
 - **Focus:** a 2px Focus Blue ring, 2px clear of the control.
 
 ### Chips
-Example questions the visitor can press. 1px Line border, Text Secondary, 13px. Hover fills with Hover and darkens the text. At least one example is in Hinglish, and each should be a question KabTak can answer.
+Example questions the visitor can press. 1px Line Strong border, Text Secondary, 14px; 15px and 44px tall on phones. Hover fills with Hover and darkens the text. At least one example is in Hinglish, and each should be a question KabTak can answer.
 
 ### Inputs
-One search field, 52px tall, with a search icon, the `/` hint and the Ask button inside. Hover darkens the border. Focus turns the border to Text and doubles it to 2px. Pressing `/` anywhere moves focus here.
+One search field, 52px tall, with a search icon, the `/` hint and the Ask button inside. Hover darkens the border. Focus turns the border to Text and doubles it to 2px. Pressing `/` anywhere moves focus here. Phones get a shorter hint so it is never cut off.
 
 ### Navigation
 The wordmark returns to the start. Every question has its own address, so back, refresh and sharing work.
@@ -255,13 +268,13 @@ A diamond of 25 dots with looping lines, 1.5 units thick on a 184-unit canvas.
 - **Border:** a 48px repeating strip along the foot of the page, left out of the start page on windows under 700px tall.
 
 ### The Official Line (signature)
-The quoted sentence in a bordered block, in Text Secondary, with the answer's date picked out in Rani at 600. A thin line divides it from the check mark, source, time checked and official link. If the date's wording is not found in the sentence, nothing is picked out.
+The quoted sentence in a bordered block, in Text, with the answer's date picked out in Rani at 600. A thin line divides it from the check mark, source and time checked. If the date's wording is not found in the sentence, nothing is picked out.
 
 ### Date History (signature)
 Dates run downward, oldest first, joined by a line. Replaced dates are hollow dots and struck text. The current date is a solid Rani dot at 600. Each row says how many days the date moved and links to its own notice.
 
 ### Scheme List
-A ruled list of every scheme, open ones first. Each row has a status dot, the scheme name, the date and the time left or passed. A date that is not the student last date says what it is. The whole row is a button, and choosing one moves focus to the answer.
+A ruled list of every scheme, open ones first. Each row has a status dot, the scheme name, the date and the time left or passed in its status colour. Under an answer the list is titled "Other schemes we track" and leaves out the scheme on screen. A date that is not the student last date says what it is. The whole row is a button, and choosing one moves focus to the answer.
 
 ### Loading, Empty and Error
 Three grey bars appear only if an answer takes longer than 0.2 seconds. No match says so plainly and points to the scheme list. Errors are one line of Closed Red text that says what to do next. All of them are announced to screen readers.
