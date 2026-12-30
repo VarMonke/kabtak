@@ -36,6 +36,7 @@ class Notice(Base):
     last_checked_at = Column(DateTime, default=datetime.utcnow)
 
     extractions = relationship("Extraction", back_populates="notice", cascade="all, delete-orphan")
+    source = relationship("Source")
 
     @staticmethod
     def hash_text(t: str) -> str:

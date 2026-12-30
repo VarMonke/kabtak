@@ -10,11 +10,18 @@ import os
 import re
 
 import httpx
+from dotenv import load_dotenv
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash-lite")
+load_dotenv()
+
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_KEY = os.getenv("GEMINI_API_KEY", "")
 
-DATE_PAT = r"(\d{1,2}[-./]\d{1,2}[-./]\d{2,4}|\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s*,?\s*\d{4}|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4})"
+DATE_PAT = (r"(\d{1,2}[-./]\d{1,2}[-./]\d{2,4}"
+            r"|\d{1,2}(?:st|nd|rd|th)?\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s*,?\s*\d{4}"
+            r"|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:st|nd|rd|th)?\s*,?\s*\d{4}"
+            r"|\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}"
+            r"|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2}\s*,?\s*\d{4})")
 
 # sentence splitting good enough for government prose
 def sentences(text: str) -> list[str]:
@@ -23,33 +30,62 @@ def sentences(text: str) -> list[str]:
 
 
 KIND_HINTS = [
-    (r"institut\w* verification", "institute_verification"),
-    (r"l2 verification", "l2_verification"),
+    (r"institut\w*(?: nodal officer)?\s*(?:\(l1\))?\s*verification|ino\s*(?:\(l1\))?\s*verification|l1\)?\s*verification", "institute_verification"),
+    (r"dno\s*(?:\(l2\))?\s*verification|l2\)?\s*verification|district nodal officer[^.]{0,20}verification", "l2_verification"),
     (r"renewal", "renewal_last_date"),
-    (r"last date|closing date|submit application", "student_last_date"),
+    (r"submission of application|submit application|last date|closing date", "student_last_date"),
     (r"comes? into (force|effect)|effective from", "effective_date"),
 ]
 
 
 def regex_proposals(text: str) -> list[dict]:
-    """Fast path: find sentences carrying dates + deadline-ish language."""
+    """Fast path: find sentences carrying dates + deadline-ish language.
+    Kind detection is per-date: role hints are searched in the window preceding
+    each date, so 'institute verification is : X and L2 verification is : Y'
+    labels each date with its own role."""
     out = []
     for sent in sentences(text):
-        dates = re.findall(DATE_PAT, sent, re.I)
-        if not dates:
+        matches = list(re.finditer(DATE_PAT, sent, re.I))
+        if not matches:
             continue
         low = sent.lower()
-        kind = "other"
-        for pat, k in KIND_HINTS:
-            if re.search(pat, low):
-                kind = k
-                break
-        if kind == "other" and not re.search(r"date|deadline|extend|close|closing|open", low):
+        if not re.search(r"date|deadline|extend|close|closing|open|verification|renewal|force|effect", low):
             continue
-        for d in dates:
+        for m in matches:
+            # skip statistical as-of dates ("as on 30.10.2026, 90,483 applications...")
+            before = low[max(0, m.start() - 40):m.start()]
+            if re.search(r"as on\s*$", before):
+                continue
+            window = low[max(0, m.start() - 90):m.start()]
+            # verification hints beat everything when present near the date —
+            # 'last date for INO verification' is a verification deadline, not student
+            verif_hit = None
+            best_pos = -1
+            for pat, k in KIND_HINTS[:2]:  # the two verification kinds
+                hits = list(re.finditer(pat, window))
+                if hits and hits[-1].end() > best_pos:
+                    best_pos, verif_hit = hits[-1].end(), k
+            if verif_hit:
+                kind = verif_hit
+            elif re.search(r"last date[^.]{0,80}(extend|to|till|is)", low):
+                # strong signal: 'last date ... extended to/till' in the sentence is
+                # the student deadline regardless of other noise
+                kind = "student_last_date"
+            else:
+                # the hint whose mention ends nearest the date owns it
+                best_pos, kind = -1, "other"
+                for pat, k in KIND_HINTS:
+                    hits = list(re.finditer(pat, window))
+                    if hits and hits[-1].end() > best_pos:
+                        best_pos, kind = hits[-1].end(), k
+                if kind == "other":
+                    for pat, k in KIND_HINTS:  # fallback: whole sentence
+                        if re.search(pat, low):
+                            kind = k
+                            break
             out.append({
                 "kind": kind,
-                "date_text": d.strip().rstrip(".,"),
+                "date_text": m.group(1).strip().rstrip(".,"),
                 "verbatim": sent.strip(),
                 "source": "regex",
             })

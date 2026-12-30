@@ -9,13 +9,53 @@ from .llm import regex_proposals, llm_proposals
 from .verify import verify_proposal
 
 
+NAME_CANDIDATE_RE = re.compile(
+    r"((?:PM[-–\s][A-Za-z]+\s+)?[A-Z][A-Za-z&()\s'-]{5,100}?"
+    r"(?:Scheme|Scholarship|Yojana))"
+    r"((?:\s+[Ff]or\s+[A-Z][A-Za-z, &()'-]{3,80})?)"
+)
+
+
+ACRONYM_RE = re.compile(r"([A-Z][A-Za-z-]*(?:[\s-][A-Za-z()-]+){1,9}?)\s*\(([A-Z]{3,12})\)")
+
+
+def acronym_expansion(text: str) -> tuple[str, str] | None:
+    """'(NMMSS)' style acronyms are the most canonical scheme identity there is —
+    returns (key, expansion) for the first scheme-ish acronym."""
+    for m in ACRONYM_RE.finditer(text):
+        acr = m.group(2)
+        if acr in {"NSP", "OTR", "PIB", "DBT", "CSC", "FAQ", "PDF"}:
+            continue
+        expansion = m.group(1).strip()
+        # trim leading sentence fragments — keep at most the last 7 words
+        words = expansion.split()
+        expansion = " ".join(words[-7:])
+        if re.search(r"scheme|scholarship|yojana", expansion, re.I) or len(acr) >= 4:
+            return acr.lower(), expansion
+    return None
+
+
+def display_name(text: str) -> str | None:
+    """Pull a clean scheme name out of notice prose."""
+    ac = acronym_expansion(text)
+    if ac:
+        return ac[1]
+    m = NAME_CANDIDATE_RE.search(text)
+    if not m:
+        return None
+    name = (m.group(1) + (m.group(2) or "")).strip()
+    name = re.sub(r"\s+", " ", name)
+    if len(name) > 140:
+        name = m.group(1).strip()
+    return name
+
+
 def scheme_key(name: str | None, fallback_text: str) -> str:
-    """Normalize a scheme name for linking. Falls back to notice text cues."""
-    raw = (name or "").strip()
-    if not raw:
-        m = re.search(r"((?:PM[-–\s]?)?[A-Z][A-Za-z&()\s-]{10,80}(?:Scheme|Scholarship|Yojana)[A-Za-z()\s-]{0,40})",
-                      fallback_text)
-        raw = m.group(1).strip() if m else "unknown"
+    """Normalize a scheme name for linking. Acronyms win; else notice text cues."""
+    ac = acronym_expansion(fallback_text)
+    if ac:
+        return ac[0]
+    raw = (name or "").strip() or (display_name(fallback_text) or "unknown")
     key = re.sub(r"[^a-z0-9 ]", "", raw.lower())
     key = re.sub(r"\s+", " ", key).strip()
     return key[:120]
@@ -26,9 +66,15 @@ def process_notice(db: Session, notice: Notice) -> dict:
     if db.query(Extraction).filter_by(notice_id=notice.id).first():
         return {"notice": notice.id, "status": "already processed"}
 
-    proposals = regex_proposals(notice.raw_text)
+    # LLM is the reader (the pitch's architecture); regex is the zero-cost fallback.
+    # Both must pass the same verbatim verification — the model never decides.
+    proposals = llm_proposals(notice.raw_text)
     if not proposals:
-        proposals = llm_proposals(notice.raw_text)
+        proposals = regex_proposals(notice.raw_text)
+    else:
+        # merge in any regex finds the LLM missed (deduped by kind+date later)
+        proposals = proposals + [r for r in regex_proposals(notice.raw_text)
+                                 if r["date_text"] not in {p["date_text"] for p in proposals}]
 
     verified, dropped = [], 0
     for p in proposals:
@@ -44,7 +90,7 @@ def process_notice(db: Session, notice: Notice) -> dict:
     skey = scheme_key(first.get("scheme_name"), notice.raw_text)
     ext = Extraction(
         notice_id=notice.id,
-        scheme_name=first.get("scheme_name") or notice.title[:120],
+        scheme_name=first.get("scheme_name") or display_name(notice.raw_text) or notice.title[:120],
         scheme_key=skey,
         notice_type=first.get("notice_type") or "announcement",
         verbatim_sentence=first["verbatim"],
@@ -54,7 +100,12 @@ def process_notice(db: Session, notice: Notice) -> dict:
     db.add(ext)
     db.flush()
 
+    seen = set()
     for v in verified:
+        key = (v["kind"], v["date_value"])
+        if key in seen:
+            continue
+        seen.add(key)
         db.add(Deadline(
             extraction_id=ext.id,
             scheme_key=skey,
@@ -71,23 +122,98 @@ def process_all(db: Session) -> list[dict]:
     return [process_notice(db, n) for n in notices]
 
 
+NOISE_TOKENS = {"the", "of", "for", "and", "in", "on", "under", "extended", "extension",
+                "last", "date", "submission", "applications", "application", "by", "to",
+                "till", "ministry", "union", "education", "students", "selected", "meritorious",
+                "scheme", "scholarship", "is", "now", "open", "fresh", "receiving", "who",
+                "do", "not", "belong", "can", "submit", "their", "from", "academic", "year"}
+
+
+def significant_tokens(key: str) -> set[str]:
+    return {t for t in key.split() if t not in NOISE_TOKENS and len(t) > 2}
+
+
+def merge_scheme_keys(db: Session) -> dict:
+    """Same scheme gets written differently across sources — merge keys whose
+    significant tokens overlap heavily. This IS the cross-source identity
+    resolution, in small."""
+    keys = [row[0] for row in db.query(Deadline.scheme_key).distinct()]
+    keys = [k for k in keys if k != "unknown"]
+    parent = {k: k for k in keys}
+
+    def find(k):
+        while parent[k] != k:
+            parent[k] = parent[parent[k]]
+            k = parent[k]
+        return k
+
+    def union(a, b):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    sigs = {k: significant_tokens(k) for k in keys}
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            sa, sb = sigs[a], sigs[b]
+            if not sa or not sb:
+                continue
+            overlap = len(sa & sb)
+            # merge if one is contained in the other, or strong overlap
+            if (sa <= sb or sb <= sa) or overlap >= 2 and overlap >= 0.6 * min(len(sa), len(sb)):
+                union(a, b)
+
+    remapped = 0
+    for k in keys:
+        canon = find(k)
+        if canon != k:
+            db.query(Deadline).filter_by(scheme_key=k).update({"scheme_key": canon})
+            db.query(Extraction).filter_by(scheme_key=k).update({"scheme_key": canon})
+            remapped += 1
+    db.commit()
+    return {"remapped_keys": remapped}
+
+
 def link_supersession(db: Session) -> dict:
     """Plain-code linking: within a scheme+kind, newer extraction dates replace older ones.
     The chain is what powers 'what it replaced' in the UI."""
+    merge_scheme_keys(db)
     linked = 0
     schemes = [row[0] for row in db.query(Deadline.scheme_key).distinct()]
     for skey in schemes:
         for kind in [r[0] for r in db.query(Deadline.kind).filter_by(scheme_key=skey).distinct()]:
+            from sqlalchemy import func
             rows = (db.query(Deadline)
                     .filter_by(scheme_key=skey, kind=kind)
                     .join(Extraction)
                     .join(Notice)
-                    .order_by(Notice.fetched_at.asc(), Deadline.date_value.asc())
+                    .order_by(func.coalesce(Notice.published_at, Notice.fetched_at).asc(),
+                              Deadline.date_value.asc())
                     .all())
-            for i, row in enumerate(rows):
-                row.is_current = (i == len(rows) - 1)
+            # dedupe: one canonical row per distinct date (latest-published wins),
+            # chain only rows where the date actually changed
+            canonical = {}
+            for row in rows:
+                canonical[row.date_value] = row  # rows are pub-ordered; later overwrites
+            chain = sorted(canonical.values(), key=lambda r: (
+                rows.index(r) if r in rows else 0))
+            # preserve publication order of the canonical rows
+            chain = [r for r in rows if canonical.get(r.date_value) is r]
+            seen = set()
+            ordered = []
+            for r in chain:
+                if r.date_value not in seen:
+                    seen.add(r.date_value)
+                    ordered.append(r)
+            canon_ids = {r.id for r in ordered}
+            for row in rows:
+                if row.id not in canon_ids:
+                    row.is_current = False
+                    row.supersedes_id = None
+            for i, row in enumerate(ordered):
+                row.is_current = (i == len(ordered) - 1)
+                row.supersedes_id = ordered[i - 1].id if i > 0 else None
                 if i > 0:
-                    row.supersedes_id = rows[i - 1].id
                     linked += 1
     db.commit()
     return {"chains": linked}

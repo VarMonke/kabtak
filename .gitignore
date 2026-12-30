@@ -8,3 +8,4 @@ data/
 .env
 *.db
 .DS_Store
+gemini.key

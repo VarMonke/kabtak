@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KabTak — कब तक?</title>
+<style>
+  :root {
+    --ink: #0d1321; --ink2: #161f33; --saffron: #f49c2b; --teal: #3fc1c9;
+    --white: #f2f4f8; --grey: #9aa5b8; --red: #e85d5d; --green: #4ecb71;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--ink); color: var(--white);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 80px; }
+  .brand { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .brand h1 { font-size: 34px; letter-spacing: -0.5px; }
+  .brand .hi { color: var(--saffron); font-size: 20px; }
+  .tag { color: var(--grey); font-size: 14px; margin-bottom: 28px; }
+  .askbar { display: flex; gap: 8px; margin-bottom: 10px; }
+  input[type=text] {
+    flex: 1; background: var(--ink2); border: 1px solid #2a3752; color: var(--white);
+    padding: 14px 16px; border-radius: 10px; font-size: 16px; outline: none;
+  }
+  input[type=text]:focus { border-color: var(--saffron); }
+  button {
+    background: var(--saffron); color: #1a1a1a; border: none; padding: 14px 22px;
+    border-radius: 10px; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .examples { margin-bottom: 28px; font-size: 13px; color: var(--grey); }
+  .examples span {
+    cursor: pointer; color: var(--teal); margin-right: 12px; text-decoration: underline dotted;
+  }
+  .card {
+    background: var(--ink2); border: 1px solid #2a3752; border-radius: 14px;
+    padding: 24px; margin-bottom: 18px;
+  }
+  .status { display: inline-block; font-weight: 700; font-size: 13px; padding: 4px 12px;
+    border-radius: 999px; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .status.open { background: rgba(78,203,113,0.15); color: var(--green); }
+  .status.closed { background: rgba(232,93,93,0.15); color: var(--red); }
+  .bigdate { font-size: 44px; font-weight: 800; letter-spacing: -1px; margin: 4px 0; }
+  .days { color: var(--saffron); font-size: 18px; font-weight: 600; margin-bottom: 16px; }
+  .days.past { color: var(--red); }
+  .scheme-name { color: var(--grey); font-size: 14px; margin-bottom: 14px; line-height: 1.4; }
+  .verbatim {
+    border-left: 3px solid var(--saffron); background: rgba(244,156,43,0.07);
+    padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 14px; line-height: 1.55;
+    margin: 12px 0; color: var(--white); font-style: italic;
+  }
+  .metaline { font-size: 12.5px; color: var(--grey); margin-top: 10px; display: flex; flex-wrap: wrap; gap: 14px; }
+  .metaline a { color: var(--teal); text-decoration: none; }
+  .metaline a:hover { text-decoration: underline; }
+  .replaced { margin-top: 14px; font-size: 13.5px; }
+  .replaced .lbl { color: var(--grey); font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .replaced .old { color: var(--grey); text-decoration: line-through; margin-right: 8px; }
+  .others { margin-top: 14px; font-size: 13.5px; color: var(--grey); }
+  .others b { color: var(--white); font-weight: 600; }
+  .nope { color: var(--grey); text-align: center; padding: 30px; font-size: 15px; }
+  h2.section { font-size: 15px; color: var(--grey); text-transform: uppercase;
+    letter-spacing: 1px; margin: 34px 0 12px; }
+  .scheme-row {
+    background: var(--ink2); border: 1px solid #2a3752; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 8px; font-size: 14px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .scheme-row:hover { border-color: var(--saffron); }
+  .scheme-row .d { color: var(--saffron); font-weight: 700; white-space: nowrap; }
+  .scheme-row .d.past { color: var(--red); }
+  .spin { color: var(--grey); font-size: 14px; padding: 20px; text-align: center; }
+  .err { color: var(--red); font-size: 14px; padding: 12px 0; }
+  footer { margin-top: 50px; font-size: 12px; color: #556; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><h1>KabTak</h1><span class="hi">कब तक?</span></div>
+  <div class="tag">Ask about any scholarship or government notice. Get today's last date, what it replaced, and the line that proves it.</div>
+
+  <div class="askbar">
+    <input type="text" id="q" placeholder="Is the Central Sector Scholarship still open?" autofocus>
+    <button id="go" onclick="ask()">Ask</button>
+  </div>
+  <div class="examples">
+    try:
+    <span onclick="tryq(this)">central sector scholarship</span>
+    <span onclick="tryq(this)">yasasvi top class education</span>
+    <span onclick="tryq(this)">is nmmss still open</span>
+  </div>
+
+  <div id="out"></div>
+
+  <h2 class="section">In the index</h2>
+  <div id="schemes"><div class="spin">loading…</div></div>
+
+  <footer>every answer cites the official page it came from · confirm on the portal before you act</footer>
+</div>
+
+<script>
+const out = document.getElementById('out');
+const q = document.getElementById('q');
+q.addEventListener('keydown', e => { if (e.key === 'Enter') ask(); });
+function tryq(el) { q.value = el.textContent; ask(); }
+
+function fmtDate(iso) {
+  const d = new Date(iso + 'T00:00:00');
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+function ago(iso) {
+  if (!iso) return '';
+  const s = Math.floor((Date.now() - new Date(iso + 'Z')) / 1000);
+  if (s < 90) return 'just now';
+  if (s < 3600) return Math.floor(s/60) + ' min ago';
+  if (s < 86400) return Math.floor(s/3600) + ' h ago';
+  return Math.floor(s/86400) + ' d ago';
+}
+function kindLabel(k) {
+  return { student_last_date: 'student last date', institute_verification: 'institute verification',
+    l2_verification: 'L2 verification', renewal_last_date: 'renewal last date',
+    effective_date: 'in force from', other: 'date' }[k] || k;
+}
+
+async function ask() {
+  const query = q.value.trim();
+  if (!query) return;
+  document.getElementById('go').disabled = true;
+  out.innerHTML = '<div class="spin">reading checked notices…</div>';
+  try {
+    const r = await fetch('/api/ask?q=' + encodeURIComponent(query));
+    const data = await r.json();
+    out.innerHTML = data.answer ? renderAnswer(data.answer) :
+      '<div class="card nope">no checked notice covers that yet.<br><small>(' +
+      (data.reason || '') + ' — the index only answers from verified sources)</small></div>';
+  } catch (e) {
+    out.innerHTML = '<div class="err">something broke: ' + e.message + '</div>';
+  }
+  document.getElementById('go').disabled = false;
+}
+
+function renderAnswer(a) {
+  const open = a.status === 'open';
+  const daysTxt = a.days_left >= 0
+    ? (a.days_left === 0 ? 'closes today' : a.days_left + ' day' + (a.days_left === 1 ? '' : 's') + ' left')
+    : 'closed ' + Math.abs(a.days_left) + ' day' + (Math.abs(a.days_left) === 1 ? '' : 's') + ' ago';
+  let h = '<div class="card">';
+  h += '<span class="status ' + a.status + '">' + (open ? 'Yes — open' : 'Closed') + '</span>';
+  h += '<div class="bigdate">' + fmtDate(a.date) + '</div>';
+  h += '<div class="days' + (open ? '' : ' past') + '">' + daysTxt + ' · ' + kindLabel(a.kind) + '</div>';
+  h += '<div class="scheme-name">' + a.scheme_name + '</div>';
+  h += '<div class="verbatim">“' + a.verbatim.replace(/</g, '&lt;') + '”</div>';
+  h += '<div class="metaline"><a href="' + a.source_url + '" target="_blank" rel="noopener">open official page ↗</a>' +
+       '<span>source: ' + a.source + '</span><span>checked ' + ago(a.last_checked) + '</span></div>';
+  if (a.replaced && a.replaced.length) {
+    h += '<div class="replaced"><div class="lbl">what it replaced</div>';
+    for (const r of a.replaced) h += '<div><span class="old">' + fmtDate(r.date) + '</span></div>';
+    h += '</div>';
+  }
+  if (a.other_deadlines && a.other_deadlines.length) {
+    h += '<div class="others">also: ' + a.other_deadlines.map(d =>
+      '<b>' + fmtDate(d.date) + '</b> ' + kindLabel(d.kind)).join(' · ') + '</div>';
+  }
+  h += '</div>';
+  return h;
+}
+
+async function loadSchemes() {
+  try {
+    const r = await fetch('/api/schemes');
+    const data = await r.json();
+    const el = document.getElementById('schemes');
+    if (!data.schemes.length) { el.innerHTML = '<div class="spin">nothing indexed yet</div>'; return; }
+    el.innerHTML = data.schemes.map(s => {
+      const main = s.deadlines.find(d => d.kind === 'student_last_date') || s.deadlines[0];
+      const cls = main.days_left < 0 ? ' past' : '';
+      return '<div class="scheme-row" onclick="q.value=\'' + s.scheme_key.replace(/'/g, '') + '\';ask()">' +
+        '<span>' + s.scheme_key + '</span>' +
+        '<span class="d' + cls + '">' + fmtDate(main.date) + '</span></div>';
+    }).join('');
+  } catch (e) {
+    document.getElementById('schemes').innerHTML = '<div class="err">failed to load index</div>';
+  }
+}
+loadSchemes();
+</script>
+</body>
+</html>
