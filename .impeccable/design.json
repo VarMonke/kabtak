@@ -1,0 +1,366 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T12:19:37+00:00",
+  "title": "Design System: KabTak",
+  "extensions": {
+    "colorMeta": {
+      "saffron": {
+        "role": "primary",
+        "displayName": "Saffron",
+        "canonical": "#c8551b",
+        "tonalRamp": [
+          "#1a0400",
+          "#421400",
+          "#702801",
+          "#a13d01",
+          "#cd5b25",
+          "#ee8457",
+          "#ffb597",
+          "#ffe9e1"
+        ]
+      },
+      "highlighter": {
+        "role": "secondary",
+        "displayName": "Highlighter",
+        "canonical": "#ffe9a8",
+        "tonalRamp": [
+          "#100a00",
+          "#2f2400",
+          "#514002",
+          "#735f20",
+          "#958143",
+          "#b6a46d",
+          "#d7c99d",
+          "#f7eed5"
+        ]
+      },
+      "verified-green": {
+        "role": "tertiary",
+        "displayName": "Verified Green",
+        "canonical": "#2e7d43",
+        "tonalRamp": [
+          "#001003",
+          "#002e0f",
+          "#015120",
+          "#24733a",
+          "#49955b",
+          "#74b881",
+          "#a4d9ac",
+          "#d9f8de"
+        ]
+      },
+      "closed-red": {
+        "role": "tertiary",
+        "displayName": "Closed Red",
+        "canonical": "#b3382c",
+        "tonalRamp": [
+          "#1f0000",
+          "#4d0000",
+          "#7d0f09",
+          "#a93025",
+          "#d05547",
+          "#f17f6f",
+          "#feb3a7",
+          "#ffe9e5"
+        ]
+      },
+      "link-blue": {
+        "role": "tertiary",
+        "displayName": "Link Blue",
+        "canonical": "#2c5aa0",
+        "tonalRamp": [
+          "#010a20",
+          "#06234e",
+          "#18407b",
+          "#3260a6",
+          "#5382cb",
+          "#7aa6ea",
+          "#aacbfe",
+          "#e5efff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#f6f2e9",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45423b",
+          "#646159",
+          "#85827a",
+          "#a8a59d",
+          "#cbc9c3",
+          "#f0eeeb"
+        ]
+      },
+      "paper-shade": {
+        "role": "neutral",
+        "displayName": "Paper Shade",
+        "canonical": "#efe9db",
+        "tonalRamp": [
+          "#0d0b08",
+          "#28251e",
+          "#464238",
+          "#666155",
+          "#878275",
+          "#aaa599",
+          "#cdc9bf",
+          "#f1eee9"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#fffdf7",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262522",
+          "#43423e",
+          "#63615c",
+          "#84827d",
+          "#a7a5a0",
+          "#cac9c5",
+          "#efeeec"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1c1913",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45423c",
+          "#64615a",
+          "#86827a",
+          "#a8a59d",
+          "#ccc9c3",
+          "#f0eeeb"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Ink Soft",
+        "canonical": "#4a4437",
+        "tonalRamp": [
+          "#0d0b07",
+          "#28251c",
+          "#474136",
+          "#676153",
+          "#888273",
+          "#aba497",
+          "#cec9be",
+          "#f1eee8"
+        ]
+      },
+      "ink-faint": {
+        "role": "neutral",
+        "displayName": "Ink Faint",
+        "canonical": "#8a8172",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29241c",
+          "#484135",
+          "#686052",
+          "#8a8172",
+          "#aca496",
+          "#cfc8bd",
+          "#f2eee7"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#d8d0be",
+        "tonalRamp": [
+          "#0d0b07",
+          "#29251b",
+          "#474134",
+          "#686151",
+          "#898271",
+          "#aba495",
+          "#cec9bc",
+          "#f1eee7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The answer date. One per answer."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The KabTak name in the masthead."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Days left or days since closing."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Tagline, question field, exact line and Ledger names."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Kind of date, source, last checked and footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Names each part of the answer card."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ask-bar",
+        "value": "4px 4px 0 #d8d0be",
+        "purpose": "The ask bar only."
+      },
+      {
+        "name": "answer-sheet",
+        "value": "0 1px 0 #d8d0be, 6px 8px 0 rgba(28,25,19,0.05)",
+        "purpose": "The answer card only."
+      }
+    ],
+    "motion": [],
+    "breakpoints": []
+  },
+  "components": [
+    {
+      "name": "Ask Button",
+      "kind": "button",
+      "refersTo": "button-ask",
+      "description": "Submits the question; sits at the right end of the ask bar.",
+      "html": "<button class=\"ds-ask\">Ask</button>",
+      "css": ".ds-ask{background:#1c1913;color:#f6f2e9;border:none;padding:15px 26px;font-size:16px;font-weight:700;letter-spacing:.3px;cursor:pointer;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}.ds-ask:hover{background:#c8551b;}.ds-ask:disabled{opacity:.5;cursor:wait;}"
+    },
+    {
+      "name": "Ask Bar",
+      "kind": "input",
+      "refersTo": "input-ask",
+      "description": "Question field joined to its button. The shipped field has no focus style.",
+      "html": "<div class=\"ds-askbar\"><input class=\"ds-askbar-input\" type=\"text\" placeholder=\"Is the Central Sector Scholarship still open?\"><button class=\"ds-askbar-btn\">Ask</button></div>",
+      "css": ".ds-askbar{display:flex;border:2px solid #1c1913;border-radius:4px;overflow:hidden;background:#fffdf7;box-shadow:4px 4px 0 #d8d0be;}.ds-askbar-input{flex:1;min-width:0;border:none;background:transparent;color:#1c1913;padding:15px 16px;font-size:16.5px;outline:none;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}.ds-askbar-input::placeholder{color:#8a8172;font-style:italic;}.ds-askbar-btn{background:#1c1913;color:#f6f2e9;border:none;padding:0 26px;font-size:16px;font-weight:700;letter-spacing:.3px;cursor:pointer;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}.ds-askbar-btn:hover{background:#c8551b;}"
+    },
+    {
+      "name": "Status: Open",
+      "kind": "custom",
+      "refersTo": "status-open",
+      "description": "The deadline has not passed.",
+      "html": "<span class=\"ds-status-open\">Open</span>",
+      "css": ".ds-status-open{display:inline-block;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border:2px solid #2e7d43;border-radius:3px;color:#2e7d43;}"
+    },
+    {
+      "name": "Status: Closed",
+      "kind": "custom",
+      "refersTo": "status-closed",
+      "description": "The deadline has passed.",
+      "html": "<span class=\"ds-status-closed\">Closed</span>",
+      "css": ".ds-status-closed{display:inline-block;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border:2px solid #b3382c;border-radius:3px;color:#b3382c;}"
+    },
+    {
+      "name": "The Exact Line",
+      "kind": "custom",
+      "refersTo": "exact-line",
+      "description": "Official sentence on a highlighter strip, with the verified stamp beneath.",
+      "html": "<div><div class=\"ds-line\">“…extended the last date for submission of applications… till November 15, 2026.”</div><span class=\"ds-stamp\">✓ verbatim · verified</span></div>",
+      "css": ".ds-line{background:linear-gradient(104deg,transparent 0%,#ffe9a8 4%,#ffe9a8 96%,transparent 100%);padding:10px 14px;font-size:15.5px;line-height:1.6;font-style:italic;color:#1c1913;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}.ds-stamp{display:inline-block;margin-top:10px;padding:3px 10px;border:2px solid #2e7d43;color:#2e7d43;border-radius:3px;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;transform:rotate(-1.5deg);opacity:.9;}"
+    },
+    {
+      "name": "Match Chip",
+      "kind": "chip",
+      "refersTo": "match-chip",
+      "description": "Eligibility phrase quoted from the notice. Not interactive.",
+      "html": "<span class=\"ds-chip\">“meritorious students from economically weaker sections”</span>",
+      "css": ".ds-chip{display:inline-block;background:#efe9db;border:1px solid #d8d0be;border-radius:999px;padding:3px 12px;font-size:13px;font-style:italic;color:#4a4437;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}"
+    },
+    {
+      "name": "Answer Card",
+      "kind": "card",
+      "refersTo": "answer-card",
+      "description": "The marked-up notice: status, date, days left, scheme.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-card-status\">Closed</span><div class=\"ds-card-date\">15 November 2026</div><div class=\"ds-card-days\">closed 45 days ago</div><div class=\"ds-card-name\">National Means-cum-Merit Scholarship Scheme (NMMSS)</div></div>",
+      "css": ".ds-card{position:relative;background:#fffdf7;border:1px solid #d8d0be;border-radius:3px;padding:30px 30px 24px;color:#1c1913;box-shadow:0 1px 0 #d8d0be,6px 8px 0 rgba(28,25,19,.05);font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}.ds-card::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:repeating-linear-gradient(90deg,#c8551b 0 22px,#1c1913 22px 44px);border-radius:3px 3px 0 0;}.ds-card-status{display:inline-block;font-weight:800;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;border:2px solid #b3382c;border-radius:3px;color:#b3382c;}.ds-card-date{font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1.05;margin:14px 0 2px;}.ds-card-days{font-size:17px;font-weight:600;color:#b3382c;margin-bottom:6px;}.ds-card-name{font-size:14.5px;line-height:1.45;color:#4a4437;}"
+    },
+    {
+      "name": "Replaced-Date Chain",
+      "kind": "custom",
+      "description": "Earlier dates struck through, each linked to its notice, ending on the current date.",
+      "html": "<div class=\"ds-chain\"><a class=\"ds-chain-old\" href=\"#\"><span class=\"ds-chain-d\">30 Sept</span><span class=\"ds-chain-t\">proof ↗</span></a><span class=\"ds-chain-arrow\">→</span><a class=\"ds-chain-old\" href=\"#\"><span class=\"ds-chain-d\">31 Oct</span><span class=\"ds-chain-t\">proof ↗</span></a><span class=\"ds-chain-arrow\">→</span><span class=\"ds-chain-cur\"><span class=\"ds-chain-now\">15 Nov</span><span class=\"ds-chain-today\">today's date</span></span></div>",
+      "css": ".ds-chain{display:flex;flex-wrap:wrap;align-items:center;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}.ds-chain-old,.ds-chain-cur{display:inline-flex;flex-direction:column;align-items:center;padding:2px 6px;text-decoration:none;}.ds-chain-d{font-size:14.5px;font-weight:700;color:#8a8172;text-decoration:line-through;text-decoration-color:#b3382c;text-decoration-thickness:2px;}.ds-chain-old:hover .ds-chain-d{color:#2c5aa0;}.ds-chain-t{font-size:10px;color:#8a8172;margin-top:2px;}.ds-chain-arrow{color:#8a8172;font-size:15px;padding:0 2px;align-self:flex-start;margin-top:4px;}.ds-chain-now{font-size:16px;font-weight:700;color:#1c1913;background:#ffe9a8;padding:1px 8px;}.ds-chain-today{font-size:10px;font-weight:700;color:#c8551b;margin-top:2px;}"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "custom",
+      "refersTo": "ledger-row",
+      "description": "One scheme on record; selecting it asks about that scheme.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-row-nm\">National Means cum Merit Scholarship Scheme<small class=\"ds-row-key\">nmmss</small></span><span class=\"ds-row-d\">15 November 2026</span></div>",
+      "css": ".ds-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid #d8d0be;padding:13px 4px;font-size:15px;color:#1c1913;cursor:pointer;font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}.ds-row:hover{background:#efe9db;}.ds-row-nm{line-height:1.35;}.ds-row-key{display:block;color:#8a8172;font-size:12px;font-family:ui-monospace,Menlo,monospace;}.ds-row-d{font-weight:700;font-size:14.5px;white-space:nowrap;color:#8a8172;text-decoration:line-through;text-decoration-color:#b3382c;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Marked-Up Notice",
+    "overview": "KabTak looks like an official notice that someone careful has already read for you. The key line is highlighted, old dates are struck through but still legible, and a stamp shows the line was checked. Each mark does a job: the highlighter is the evidence, the strike is the history, the stamp is the check.\n\nThe page is warm paper with near-black ink and one bookish serif. A small monospace voice labels the parts, the way a form labels its fields. Colour is scarce and has fixed meanings, so a reader can tell open from closed, and proof from commentary, at a glance.\n\nIt rejects three looks. It is not an AI chatbot: no bubbles, sparkles or typing effects, because no AI answers the question. It is not a government portal: no link walls, scrolling tickers or emblems, and nothing that suggests official endorsement. It is not a SaaS dashboard: no cool greys, rounded metric cards or gradients used as decoration.",
+    "keyCharacteristics": [
+      "One narrow column on dotted warm paper",
+      "The date is the largest thing on the page",
+      "Highlighter yellow marks official words and the date that holds",
+      "Replaced dates are struck through, never removed",
+      "Hard paper shadows on two objects only"
+    ],
+    "rules": [
+      {
+        "name": "The Highlighter Rule",
+        "body": "Highlighter marks only the official words or the date that holds today. If it is not evidence, it is not yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Fixed Meaning Rule",
+        "body": "Green means open or verified, red means closed or replaced, blue means you can follow it. None of them is used for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Date First Rule",
+        "body": "Nothing on the page is larger than the answer date.",
+        "section": "typography"
+      },
+      {
+        "name": "The Clerk's Voice Rule",
+        "body": "Monospace labels the record and never speaks to the reader. Sentences are always serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Objects Rule",
+        "body": "Only the ask bar and the answer card cast a shadow. Everything else stays flat on the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Blur Rule",
+        "body": "Shadows have hard edges. A soft, blurred shadow belongs to a different product.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the answer date the largest element on the page (52px, 800).",
+      "Do set official wording in italic, in quotation marks, on Highlighter (#ffe9a8).",
+      "Do strike replaced dates in Closed Red (#b3382c) and keep them readable and linked.",
+      "Do pair every status colour with its word: OPEN or CLOSED.",
+      "Do label parts of a record in 11px uppercase monospace with 2px tracking.",
+      "Do keep content in the single 760px column."
+    ],
+    "donts": [
+      "Don't use chat bubbles, sparkles, typing effects or anything else that suggests an AI is answering.",
+      "Don't use link walls, scrolling tickers, emblems or anything that suggests government endorsement.",
+      "Don't use cool greys, rounded metric cards or decorative gradients.",
+      "Don't put Highlighter (#ffe9a8) behind anything that is not official wording or the current date.",
+      "Don't show the verified stamp on anything that has not passed the check against the saved page.",
+      "Don't add shadows beyond the ask bar and answer card, or blur the ones there."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "49627127947c5ea3bed8f81345e9654b88669b50e02d6355a6f7ec0f3dbc9dde"
+  }
+}
