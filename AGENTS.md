@@ -67,6 +67,8 @@ Product name: **KabTak** (कब तक?). Live stack: FastAPI+SQLite+vanilla JS
 - Schemes in corpus: csss (open 2026-12-31), nmmss (chain 9/30→10/31→11/15 closed),
   prematric scholarship/beedi (closed 9/30). PIB PRIDs seeded: 2305633, 2317657, 2330936, 2307444.
 - Query matching: key + extraction scheme names + notice titles (acronyms alone don't match).
+- Matching rules are in `backend/app/match.py`: words many schemes share ("national", "matric") only count as a phrase,
+  and a tie returns `matches` for the user to pick from.
 - Deliverables state: demo script docs/demo-video-script.md, contribution note skeleton
   docs/contribution-note.md, round-2 deck final/kabtak-round2.pptx (user restyles),
   video recorded by user.

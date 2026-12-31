@@ -40,6 +40,8 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 **An answer can contain:** open or closed status, the last date, days left or days since closing, the scheme name, the quoted official line, a link to the source page, when it was last checked, the replaced dates with links, other dates for the same scheme, and the eligibility phrases that matched the user's situation.
 
+**When several schemes match equally,** KabTak lists them and asks which one, because similar names can have different dates.
+
 **When nothing matches,** KabTak says it does not have that one yet and lists the schemes it does have. It never guesses.
 
 **Kinds of date:** student last date, institute verification, L2 verification, renewal last date, in force from. These are different deadlines and must not be presented as one another.

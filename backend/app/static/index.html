@@ -293,8 +293,9 @@ const EN = {
   question: 'Your question', placeholder: 'Is the Central Sector Scholarship still open?', go: 'Ask',
   hint: 'Is CSSS still open?', toDark: 'Switch to dark theme', toLight: 'Switch to light theme',
   ask1: 'When is the last date?',
+  several: 'More than one scheme matches that. Pick yours below.',
   ask2: "Type a scholarship name or describe your situation. You'll see the current last date, any earlier dates it replaced, and the line from the official notice.",
-  ledger: 'Schemes we track', ledgerRest: 'Other schemes we track', reading: 'Loading schemes…', empty: 'No schemes added yet.',
+  ledger: 'Schemes we track', ledgerRest: 'Other schemes we track', ledgerPick: 'Schemes that match', reading: 'Loading schemes…', empty: 'No schemes added yet.',
   foot: 'Check the official page before you apply. AI picks the dates out of notices, and our code checks them against the page text.',
   kinds: { student_last_date: 'Student last date', institute_verification: 'Institute verification', l2_verification: 'L2 verification',
     renewal_last_date: 'Renewal last date', effective_date: 'In force from', other: 'Date' },
@@ -320,8 +321,9 @@ const HI = {
   question: 'आपका सवाल', placeholder: 'nmmss ki last date kab tak hai', go: 'पूछें',
   hint: 'nmmss kab tak hai', toDark: 'डार्क थीम चालू करें', toLight: 'लाइट थीम चालू करें',
   ask1: 'अंतिम तिथि कब तक है?',
+  several: 'इससे एक से ज़्यादा योजनाएँ मेल खाती हैं। नीचे से अपनी योजना चुनें।',
   ask2: 'छात्रवृत्ति का नाम लिखें या अपनी स्थिति बताएँ। आपको मौजूदा अंतिम तिथि, पहले की तारीखें और आधिकारिक सूचना की पंक्ति दिखेगी।',
-  ledger: 'हमारे पास ये योजनाएँ हैं', ledgerRest: 'बाकी योजनाएँ', reading: 'योजनाएँ लोड हो रही हैं…', empty: 'अभी कोई योजना नहीं जोड़ी गई है।',
+  ledger: 'हमारे पास ये योजनाएँ हैं', ledgerRest: 'बाकी योजनाएँ', ledgerPick: 'मेल खाती योजनाएँ', reading: 'योजनाएँ लोड हो रही हैं…', empty: 'अभी कोई योजना नहीं जोड़ी गई है।',
   foot: 'आवेदन करने से पहले आधिकारिक पन्ना ज़रूर देखें। AI सूचनाओं से तारीखें निकालता है और हमारा कोड उन्हें पन्ने से मिलाता है।',
   kinds: { student_last_date: 'छात्रों के लिए अंतिम तिथि', institute_verification: 'संस्थान सत्यापन', l2_verification: 'L2 सत्यापन',
     renewal_last_date: 'नवीनीकरण की अंतिम तिथि', effective_date: 'लागू होने की तिथि', other: 'तिथि' },
@@ -421,7 +423,7 @@ function fromUrl() {
 }
 
 let turn = 0;    // only the latest question may write to the page
-let view = null; // what the answer area shows: { wait } | { answer } | { none } | { error: key }
+let view = null; // what the answer area shows: { wait } | { answer } | { several: keys } | { none } | { error: key }
 let rows = null; // ledger rows, or 'failed'
 
 async function ask(moveFocus, fromHistory) {
@@ -442,7 +444,7 @@ async function ask(moveFocus, fromHistory) {
     const r = await fetch('/api/ask?q=' + encodeURIComponent(query));
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
-    if (mine === turn) show(data.answer ? { answer: data.answer } : { none: true });
+    if (mine === turn) show(data.answer ? { answer: data.answer } : data.matches ? { several: data.matches } : { none: true });
   } catch (e) {
     if (mine === turn) show({ error: 'failed' });
   }
@@ -454,6 +456,7 @@ function paintOut() {
   const a = view.answer;
   if (view.wait) { out.innerHTML = '<div class="wait"><i></i><i></i><i></i></div>'; say.textContent = L.busy; }
   else if (view.error) { out.innerHTML = '<p class="err">' + L[view.error] + '</p>'; say.textContent = L[view.error]; }
+  else if (view.several) { out.innerHTML = '<div class="answer none"><p>' + L.several + '</p></div>'; say.textContent = L.several; }
   else if (view.none) { out.innerHTML = '<div class="answer none"><p>' + L.none + '</p><p>' + L.none2 + '</p></div>'; say.textContent = L.none; }
   else {
     out.innerHTML = renderAnswer(a);
@@ -520,8 +523,9 @@ async function loadSchemes() {
 }
 function paintLedger() {
   const shown = view && view.answer && view.answer.scheme_key; // the answer is already on screen, so list only the others
-  const list = Array.isArray(rows) ? rows.filter(r => r.key !== shown) : [];
-  $('ledgerCap').textContent = shown ? L.ledgerRest : L.ledger;
+  const pick = view && view.several; // the question fits these equally, so list only them
+  const list = Array.isArray(rows) ? rows.filter(r => pick ? pick.includes(r.key) : r.key !== shown) : [];
+  $('ledgerCap').textContent = pick ? L.ledgerPick : shown ? L.ledgerRest : L.ledger;
   ledger.parentElement.hidden = !!(shown && rows && rows.length && !list.length);
   if (!rows) return;
   if (rows === 'failed') { ledger.innerHTML = '<p class="quiet err">' + L.ledgerFailed + '</p>'; return; }
