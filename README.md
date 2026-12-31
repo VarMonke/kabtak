@@ -8,9 +8,14 @@ Built in 3 days for CodeSolstice 2026 (NSUT). Theme: Decode the Boring.
 
 Government deadlines in India keep changing. Extension notices often don't mention the date
 they replace, so students end up on old pages and can't tell whether a date still counts.
-The NMMSS 2026-27 deadline moved **three times** this year (Aug 31 → Sep 30 → Oct 31 → Nov 15),
-and each extension came a day after the previous date had passed. 11,085 students applied
-*after* the first deadline because they couldn't tell which date still held.
+The last date for NMMSS 2026-27 moved **four times** (Aug 31 → Sep 30 → Oct 31 → Nov 15 → Dec 31).
+The first two extensions came a day after the last date had passed, and the third on the last day itself.
+Between 31 August and 30 October, 11,085 more students applied (79,398 to 90,483 fresh applications).
+
+Sources: PIB releases [2305633](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2305633),
+[2317657](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2317657) and
+[2330936](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330936), the
+[NSP scheme list](https://scholarships.gov.in/All-Scholarships), and press reports for 31 August.
 
 ## How we keep the dates honest
 
@@ -32,7 +37,7 @@ There is no AI involved when someone asks a question. That part is a database se
 ## Try these
 
 - *"Is the Central Sector Scholarship still open?"* Open till Dec 31, with the line from scholarships.gov.in.
-- *"Did the NMMSS date move again?"* Shows the date on the NSP scheme list, then Nov 15, Oct 31 and Sep 30, each linked to its PIB release.
+- *"Did the NMMSS date move again?"* Shows the date on the NSP scheme list, then Nov 15, Oct 31 and Sep 30, each linked to its PIB release. We have no official notice for Aug 31, so it isn't listed.
 - *"csss form kab tak bhar sakte hain"* Hinglish works too. Hindi script doesn't yet.
 
 You can switch the page to Hindi or a dark theme, share an answer on WhatsApp, or copy its link (`/?q=...`).

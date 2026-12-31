@@ -1,52 +1,24 @@
-# Round 2 final presentation — outline (7 slides)
+# Round 2 final presentation: outline (7 slides)
 
-## 1. Title
-**KabTak — कब तक?**
-"You do the hard part. We do the boring part."
-Team: Devesh Kedia · Sreyash Satpathy · Varshith S Reddy · Yatharth Gupta
-CodeSolstice Round 2 · Theme: Decode the Boring
-[QR/link: kabtak.varmonke.com + github.com/VarMonke/kabtak]
+The deck is built by `scripts/build_final_deck.py`. Change the copy there and here together.
+Speaker notes and sources are in the deck.
 
-## 2. The problem, evidenced
-- The NMMSS 2026-27 deadline moved 3 times: Aug 31 → Sep 30 → Oct 31 → Nov 15.
-  Each extension announced a day AFTER the previous deadline closed.
-- 11,085 students applied late — because no page could tell them which date still counted.
-- Portals show you A date. Nothing tells you if it's still true.
-Speaker note: this isn't hypothetical — every fact on this slide is a real government notice.
+1. **KabTak कब तक?** "You do the hard part. We do the boring part." Team, event, links.
+2. **The NMMSS last date moved four times.** 31 August → 30 September → 31 October → 15 November → 31 December
+   (2026-27 student applications). 31 August is from press reports; the next three are PIB releases 2305633,
+   2317657 and 2330936; the last is on the NSP scheme list. 11,085 more fresh applications came in between 31 August and 30 October
+   (90,483 − 79,398, both from PIB). None of the three releases says which last date it replaces.
+3. **Ask a question, get the date and the proof.** The current date, the dates it replaced, the official line,
+   and questions in your own words. Example answer: "Did the NMMSS date move again?" on 31 December 2026.
+4. **AI reads the notice, code decides what you see.** Gemini suggests; code checks the sentence is in the saved
+   page, the date is in the sentence, and the date is real. Any failure drops the date. Answering uses no AI.
+5. **How it works.** Collect → Read → Check → Link → Answer. Daily check, and an empty database fills itself.
+6. **What works today, and what's next.** 31 central schemes, two date histories, English and Hindi, WhatsApp.
+   Next: state schemes and portals, eGazette, questions in Hindi script.
+7. **Nobody needs one more confident chatbot. Everyone needs a system that shows its work.** Live link and code.
 
-## 3. What we built (live demo screenshots)
-Ask about any scholarship or government notice →
-**today's last date, what it replaced, the exact official line proving it.**
-[Screenshot: "did the NMMSS date move again" answer card — closed Nov 15, chain Sep 30 → Oct 31,
-verbatim proofs, source links, last-checked timestamp]
+## Don't say
 
-## 4. The one rule: AI reads, code decides
-- LLM (Gemini) reads saved official pages and PROPOSES structured facts
-- Plain code VERIFIES: the sentence must match the snapshot word-for-word, or the fact is dropped
-- Answering a question: zero AI — a database lookup over verified records
-- The model can propose; only the official page can dispose
-Speaker note: half the pipeline is AI, half is deliberately not. The boring half is the product.
-
-## 5. Architecture
-```
-COLLECT  python+httpx    snapshot official pages (NSP, PIB), hash + store raw text
-READ     gemini flash    propose scheme, dates, verbatim sentences as JSON
-LINK     plain code      same scheme merged across sources; newer replaces older
-CHECK    plain code      verbatim-in-snapshot or dropped
-ANSWER   fastapi+sqlite  one dated answer with proof + history
-```
-- Self-healing deploy: empty database re-ingests on boot; any fresh instance rebuilds itself
-- Live at kabtak.varmonke.com — judges can query it right now
-
-## 6. What's real today, what's next
-Real now: NSP announcement board + PIB press releases ingested; the full NMMSS 3-hop chain
-with per-release proof; Central Sector deadline + verification chain; freshness timestamps;
-open/closed status computed against today.
-Next: eGazette ingestion (verified feasible: direct PDF URLs, extractable text), scheme
-discovery crawl, state portals, freshness re-check cron.
-
-## 7. Why this wins the boring theme
-The extraction problem looks like an AI problem. It isn't — it's a trust problem.
-Nobody needs one more confident chatbot. Everyone needs a system that shows its work.
-KabTak's demo is reproducible by any judge, live, against primary government sources,
-for the price of a team lunch.
+- "KabTak shows all five dates": its history starts at 30 September, because we hold no official notice for 31 August.
+- "Each extension came a day after the last date closed": the first two did. The third was posted on the last day itself.
+- "11,085 applied late because they couldn't tell which date counted": the number is real, the reason is a guess.

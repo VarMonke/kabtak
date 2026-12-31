@@ -71,9 +71,10 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 - Real replaced-date chain for NMMSS 2026-27 student applications: 30 September, then 31 October, then 15 November 2026, each from its own PIB release. On 31 December 2026 the NSP scheme list showed it open till 31 December.
 - Notes on every data source: `docs/recon.md`.
 
-**Check before reusing:**
-- The README, deck and video script say the NMMSS deadline moved three times, starting from 31 August. The product records 31 August as the renewal last date, a different kind of deadline, and shows two moves for student applications.
-- "11,085 students applied after the first deadline" has no source recorded in the repo.
+**Say it this way:**
+- The NMMSS last date moved four times, starting from 31 August. That first date comes from press reports (Free Press Journal, Careers360, August 2026). We hold no official notice for it, so the product's history starts at 30 September and shows three moves. The scheme list also gives 31 August as the renewal last date.
+- The first two extensions were announced the day after the last date passed. The third was posted at 5:57 PM on the last day itself.
+- 11,085 more fresh applications came in between 31 August and 30 October 2026: 90,483 (PIB 2330936) minus 79,398 (PIB 2305633). The releases do not say why those students applied when they did.
 
 **Not available, do not invent:** testimonials, user numbers, press coverage, or endorsement by any ministry or portal.
 

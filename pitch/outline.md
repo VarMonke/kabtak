@@ -1,4 +1,8 @@
 # Manthan — Pitch Deck Outline (CodeSolstice Round 1)
+
+> **Early draft, kept for history.** The product became KabTak, and the deck we submitted is `kabtak-pitch.pptx`.
+> Don't reuse names, numbers or claims from this file.
+
 ### Theme: Decode the Boring (with a Trust Issues aftertaste)
 > Working name — swap freely. "Manthan" = churning: we churn the ocean of
 > scattered government data and extract the nectar.

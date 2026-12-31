@@ -2,10 +2,13 @@
 
 ## Team roles
 
-- **Devesh Kedia:** pitch narrative, presentation design, [fill in]
-- **Sreyash Satpathy:** [fill in]
-- **Varshith S Reddy:** product direction, source research, live deployment, demo recording
-- **Yatharth Gupta:** [fill in]
+- **Devesh Kedia:** pitch narrative and the presentation
+- **Sreyash Satpathy:** fixed questions matching the wrong scheme, added the daily refresh and the full list of
+  31 central schemes, fixed setup from a fresh clone and with Postgres, wrote the tests
+- **Varshith S Reddy:** product direction, source research, the first version of the pipeline, API and page,
+  matching by a student's situation, live deployment, demo recording
+- **Yatharth Gupta:** redesigned the page, added Hindi, the dark theme and WhatsApp sharing, rewrote the page text,
+  fixed deadlines to use Indian time
 
 ## AI tools we used
 
@@ -24,13 +27,16 @@ visual direction and rejected earlier versions. It did:
 - The current page: layout, light and dark themes, kolam artwork, keyboard and screen reader support
 - The page text in English and Hindi, WhatsApp sharing and links to individual answers
 - `DESIGN.md`, `PRODUCT.md`, and edits to the README and this note
+- On 31 December: help with the matching fixes, daily refresh, full scheme list and tests
+- On 31 December: the design of the Round 2 slides, date corrections in the slides and docs, and turning the
+  Round 1 PDF back into PowerPoint
 
 **Gemini 3.5 Flash-Lite (Google)** runs inside the product. It reads saved official notices and
 suggests the scheme, dates and sentences. Our code checks each suggestion against the page text
 before saving it. Gemini isn't used when someone asks a question.
 
 **ChatGPT, Claude and Gemini chat** were used by team members for copy editing and brainstorming
-during the Round 1 pitch. [edit to taste]
+during the Round 1 pitch. They aren't part of the product.
 
 ## What we did ourselves
 

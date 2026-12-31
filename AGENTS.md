@@ -41,16 +41,16 @@ Planned stack: Python/FastAPI, Postgres+pgvector, Playwright+httpx, pdfplumber/p
 Vercel+Render/Fly deploy.
 
 ## Files
-- `pitch/outline.md` — canonical slide copy + speaker notes (edit this, then regenerate)
-- `pitch/manthan-pitch.pptx` — generated deck
-- `scripts/build_deck.py` — regenerates pptx (run with any python that has python-pptx:
-  `pip install python-pptx && python scripts/build_deck.py`)
+- `pitch/outline.md` — early Manthan draft of the Round 1 pitch, kept for history
+- `pitch/kabtak-pitch.pptx` — Round 1 KabTak deck, converted from the submitted PDF next to it
+- `scripts/build_deck.py` — builds the old Manthan deck; not used for KabTak
+- `final/round2-deck-outline.md` + `scripts/build_final_deck.py` — copy and generator for `final/kabtak-round2.pptx`
+  (`pip install python-pptx && python scripts/build_final_deck.py`; it overwrites hand edits to the pptx)
 - `docs/recon.md` — VERIFIED API access recon for every data source (read before sprint planning);
   includes pre-sprint action items: register data.gov.in API key, download Kaggle myScheme bootstrap
 
 ## Open questions for the team
 - final team roster + names on slide 1
-- product name (Manthan vs alternative)
 - LLM API access/budget for the sprint
 
 
@@ -65,7 +65,7 @@ Product name: **KabTak** (कब तक?). Live stack: FastAPI+SQLite+vanilla JS
   Gemini model: gemini-3.5-flash-lite (older names removed by Google).
 - Pipeline: LLM proposes, verify.py accepts only verbatim-in-snapshot. Answering is pure DB.
 - Schemes in corpus: all 31 on scholarships.gov.in/All-Scholarships (parsed by plain code, no Gemini), incl. nmmss
-  (chain 9/30→10/31→11/15→12/31) and beedi pre matric (9/30→10/31). PIB PRIDs seeded: 2305633, 2317657, 2330936, 2307444.
+  (chain 9/30→10/31→11/15→12/31; the first last date, 8/31, is only in press reports) and beedi pre matric (9/30→10/31). PIB PRIDs seeded: 2305633, 2317657, 2330936, 2307444.
 - `bootstrap.py` refreshes every source once per IST day from a thread inside the app. Portal schemes are never
   merged by similar name; add a `SAME_SCHEME` rule in `pipeline.py` when a press release names one differently.
 - Query matching: key + extraction scheme names (acronyms alone don't match). No notice titles: their extra words
