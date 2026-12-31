@@ -64,9 +64,14 @@ Product name: **KabTak** (कब तक?). Live stack: FastAPI+SQLite+vanilla JS
 - Repo: github.com/VarMonke/kabtak (public). gemini.key is local-only, NEVER commit it.
   Gemini model: gemini-3.5-flash-lite (older names removed by Google).
 - Pipeline: LLM proposes, verify.py accepts only verbatim-in-snapshot. Answering is pure DB.
-- Schemes in corpus: csss (open 2026-12-31), nmmss (chain 9/30→10/31→11/15 closed),
-  prematric scholarship/beedi (closed 9/30). PIB PRIDs seeded: 2305633, 2317657, 2330936, 2307444.
-- Query matching: key + extraction scheme names + notice titles (acronyms alone don't match).
+- Schemes in corpus: all 31 on scholarships.gov.in/All-Scholarships (parsed by plain code, no Gemini), incl. nmmss
+  (chain 9/30→10/31→11/15→12/31) and beedi pre matric (9/30→10/31). PIB PRIDs seeded: 2305633, 2317657, 2330936, 2307444.
+- `bootstrap.py` refreshes every source once per IST day from a thread inside the app. Portal schemes are never
+  merged by similar name; add a `SAME_SCHEME` rule in `pipeline.py` when a press release names one differently.
+- Query matching: key + extraction scheme names (acronyms alone don't match). No notice titles: their extra words
+  ("workers", "timelines") break ties the wrong way.
+- Matching rules are in `backend/app/match.py`: words many schemes share ("national", "matric") only count as a phrase,
+  and a tie returns `matches` for the user to pick from.
 - Deliverables state: demo script docs/demo-video-script.md, contribution note skeleton
   docs/contribution-note.md, round-2 deck final/kabtak-round2.pptx (user restyles),
   video recorded by user.
