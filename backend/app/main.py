@@ -96,6 +96,8 @@ def schemes(db: Session = Depends(get_db)):
             row = (db.query(Extraction.scheme_name)
                    .join(Deadline, Deadline.extraction_id == Extraction.id)
                    .filter(Deadline.scheme_key == skey, Extraction.scheme_name.isnot(None))
+                   # the portal's full name first: press releases shorten names until they look alike
+                   .order_by((Extraction.model == "portal").desc(), Extraction.id.desc())
                    .first())
             e["name"] = row[0] if row else skey
         e["deadlines"].append({"kind": kind, "date": dv.isoformat(),

@@ -6,6 +6,7 @@ from datetime import datetime, date
 from sqlalchemy.orm import Session
 
 from ..models import Notice, Extraction, Deadline
+from ..ingest.nsp import scheme_proposals
 from .llm import regex_proposals, llm_proposals, llm_last_meta
 from .verify import verify_proposal, normalize
 
@@ -51,13 +52,28 @@ def display_name(text: str) -> str | None:
     return name
 
 
+# one scheme that the portal and the press releases name differently
+SAME_SCHEME = [
+    (r"national means.cum.merit|\bNMMSS\b", "nmmss"),
+    (r"pre.matric.{0,60}beedi|beedi.{0,40}pre.matric", "beedi pre matric"),
+]
+
+
+def same_scheme(text: str) -> str | None:
+    return next((key for pat, key in SAME_SCHEME if re.search(pat, text, re.I)), None)
+
+
 def scheme_key(name: str | None, fallback_text: str) -> str:
     """Normalize a scheme name for linking. Acronyms win; else notice text cues."""
+    known = same_scheme(fallback_text)
+    if known:
+        return known
     ac = acronym_expansion(fallback_text)
     if ac:
         return ac[0]
     raw = (name or "").strip() or (display_name(fallback_text) or "unknown")
-    key = re.sub(r"[^a-z0-9 ]", "", raw.lower())
+    raw = re.sub(r"\((merit|welfare) based scheme\)", "", raw.lower())  # the portal adds it, notices often don't
+    key = re.sub(r"[^a-z0-9 ]", "", raw)
     key = re.sub(r"\s+", " ", key).strip()
     return key[:120]
 
@@ -67,20 +83,23 @@ def process_notice(db: Session, notice: Notice) -> dict:
     if db.query(Extraction).filter_by(notice_id=notice.id).first():
         return {"notice": notice.id, "status": "already processed"}
 
-    # LLM is the reader (the pitch's architecture); regex is the zero-cost fallback.
-    # Both must pass the same verbatim verification — the model never decides.
-    proposals = llm_proposals(notice.raw_text)
-    if not proposals:
-        proposals = regex_proposals(notice.raw_text)
+    if notice.source.key == "nsp_schemes":
+        proposals, elig = scheme_proposals(notice.raw_text), []
     else:
-        # merge in any regex finds the LLM missed (deduped by kind+date later)
-        proposals = proposals + [r for r in regex_proposals(notice.raw_text)
-                                 if r["date_text"] not in {p["date_text"] for p in proposals}]
+        # LLM is the reader (the pitch's architecture); regex is the zero-cost fallback.
+        # Both must pass the same verbatim verification — the model never decides.
+        proposals = llm_proposals(notice.raw_text)
+        if not proposals:
+            proposals = regex_proposals(notice.raw_text)
+        else:
+            # merge in any regex finds the LLM missed (deduped by kind+date later)
+            proposals = proposals + [r for r in regex_proposals(notice.raw_text)
+                                     if r["date_text"] not in {p["date_text"] for p in proposals}]
 
-    # eligibility phrases face the same judge: verbatim in the notice or dropped
-    norm_text = normalize(notice.raw_text)
-    elig = [ph for ph in (llm_last_meta().get("eligibility") if proposals else [])
-            if ph and normalize(ph) in norm_text]
+        # eligibility phrases face the same judge: verbatim in the notice or dropped
+        norm_text = normalize(notice.raw_text)
+        elig = [ph for ph in (llm_last_meta().get("eligibility") if proposals else [])
+                if ph and normalize(ph) in norm_text]
 
     verified, dropped = [], 0
     for p in proposals:
@@ -125,66 +144,36 @@ def process_notice(db: Session, notice: Notice) -> dict:
 
 
 def process_all(db: Session) -> list[dict]:
-    notices = db.query(Notice).all()
-    return [process_notice(db, n) for n in notices]
+    # shortcut: notices without a date are read again every day (about a dozen Gemini calls),
+    # mark them as read once that count grows
+    results = []
+    for (notice_id,) in db.query(Notice.id).order_by(Notice.id).all():
+        try:
+            results.append(process_notice(db, db.get(Notice, notice_id)))
+        except Exception as e:  # one unreadable notice must not stop the others
+            db.rollback()
+            results.append({"notice": notice_id, "status": f"failed: {e}"})
+    return results
 
 
-NOISE_TOKENS = {"the", "of", "for", "and", "in", "on", "under", "extended", "extension",
-                "last", "date", "submission", "applications", "application", "by", "to",
-                "till", "ministry", "union", "education", "students", "selected", "meritorious",
-                "scheme", "scholarship", "is", "now", "open", "fresh", "receiving", "who",
-                "do", "not", "belong", "can", "submit", "their", "from", "academic", "year"}
-
-
-def significant_tokens(key: str) -> set[str]:
-    return {t for t in key.split() if t not in NOISE_TOKENS and len(t) > 2}
-
-
-def merge_scheme_keys(db: Session) -> dict:
-    """Same scheme gets written differently across sources — merge keys whose
-    significant tokens overlap heavily. This IS the cross-source identity
-    resolution, in small."""
-    keys = [row[0] for row in db.query(Deadline.scheme_key).distinct()]
-    keys = [k for k in keys if k != "unknown"]
-    parent = {k: k for k in keys}
-
-    def find(k):
-        while parent[k] != k:
-            parent[k] = parent[parent[k]]
-            k = parent[k]
-        return k
-
-    def union(a, b):
-        ra, rb = find(a), find(b)
-        if ra != rb:
-            parent[rb] = ra
-
-    sigs = {k: significant_tokens(k) for k in keys}
-    for i, a in enumerate(keys):
-        for b in keys[i + 1:]:
-            sa, sb = sigs[a], sigs[b]
-            if not sa or not sb:
-                continue
-            overlap = len(sa & sb)
-            # merge if one is contained in the other, or strong overlap
-            if (sa <= sb or sb <= sa) or overlap >= 2 and overlap >= 0.6 * min(len(sa), len(sb)):
-                union(a, b)
-
-    remapped = 0
-    for k in keys:
-        canon = find(k)
-        if canon != k:
-            db.query(Deadline).filter_by(scheme_key=k).update({"scheme_key": canon})
-            db.query(Extraction).filter_by(scheme_key=k).update({"scheme_key": canon})
-            remapped += 1
-    db.commit()
-    return {"remapped_keys": remapped}
+def rekey(db: Session) -> int:
+    """Move notices stored before a SAME_SCHEME rule existed over to its key."""
+    moved = 0
+    for ext in db.query(Extraction).all():
+        key = same_scheme(ext.notice.raw_text)
+        if key and key != ext.scheme_key:
+            ext.scheme_key = key
+            for dl in ext.deadlines:
+                dl.scheme_key = key
+            moved += 1
+    db.flush()
+    return moved
 
 
 def link_supersession(db: Session) -> dict:
     """Plain-code linking: within a scheme+kind, newer extraction dates replace older ones.
     The chain is what powers 'what it replaced' in the UI."""
-    merge_scheme_keys(db)
+    rekey(db)
     linked = 0
     schemes = [row[0] for row in db.query(Deadline.scheme_key).distinct()]
     for skey in schemes:

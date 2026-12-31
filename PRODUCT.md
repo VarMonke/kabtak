@@ -46,7 +46,7 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 **Kinds of date:** student last date, institute verification, L2 verification, renewal last date, in force from. These are different deadlines and must not be presented as one another.
 
-**Coverage today:** scholarship notices from the National Scholarship Portal (NSP) and Press Information Bureau (PIB) releases, covering a handful of schemes. Broader notices such as eGazette are planned, not available. The interface must not imply wider coverage than the scheme list holds.
+**Coverage today:** every central scheme on the National Scholarship Portal (NSP) scheme list (31 on 31 December 2026), plus NSP announcements and four Press Information Bureau (PIB) releases. State schemes on NSP are not covered. Sources are checked once a day. Broader notices such as eGazette are planned, not available. The interface must not imply wider coverage than the scheme list holds.
 
 **Technical:** a FastAPI service with SQLite (Postgres through `DATABASE_URL`). It serves one vanilla HTML/CSS/JS file, `backend/app/static/index.html`, with no build step. An empty database refills itself on first boot, so the scheme list can be briefly empty.
 
@@ -68,7 +68,7 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 
 - Live site: kabtak.varmonke.com. Public repo: github.com/VarMonke/kabtak.
 - Screenshots of real answers: `final/shots/answer-csss.png`, `final/shots/answer-nmmss.png`, `final/shots/persona-grade11.png`. The answers are real, but they show the earlier design.
-- Real replaced-date chain for NMMSS 2026-27 student applications: 30 September, then 31 October, then 15 November 2026, each from its own PIB release.
+- Real replaced-date chain for NMMSS 2026-27 student applications: 30 September, then 31 October, then 15 November 2026, each from its own PIB release. On 31 December 2026 the NSP scheme list showed it open till 31 December.
 - Notes on every data source: `docs/recon.md`.
 
 **Check before reusing:**

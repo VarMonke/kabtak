@@ -22,8 +22,8 @@ There is no AI involved when someone asks a question. That part is a database se
 ## How it works
 
 ```
-1. COLLECT  Python + httpx      save official pages (NSP, PIB) with a hash and the raw text
-2. READ     Gemini Flash-Lite   suggest scheme, dates and sentences as JSON
+1. COLLECT  Python + httpx      save official pages (NSP, PIB) every day, with a hash and the raw text
+2. READ     Gemini Flash-Lite   suggest scheme, dates and sentences as JSON (the NSP scheme list needs no AI)
 3. CHECK    plain code          drop any date whose sentence isn't in the saved page
 4. LINK     plain code          group notices by scheme, newer dates replace older ones
 5. ANSWER   FastAPI + JS        show the current date, the earlier ones and the notice
@@ -32,7 +32,7 @@ There is no AI involved when someone asks a question. That part is a database se
 ## Try these
 
 - *"Is the Central Sector Scholarship still open?"* Open till Dec 31, with the line from scholarships.gov.in.
-- *"Did the NMMSS date move again?"* Closed on Nov 15. It also shows Sep 30 and Oct 31, each linked to its PIB release.
+- *"Did the NMMSS date move again?"* Shows the date on the NSP scheme list, then Nov 15, Oct 31 and Sep 30, each linked to its PIB release.
 - *"csss form kab tak bhar sakte hain"* Hinglish works too. Hindi script doesn't yet.
 
 You can switch the page to Hindi or a dark theme, share an answer on WhatsApp, or copy its link (`/?q=...`).
@@ -41,7 +41,8 @@ You can switch the page to Hindi or a dark theme, share an answer on WhatsApp, o
 
 FastAPI, SQLAlchemy and SQLite (or Postgres through `DATABASE_URL`). Gemini 3.5 Flash-Lite
 reads the notices. The page is plain HTML, CSS and JS served by the same app. `render.yaml`
-has the Render setup, and an empty database fills itself on first boot.
+has the Render setup, and an empty database fills itself on first boot. The app then
+checks every source once a day; `python -m backend.app.bootstrap` does it by hand.
 
 ## Run it
 
