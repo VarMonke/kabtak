@@ -1,60 +1,80 @@
-# KabTak demo video — script + shot list (target: ~4 min)
+# KabTak demo video: script
 
-Record at 1080p, fullscreen browser, hide bookmarks bar. Read the bold parts as voiceover
-(ad-lib is fine, hit the beats). Timings are targets, not law.
+This is what `final/kabtak-demo.mp4` says and shows (3 min 23 s, recorded on the live site on 31 December 2026).
+Open, closed and days left change every day, so a new recording will show different answers.
 
-## 0:00–0:30 — the problem (no screen needed, or the NSP homepage)
-**"Government deadlines move, and the notices don't tell you what they replaced. This year the
-NMMSS scholarship last date moved four times: August 31st, then September 30th, October 31st,
-November 15th, and now December 31st. Two of those extensions came a day after the last date had
-already passed. Over eleven thousand more students applied after the first date. A page with an old
-date looks just like a page with the current one."**
-Shot: optionally scroll scholarships.gov.in showing the wall of undated announcements.
+## 0:00 to 0:32: The problem
 
-## 0:30–0:55 — the idea
-**"KabTak: 'kab tak' means 'until when'. You ask about a scholarship. You get today's last date,
-what it replaced, and the exact line on the official page that says so. The core rule: AI reads the
-notice, but plain code decides what you see. A date only ships if its sentence is in the saved
-official page."**
-Shot: the KabTak homepage, empty query box.
+On screen: Date timeline, drawn from the press releases
 
-## 0:55–1:50 — live demo part 1: the simple query
-- Type: "is the central sector scholarship still open"
-**"The last date is December 31st. Underneath: the line from scholarships.gov.in, the institute and
-L2 verification dates, when we last checked, and a link straight to the official page."**
-(Open, closed and days left change every day. Read out what is on screen when you record.)
-- Click the source link to prove it's real. Come back.
+> Scholarship deadlines in India keep moving.
+>
+> This year, the last date for one school scholarship, NMMSS, moved four times. From the 31st of August, to the 30th of September, then the 31st of October, the 15th of November, and now, the 31st of December.
+>
+> Two of those extensions came a day after the last date had already passed. And the press releases never say which date they replace. So an old page looks just like a current one, and students can't tell which date still counts.
 
-## 1:50–2:20 — live demo part 2: the money query
-- Type: "did the NMMSS date move again"
-**"December 31st, from the portal's own scheme list. And here's what no portal shows you: the date
-changes. It replaced November 15th, which replaced October 31st, which replaced September 30th. Each
-earlier date links to its own press release, so you can check every one."**
-- Click one of the replaced-date source links, show the PIB page, come back.
+## 0:32 to 0:52: What KabTak is
 
-## 2:20–2:50 — live demo part 3: ask like a human
-- Type: "i'm in grade 11 and can't pay my fees"
-**"No scheme names, no jargon — just a kid describing their situation. KabTak matches it to
-NMMSS because the eligibility was extracted the same way the dates were: copied verbatim from
-the ministry's own words. Look at 'Why you got this result': meritorious students from economically
-weaker sections. Even the match-making is evidence."**
-- Optional contrast: type "i'm an arts student, anything for me" — the index honestly says it
-  doesn't know. **"A system that admits what it doesn't know. That's the whole point."**
+On screen: Home page and scheme list
 
-## 2:50–3:50 — the code walkthrough (screen-share the repo in editor)
-Walk these files in order, one sentence each:
-1. `backend/app/ingest/nsp.py` — "collect: fetch official pages, store raw snapshots"
-2. `backend/app/extract/llm.py` — "read: Gemini extracts candidate facts as structured JSON"
-3. `backend/app/extract/verify.py` — **linger here** — "check: the extracted sentence must appear
-   in the snapshot word for word, or the fact is dropped. The model can propose; only the
-   official page can dispose. Answering uses no AI, so it can't make up a date there."
-4. `backend/app/extract/pipeline.py` — "link: same scheme across sources merges, newer dates
-   replace older ones in a chain"
-5. `backend/app/main.py` — "answer: a database lookup. No AI in the answering path at all."
-**"Half the pipeline is AI, half is deliberately not. The boring, verifiable half is the product."**
+> This is KabTak. It's Hindi for "until when".
+>
+> You ask about a scholarship, and you get the last date that holds today, the earlier dates it replaced, and the line from the official page that says so.
+>
+> It tracks all 31 central schemes on the National Scholarship Portal, and checks them every day.
 
-## 3:50–4:10 — close
-**"The deadlines that matter most are buried in notices nobody puts together. KabTak is
-a working proof that you can automate the boring part without trusting the AI part. You do the hard
-part. We do the boring part."**
-End card: GitHub link + live link on screen.
+## 0:52 to 1:18: A simple question
+
+On screen: "is the central sector scholarship still open", then the official page on scholarships.gov.in
+
+> Let's ask if the Central Sector Scholarship is still open.
+>
+> We're recording this on the 31st of December, and it closes today.
+>
+> Below that is the exact line from the portal, and when we last checked it. Then the dates for institute and L2 verification.
+>
+> One click opens the official page. And there it is, the same line, with the same date.
+
+## 1:18 to 1:40: The date that kept moving
+
+On screen: "did the NMMSS date move again"
+
+> Now, the one that kept moving. Did the NMMSS date move again?
+>
+> It did. It's now open till the 31st of December.
+>
+> And here is every earlier date we hold a notice for. The 30th of September, the 31st of October, and the 15th of November. You can see how far each one moved, and each links to its own press release.
+
+## 1:40 to 2:10: Your own words
+
+On screen: "i'm in grade 11 and can't pay my fees", "csss form kab tak bhar sakte hain", Hindi, dark theme, "passport renewal last date"
+
+> You don't need to know a scheme's name. This student just says, I'm in grade 11, and can't pay my fees.
+>
+> KabTak finds NMMSS, and shows why. The notice says it's for meritorious students from economically weaker sections.
+>
+> Hinglish works too. And the page itself switches to Hindi, or to a dark theme.
+>
+> If we don't have something, like passport renewals, KabTak says so. It never guesses a date.
+
+## 2:10 to 3:08: Code walkthrough
+
+On screen: `ingest/nsp.py`, `extract/llm.py`, `extract/verify.py`, `extract/pipeline.py`, `main.py`
+
+> Now, the code. First, collect. Every day, the app downloads the official pages, and saves the text with a hash. So if a notice is edited, we keep both versions.
+>
+> Next, read. Gemini goes through each notice and suggests the scheme, the dates, and the exact sentence each date came from. The portal's own scheme list needs no AI, because its dates are already labelled.
+>
+> This is the most important file. Plain code checks every suggestion. The sentence has to be in the saved page. The date has to be in that sentence. And it has to be a real calendar date. If any check fails, the date is dropped.
+>
+> Then, link. Notices about the same scheme are grouped together, and newer dates replace older ones. That's where the date history comes from.
+>
+> And when someone asks a question, there's no AI at all. It's a search over dates we've already checked, so it can't make one up.
+
+## 3:08 to 3:22: Close
+
+On screen: Links and team
+
+> KabTak works today, for scholarships. State schemes, and gazette notices, come next.
+>
+> You do the hard part. We do the boring part. Try it, at kabtak.varmonke.com.

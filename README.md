@@ -4,6 +4,10 @@
 
 Built in 3 days for CodeSolstice 2026 (NSUT). Theme: Decode the Boring.
 
+<img src="final/shots/answer-nmmss.png" width="480" alt="KabTak's answer to: did the NMMSS date move again">
+
+Live at [kabtak.varmonke.com](https://kabtak.varmonke.com). [Watch the demo](final/kabtak-demo.mp4) (3 min 23 s, with a code walkthrough).
+
 ## Why we built it
 
 Government deadlines in India keep changing. Extension notices often don't mention the date

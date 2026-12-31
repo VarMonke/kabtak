@@ -34,7 +34,7 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 - People ask in English or in Hinglish typed in English letters ("csss form kab tak bhar sakte hain").
 - Answers can be sent on over WhatsApp. A shared message carries the date it was seen and a link back, because forwards outlive the dates in them.
 - Users are told to confirm on the official portal before acting. KabTak does not take applications.
-- Shown to judges as a live site, a recorded demo of about four minutes, and a slide deck with screenshots of the answer card.
+- Shown to judges as a live site, a recorded demo (`final/kabtak-demo.mp4`, 3 min 23 s), and a slide deck with screenshots of the answer card.
 
 ## Capabilities and Constraints
 
@@ -67,7 +67,7 @@ Portals show a date. KabTak shows whether that date still holds, and the chain o
 ## Evidence on Hand
 
 - Live site: kabtak.varmonke.com. Public repo: github.com/VarMonke/kabtak.
-- Screenshots of real answers: `final/shots/answer-csss.png`, `final/shots/answer-nmmss.png`, `final/shots/persona-grade11.png`. The answers are real, but they show the earlier design.
+- Screenshots of real answers: `final/shots/answer-csss.png`, `final/shots/answer-nmmss.png`, `final/shots/persona-grade11.png`. Taken from the live site on 31 December 2026.
 - Real replaced-date chain for NMMSS 2026-27 student applications: 30 September, then 31 October, then 15 November 2026, each from its own PIB release. On 31 December 2026 the NSP scheme list showed it open till 31 December.
 - Notes on every data source: `docs/recon.md`.
 

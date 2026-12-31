@@ -226,7 +226,7 @@ text(s, 6.95, 4.8, 5.58, 1.8, ["None of the three press releases says which last
 # 3. what we built
 s = slide("Ask a question, get the date and the proof",
           "Demo this live: type 'did the NMMSS date move again'.\n"
-          "The answer on the right is what the current code returned on 31 December 2026. Open, closed and days left are "
+          "The screenshot is from the live site on 31 December 2026. Open, closed and days left are "
           "worked out against today's date, so the live page will read differently later.\n"
           "If nothing matches, KabTak says it doesn't have that scheme and lists the ones it does.")
 points = [("The last date that holds today", "Open or closed, and how many days are left."),
@@ -237,23 +237,14 @@ for i, (head, body) in enumerate(points):
     y = 1.85 + i * 1.2
     dot(s, LEFT + 0.1, y + 0.16, 0.16)
     text(s, LEFT + 0.45, y, 4.7, 1.05, [[(head, {"bold": True, "size": 18})], [(body, {"size": 15, "color": MUTED})]], gap=3)
-X, W = 6.5, 6.03
-box(s, X, 1.75, W, 4.95)
-ix, iw = X + 0.35, W - 0.7
-text(s, ix, 2.0, iw, 0.3, "“Did the NMMSS date move again?”", 15, MUTED)
-dot(s, ix + 0.07, 2.66, 0.13, color=AMBER)
-text(s, ix + 0.25, 2.52, iw, 0.3, "Open, closes today", 15, AMBER, True)
-text(s, ix, 2.85, iw, 0.65, "31 December 2026", 34, TEXT, True)
-text(s, ix, 3.5, iw, 0.3, "National Means Cum Merit Scholarship", 15)
-text(s, ix, 4.05, iw, 0.3, "What the notice says", 14, TEXT, True)
-box(s, ix, 4.38, iw, 0.95)
-text(s, ix + 0.2, 4.5, iw - 0.4, 0.3, [[("Student Application Open till : ", {}), ("31-12-2026", {"color": RANI, "bold": True})]], 16)
-text(s, ix + 0.2, 4.9, iw - 0.4, 0.3, "✓ Matches the page. National Scholarship Portal", 13, MUTED)
-text(s, ix, 5.6, iw, 0.3, "Date changes", 14, TEXT, True)
-rule(s, ix + 0.08, 6.08, ix + 3 * 1.38 + 0.08, 6.08, LINE, 1.5)
-for i, day in enumerate(("30 Sep", "31 Oct", "15 Nov", "31 Dec")):
-    dot(s, ix + 0.08 + i * 1.38, 6.08, 0.14, i == 3, RANI if i == 3 else MUTED)
-    text(s, ix + i * 1.38, 6.23, 1.2, 0.3, day, 14, RANI if i == 3 else MUTED, i == 3)
+shot = s.shapes.add_picture(str(ROOT / "final/shots/answer-nmmss.png"), Inches(7.1), Inches(1.7), height=Inches(5.0))
+w, h = shot.image.size  # keep the answer itself: no top bar, search field or other dates
+shot.crop_left, shot.crop_right, shot.crop_top, shot.crop_bottom = 80 / w, 80 / w, 340 / h, 1 - 1690 / h
+shot.width = int(shot.height * (w - 160) / 1350)
+shot.line.color.theme_color, shot.line.width = LINE, Pt(1)
+shot.name = "Answer screenshot"
+shot._element.nvPicPr.cNvPr.set("descr", "KabTak's answer to 'did the NMMSS date move again': open, closes today, 31 December 2026, "
+                                "with the official line and the three earlier dates it replaced")
 
 # 4. the one rule
 s = slide("AI reads the notice, code decides what you see",

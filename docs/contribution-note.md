@@ -35,6 +35,8 @@ visual direction and rejected earlier versions. It did:
 suggests the scheme, dates and sentences. Our code checks each suggestion against the page text
 before saving it. Gemini isn't used when someone asks a question.
 
+**Kokoro**, an open text-to-speech model, speaks the narration in the demo video. It is not a team member's voice.
+
 **ChatGPT, Claude and Gemini chat** were used by team members for copy editing and brainstorming
 during the Round 1 pitch. They aren't part of the product.
 
