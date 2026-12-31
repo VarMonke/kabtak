@@ -5,13 +5,14 @@ only count next to each other, and a tie goes back to the user as a choice.
 """
 import re
 
-ROMAN = {r: n for n, r in enumerate("i ii iii iv v vi vii viii ix x xi xii".split(), 1)}
+CLASSES = {c: n for n, r in enumerate("i ii iii iv v vi vii viii ix x xi xii".split(), 1) for c in (r, str(n))}
 
 
 def tokens(text: str) -> list[str]:
     text = re.sub(r"['’]", "", text.lower())
     text = re.sub(r"\b(pre|post)matric", r"\1 matric", text)
     text = re.sub(r"\bdisab\w+", "disability", text)  # disabled, disabilities
+    text = re.sub(r"\bcine\b", "cinema", text)
     # drop plural endings, which also makes 'nmms' find NMMSS
     return [w.rstrip("s") if len(w.rstrip("s")) > 1 else w for w in re.findall(r"[a-z0-9]+", text)]
 
@@ -28,32 +29,41 @@ SHARED = set(tokens("""national central sector state government department board
     technical degree diploma course study studies education welfare merit meritorious based means cum special specially
     financial assistance support free coaching fellowship junior senior research talent formally selected
     pm prime minister ward worker mine children person personnel police armed force care beneficiaries
-    terror attack during energy assam kolkata st ug pg"""))
+    terror attack during energy assam kolkata schedule ut ug pg"""))
+
+# a job at the railways is not a scholarship from the railways
+JOBS = set(tokens("recruitment vacancy vacancies job bharti naukri"))
 
 # what people call a scheme when other schemes' names contain the same words
 NICKNAMES = {"csss": r"\bcentral sector (scheme of )?scholarship\b"}
 
 
-def score(query: list[str], names: list[list[str]]) -> int:
-    """How many of the query's words name this scheme; 0 unless they really point at it."""
+def score(query: list[str], names: list[list[str]]) -> tuple[int, int]:
+    """(distinctive words, all words) of the query that name this scheme; zeros unless they point at it."""
     known = {w for name in names for w in name}
     hits = {w for w in query if w in known and w not in FILLER and not w.isdigit()}
     pairs = {p for name in names for p in zip(name, name[1:])}
     phrase = any(a in hits and b in hits and (a, b) in pairs for a, b in zip(query, query[1:]))
-    return len(hits) if phrase or hits - SHARED else 0
+    return (len(hits - SHARED), len(hits)) if phrase or hits - SHARED else (0, 0)
 
 
 def match_schemes(q: str, names_by_key: dict[str, list[str]]) -> list[str]:
     """Keys of the best matching schemes: none, one, or several when the question fits them equally."""
     query = tokens(q)
+    if JOBS & set(query):
+        return []
     scores = {}
     for key, names in names_by_key.items():
-        s = score(query, [tokens(n) for n in [key, *names]])
-        if s and key in NICKNAMES and re.search(NICKNAMES[key], " ".join(query)):
-            s += 1
-        scores[key] = s
+        own, total = score(query, [tokens(n) for n in [key, *names]])
+        if total and key in NICKNAMES and re.search(NICKNAMES[key], " ".join(query)):
+            total += 1
+        scores[key] = (own, total)
+    return top(scores)
+
+
+def top(scores: dict) -> list[str]:
     best = max(scores.values(), default=0)
-    return sorted(k for k, s in scores.items() if s == best) if best else []
+    return sorted(k for k, s in scores.items() if s == best) if best not in (0, (0, 0)) else []
 
 
 # --- persona matching: "i'm in grade 11 and my parents can't pay my jee fees" ---
@@ -62,8 +72,8 @@ INCOME_CUES = ("cant pay", "cannot pay", "afford", "poor", "economically", "low 
                "no money", "financially")
 OCCUPATIONS = {  # what the user says -> what the notice says
     r"beedi|bidi": "beedi",
-    r"cinema|cine": "cinema",
-    r"(?<!of )mines?|miners?": "mine",
+    r"cinema|cine": "cine",
+    r"(?<!of )mines?|miners?": "(?:mine|iomc|lsdm)",  # the portal's short forms for ore and stone mines
     r"farmers?|farming": "farm",
     r"labou?rers?|labou?r": "labour",
 }
@@ -71,12 +81,11 @@ OCCUPATIONS = {  # what the user says -> what the notice says
 
 def class_numbers(text: str) -> set[int]:
     """'Class IX' -> {9}, 'Classes X to XII' -> {10, 11, 12}, 'grade 11' -> {11}"""
-    def num(s):
-        return int(s) if s.isdigit() else ROMAN.get(s, 0)
     out = set()
     for a, b in re.findall(r"\b(?:class|classes|grade|standard|std)\s+(\w+)(?:\s*(?:to|-|–)\s*(\w+))?", text.lower()):
-        if num(a):
-            out.update(range(num(a), max(num(a), num(b)) + 1))
+        first = CLASSES.get(a)
+        if first:
+            out.update(range(first, max(first, CLASSES.get(b, 0)) + 1))
     return out
 
 
@@ -96,16 +105,17 @@ def score_persona(cues: dict, phrases: list[str]) -> tuple[int, list[str]]:
     if cues["grades"] and classes and max(cues["grades"]) < min(classes):
         return 0, []  # too young for it, whatever else fits
     points, hits = 0, []
-    income = [p for p in phrases if re.search(r"economically|financially|weaker|income", p.lower())]
-    if cues["income"] and income:
-        points += 2
-        hits += income
-    for p in phrases:
-        if cues["grades"] & class_numbers(p):
-            points += 2
-            hits.append(p)
-        for occ in cues["occupations"]:
-            if re.search(rf"\b{occ}", p.lower()):
-                points += 3
-                hits.append(p)
+    patterns = [(2, r"economically|financially|weaker|income")] if cues["income"] else []
+    patterns += [(3, rf"\b{occ}") for occ in cues["occupations"]]
+    fits = [(worth, [p for p in phrases if re.search(pattern, p.lower())]) for worth, pattern in patterns]
+    fits.append((2, [p for p in phrases if cues["grades"] & class_numbers(p)]))
+    for worth, found in fits:
+        if found:  # once per cue: a scheme does not fit better because it repeats itself
+            points += worth
+            hits += found
     return points, list(dict.fromkeys(hits))
+
+
+def match_persona(cues: dict, phrases_by_key: dict[str, list[str]]) -> list[str]:
+    """Keys of the schemes that fit the situation best: none, one, or several."""
+    return top({k: score_persona(cues, phrases)[0] for k, phrases in phrases_by_key.items()})

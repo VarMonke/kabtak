@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 
 from .db import get_db, engine, Base
 from .models import Notice, Extraction, Deadline
-from .match import match_schemes, persona_cues, score_persona
+from .match import match_persona, match_schemes, persona_cues, score_persona
 
 Base.metadata.create_all(engine)
 
@@ -71,12 +71,28 @@ def deadline_dict(dl: Deadline, notice: Notice, extraction: Extraction) -> dict:
 def history_for(db: Session, scheme_key_str: str, kind: str) -> list[dict]:
     rows = (db.query(Deadline)
             .filter_by(scheme_key=scheme_key_str, kind=kind)
-            .order_by(Deadline.date_value.asc()).all())
+            .order_by(Deadline.date_value.asc(), Deadline.id.asc()).all())
     out = []
     for dl in rows:
         ext = db.get(Extraction, dl.extraction_id)
         notice = db.get(Notice, ext.notice_id) if ext else None
         out.append(deadline_dict(dl, notice, ext) if notice else {"date": dl.date_value.isoformat()})
+    return out
+
+
+def replaced_dates(history: list[dict], current: date) -> list[dict]:
+    """Earlier dates of the same round, latest first, each once with the notice that first gave it."""
+    by_date = {}
+    for h in history:
+        by_date.setdefault(h["date"], h)
+    by_date.pop(current.isoformat(), None)
+    out, newer = [], current
+    for h in reversed(by_date.values()):
+        day = date.fromisoformat(h["date"])
+        if abs(newer - day) > timedelta(days=180):  # last year's deadline, not an extension
+            break
+        out.append(h)
+        newer = day
     return out
 
 
@@ -120,34 +136,26 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
     keys = [r[0] for r in db.query(Deadline.scheme_key).filter(Deadline.scheme_key != "unknown").distinct()]
     # match against key + every extracted scheme name for that key —
     # acronym keys like 'csss' must still match 'central sector'
-    names_by_key = {}
-    for k in keys:
-        rows = (db.query(Extraction.scheme_name, Notice.title)
-                .join(Notice, Extraction.notice_id == Notice.id)
-                .join(Deadline, Deadline.extraction_id == Extraction.id)
-                .filter(Deadline.scheme_key == k).distinct().all())
-        names_by_key[k] = [text for row in rows for text in row if text]
-    matches = match_schemes(q, names_by_key)
-    if len(matches) > 1:
-        return {"answer": None, "reason": "several schemes match", "matches": matches}
+    names_by_key = {k: [] for k in keys}
+    for k, name in (db.query(Deadline.scheme_key, Extraction.scheme_name)
+                    .join(Extraction, Deadline.extraction_id == Extraction.id)
+                    .filter(Extraction.scheme_name.isnot(None)).distinct()):
+        if k in names_by_key:
+            names_by_key[k].append(name)
 
     cues = persona_cues(q)
     elig_map = eligibility_for(db)
-    if matches:
-        best = matches[0]
-        persona_hits = score_persona(cues, elig_map[best])[1] if best in elig_map else None
-    else:
-        # persona path: "i'm in grade 11, my parents can't pay" — match eligibility
-        points, best = max(((score_persona(cues, phrases)[0], k)
-                            for k, phrases in elig_map.items() if k in names_by_key), default=(0, None))
-        if not points:
-            known = sorted({(db.query(Extraction.scheme_name)
-                             .join(Deadline, Deadline.extraction_id == Extraction.id)
-                             .filter(Deadline.scheme_key == k).first() or [None])[0] or k
-                            for k in keys})
-            return {"answer": None, "reason": "no matching scheme in checked notices",
-                    "checked_schemes": len(keys), "known_schemes": known}
-        persona_hits = score_persona(cues, elig_map[best])[1]
+    # no scheme named: "i'm in grade 11, my parents can't pay" — match the situation instead
+    matches = match_schemes(q, names_by_key) or match_persona(
+        cues, {k: elig_map.get(k, []) + names for k, names in names_by_key.items()})
+    if not matches:
+        known = sorted({(names or [k])[0] for k, names in names_by_key.items()})
+        return {"answer": None, "reason": "no matching scheme in checked notices",
+                "checked_schemes": len(keys), "known_schemes": known}
+    if len(matches) > 1:
+        return {"answer": None, "reason": "several schemes match", "matches": matches}
+    best = matches[0]
+    persona_hits = score_persona(cues, elig_map.get(best, []))[1]
 
     current = (db.query(Deadline)
                .filter_by(scheme_key=best, is_current=True)
@@ -164,7 +172,7 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
     status = "open" if days_left >= 0 else "closed"
 
     history = history_for(db, best, primary.kind)
-    replaced = [h for h in history if not h["is_current"]]
+    replaced = replaced_dates(history, primary.date_value)
 
     return {
         "answer": {
@@ -180,7 +188,7 @@ def ask(q: str = Query(..., min_length=3), db: Session = Depends(get_db)):
             "last_checked": notice.last_checked_at.isoformat(),
             "replaced": [{"date": r["date"], "verbatim": r.get("verbatim"),
                           "source_url": r.get("source_url")}
-                         for r in reversed(replaced) if r["date"] != primary.date_value.isoformat()],
+                         for r in replaced],
             "matched_eligibility": persona_hits,
             "other_deadlines": [
                 {"kind": d.kind, "date": d.date_value.isoformat(),

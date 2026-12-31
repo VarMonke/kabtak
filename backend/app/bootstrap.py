@@ -14,7 +14,7 @@ from .db import SessionLocal, engine, Base
 from .extract.pipeline import process_all, link_supersession
 from .ingest.nsp import UA, fetch_nsp
 from .ingest.pib import fetch_release
-from .models import Notice, Source
+from .models import Extraction, Notice, Source
 
 IST = timedelta(hours=5, minutes=30)
 # the NMMSS extension chain, and the pre-matric one for beedi, cinema and mine workers
@@ -39,14 +39,21 @@ def refresh(db) -> None:
 
 def is_due(db, now: datetime) -> bool:
     """True until the scheme list has been read on this calendar day in India (now is UTC)."""
-    last = (db.query(func.max(Notice.last_checked_at)).join(Source, Notice.source_id == Source.id)
-            .filter(Source.key == "nsp_schemes").scalar())
+    listed = db.query(Notice).join(Source, Notice.source_id == Source.id).filter(Source.key == "nsp_schemes")
+    if listed.outerjoin(Extraction).filter(Extraction.id.is_(None)).first():
+        return True  # downloaded but not read: the last refresh was cut short
+    last = listed.with_entities(func.max(Notice.last_checked_at)).scalar()
     return last is None or (last + IST).date() < (now + IST).date()
 
 
 def bootstrap():
     # runs inside the web app, so it needs no cron on the server; expects a single uvicorn worker
     def work():
+        try:
+            with SessionLocal() as db:
+                link_supersession(db)  # finish what a restart may have cut short
+        except Exception as e:
+            print("[refresh] linking failed:", e)
         while True:
             try:
                 with SessionLocal() as db:

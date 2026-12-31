@@ -444,6 +444,8 @@ async function ask(moveFocus, fromHistory) {
     const r = await fetch('/api/ask?q=' + encodeURIComponent(query));
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const data = await r.json();
+    // the list may have loaded before these schemes were added
+    if (data.matches && !(Array.isArray(rows) && data.matches.every(k => rows.some(s => s.key === k)))) await loadSchemes();
     if (mine === turn) show(data.answer ? { answer: data.answer } : data.matches ? { several: data.matches } : { none: true });
   } catch (e) {
     if (mine === turn) show({ error: 'failed' });

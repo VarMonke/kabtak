@@ -1,9 +1,9 @@
 """Fetcher: scholarships.gov.in homepage announcements and scheme list.
 
 The NSP homepage carries per-scheme announcement paragraphs in a static HTML
-scroll section, and /All-Scholarships lists every scheme with its dates. Each entry is stored as its own notice — per-paragraph
-hashing means a deadline edit produces a NEW notice version while the old one
-survives, which is the temporal backbone of the whole product.
+scroll section, and /All-Scholarships lists every scheme with its dates. Each
+entry is stored as its own notice — per-entry hashing means a deadline edit
+produces a NEW notice version while the old one survives, which is the temporal backbone of the whole product.
 """
 import hashlib
 import re
@@ -48,11 +48,14 @@ def parse_schemes(html: str) -> list[str]:
     html = re.sub(r"<!--.*?-->", "", html, flags=re.S)
     out = []
     for card in re.split(r"(?=<h6>)", html)[1:]:
-        name, *lines = [re.sub(r"\s+", " ", _clean(t))
-                        for t in re.findall(r"<(?:h6|span)[^>]*>(.*?)</(?:h6|span)>", card, re.S)]
-        dated = [line for line in lines if CARD_DATE.search(line)]
-        if dated:
-            out.append("\n".join([name, *dated]))
+        name = re.match(r"<h6>(.*?)</h6>", card, re.S)
+        if not name:
+            continue  # one broken entry must not cost us the others
+        text = "\n".join(re.sub(r"\s+", " ", _clean(t))
+                         for t in [name.group(1), *re.findall(r"<span[^>]*>(.*?)</span>", card, re.S)])
+        dates = [p["verbatim"] for p in scheme_proposals(text)]  # only the labelled ones
+        if dates:
+            out.append("\n".join([text.split("\n")[0], *dates]))
     return out
 
 
@@ -71,8 +74,9 @@ def scheme_proposals(text: str) -> list[dict]:
     out = []
     for line in lines:
         kind = next((k for pat, k in CARD_KINDS if re.match(pat, line, re.I)), None)
-        if kind:
-            out.append({"kind": kind, "date_text": CARD_DATE.search(line).group(), "verbatim": line,
+        found = CARD_DATE.search(line)
+        if kind and found:
+            out.append({"kind": kind, "date_text": found.group(), "verbatim": line,
                         "scheme_name": name, "source": "portal"})
     return out
 

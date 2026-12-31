@@ -9,11 +9,15 @@ import httpx
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from backend.app import bootstrap
 from backend.app.bootstrap import is_due
 from backend.app.db import Base
 from backend.app.extract import pipeline
 from backend.app.ingest import nsp
 from backend.app.models import Deadline, Extraction, Notice, Source
+
+with mock.patch.object(bootstrap, "bootstrap"):  # importing the app must not start the crawler
+    from backend.app.main import ask
 
 
 def card(name, *dates):  # the markup of scholarships.gov.in/All-Scholarships
@@ -25,6 +29,7 @@ def card(name, *dates):  # the markup of scholarships.gov.in/All-Scholarships
 NMMSS = "National Means Cum Merit Scholarship (Merit Based Scheme)"
 SCHOOL = "PM YASASVI Central Sector Scheme Of Top Class Education In Schools For OBC, EBC And DNT Students (Merit Based Scheme)"
 COLLEGE = SCHOOL.replace("Schools", "College")
+CSSS = "PM-USP – Central Sector Scheme Of Scholarship For College And University Students (CSSS) (Merit Based Scheme)"
 BEEDI = "Financial Assistance For Education To The Wards Of Beedi/Cine/Iomc/Lsdm- Pre Matric (Welfare Based Scheme)"
 
 
@@ -42,9 +47,14 @@ class Refresh(unittest.TestCase):
             patch.start()
             self.addCleanup(patch.stop)
 
-    def read(self, *cards):
-        client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text="".join(cards))))
-        result = nsp.fetch_nsp(self.db, client, "nsp_schemes")
+    def fetch(self, key, html):
+        client = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=html)))
+        return nsp.fetch_nsp(self.db, client, key)
+
+    def read(self, *cards, home=()):
+        if home:
+            self.fetch("nsp_home", '<div id="table_scroll">' + "".join(f"<p>{p}</p>" for p in home) + "</div></div>")
+        result = self.fetch("nsp_schemes", "".join(cards))
         pipeline.process_all(self.db)
         pipeline.link_supersession(self.db)
         return result
@@ -114,6 +124,50 @@ class Refresh(unittest.TestCase):
         self.db.query(Notice).update({"last_checked_at": datetime(2026, 12, 31, 12)})
         self.assertFalse(is_due(self.db, datetime(2026, 12, 31, 18, 29)))  # 23:59 in India
         self.assertTrue(is_due(self.db, datetime(2026, 12, 31, 18, 31)))   # 00:01 the next day
+
+    def test_a_refresh_cut_short_is_still_due(self):
+        self.fetch("nsp_schemes", card(NMMSS, "Student Application  Open till : 31-12-2026"))
+        self.assertTrue(is_due(self.db, datetime.utcnow()))
+        pipeline.process_all(self.db)
+        self.assertFalse(is_due(self.db, datetime.utcnow()))
+        self.assertEqual(self.dates("nmmss"), ([], ["2026-12-31"]))  # hidden until it is linked
+        pipeline.link_supersession(self.db)
+        self.assertEqual(self.dates("nmmss"), (["2026-12-31"], []))
+
+    def test_homepage_text_never_overrules_the_list(self):
+        old = "The Central Sector Scheme Of Scholarship (CSSS) is open. Last date to submit applications by student is 31-12-2026."
+        self.read(card(CSSS, "Student Application  Open till : 15-01-2027"), home=[old])
+        self.read(card(CSSS, "Student Application  Open till : 15-01-2027"), home=[old.replace("open", "now open")])
+        self.assertEqual(self.dates("csss")[0], ["2027-01-15"])
+        # and the list can go back to a date that the homepage also mentions
+        self.read(card(CSSS, "Student Application  Open till : 31-12-2026"), home=[old.replace("open", "still open")])
+        self.assertEqual(self.dates("csss")[0], ["2026-12-31"])
+
+    def test_a_homepage_notice_joins_the_scheme_it_names(self):
+        name = SCHOOL.replace(" (Merit Based Scheme)", "")
+        self.read(card(SCHOOL, "Student Application  Open till : 31-12-2026"), card(COLLEGE, "Student Application Closed on : 11-12-2026"),
+                  home=[f"The {name} is now open. Last date to submit applications by student is 31-12-2026."])
+        self.assertEqual(self.db.query(Deadline.scheme_key).distinct().count(), 2)
+
+    def test_a_notice_keeps_its_own_acronym(self):
+        self.read(card(NMMSS, "Student Application  Open till : 31-12-2026"),
+                  home=["Renewal for the Central Sector Scheme Of Scholarship (CSSS) is open, last date 10-01-2027. NMMSS is closed."])
+        self.assertEqual(self.dates("nmmss"), (["2026-12-31"], []))
+
+    def test_one_broken_entry_does_not_cost_the_others(self):
+        page = card(NMMSS, "Student Application  Open till : 31-12-2026") + "<h6>broken<span>Student Application Open till : soon</span>"
+        self.assertEqual(self.read(page)["parsed"], 1)
+        entry, = nsp.parse_schemes(card(NMMSS, "Student Application  Open till : 31-12-2026") + "<span>Last updated: 01-01-2027</span>")
+        self.assertNotIn("updated", entry)
+
+    def test_an_answer_lists_each_replaced_date_once_and_only_this_year(self):
+        said = ["The scholarship (CSSS) scheme is open. Last date to submit applications by student is 31-12-2026."]
+        for line in ("Open till : 31-12-2026", "Closed on : 31-12-2026", "Open till : 15-01-2027"):
+            self.read(card(CSSS, f"Student Application  {line}"), home=said)
+        answer = ask(q="csss", db=self.db)["answer"]
+        self.assertEqual((answer["date"], [r["date"] for r in answer["replaced"]]), ("2027-01-15", ["2026-12-31"]))
+        self.read(card(CSSS, "Student Application  Open till : 31-10-2027"))
+        self.assertEqual(ask(q="csss", db=self.db)["answer"]["replaced"], [])
 
     def test_a_page_with_no_schemes_leaves_the_refresh_due(self):
         self.assertEqual(self.read("<h1>Under maintenance</h1>")["parsed"], 0)

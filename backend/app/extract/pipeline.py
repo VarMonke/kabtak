@@ -65,12 +65,12 @@ def same_scheme(text: str) -> str | None:
 
 def scheme_key(name: str | None, fallback_text: str) -> str:
     """Normalize a scheme name for linking. Acronyms win; else notice text cues."""
-    known = same_scheme(fallback_text)
-    if known:
-        return known
     ac = acronym_expansion(fallback_text)
     if ac:
         return ac[0]
+    known = same_scheme(fallback_text)
+    if known:
+        return known
     raw = (name or "").strip() or (display_name(fallback_text) or "unknown")
     raw = re.sub(r"\((merit|welfare) based scheme\)", "", raw.lower())  # the portal adds it, notices often don't
     key = re.sub(r"[^a-z0-9 ]", "", raw)
@@ -138,6 +138,7 @@ def process_notice(db: Session, notice: Notice) -> dict:
             kind=v["kind"],
             date_value=date.fromisoformat(v["date_value"]),
             raw_text=v["verbatim"],
+            is_current=False,  # link_supersession decides, so nobody sees a half-finished refresh
         ))
     db.commit()
     return {"notice": notice.id, "verified": len(verified), "dropped": dropped, "scheme": skey}
@@ -156,18 +157,22 @@ def process_all(db: Session) -> list[dict]:
     return results
 
 
-def rekey(db: Session) -> int:
-    """Move notices stored before a SAME_SCHEME rule existed over to its key."""
-    moved = 0
-    for ext in db.query(Extraction).all():
-        key = same_scheme(ext.notice.raw_text)
-        if key and key != ext.scheme_key:
+def rekey(db: Session) -> None:
+    """File notices under the scheme they are about, whatever name they were stored with."""
+    exts = db.query(Extraction).all()
+    listed = {normalize(re.sub(r"\((merit|welfare) based scheme\)", "", e.scheme_name, flags=re.I)): e.scheme_key
+              for e in exts if e.model == "portal"}
+    for ext in exts:
+        text = ext.notice.raw_text
+        if ext.model == "portal" or acronym_expansion(text):
+            continue
+        named = {key for name, key in listed.items() if name in normalize(text)}
+        key = same_scheme(text) or (named.pop() if len(named) == 1 else ext.scheme_key)
+        if key != ext.scheme_key:
             ext.scheme_key = key
             for dl in ext.deadlines:
                 dl.scheme_key = key
-            moved += 1
     db.flush()
-    return moved
 
 
 def link_supersession(db: Session) -> dict:
@@ -186,6 +191,10 @@ def link_supersession(db: Session) -> dict:
                     .order_by(func.coalesce(Notice.published_at, Notice.fetched_at).asc(),
                               Deadline.date_value.asc())
                     .all())
+            # the portal's scheme list is its current state, so its homepage text never overrules it
+            sources = {r.id: r.extraction.notice.source.key for r in rows}
+            if "nsp_schemes" in sources.values():
+                rows.sort(key=lambda r: sources[r.id] != "nsp_home")
             # dedupe: one canonical row per distinct date (latest-published wins),
             # chain only rows where the date actually changed
             canonical = {}

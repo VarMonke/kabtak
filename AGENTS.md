@@ -68,7 +68,8 @@ Product name: **KabTak** (कब तक?). Live stack: FastAPI+SQLite+vanilla JS
   (chain 9/30→10/31→11/15→12/31) and beedi pre matric (9/30→10/31). PIB PRIDs seeded: 2305633, 2317657, 2330936, 2307444.
 - `bootstrap.py` refreshes every source once per IST day from a thread inside the app. Portal schemes are never
   merged by similar name; add a `SAME_SCHEME` rule in `pipeline.py` when a press release names one differently.
-- Query matching: key + extraction scheme names + notice titles (acronyms alone don't match).
+- Query matching: key + extraction scheme names (acronyms alone don't match). No notice titles: their extra words
+  ("workers", "timelines") break ties the wrong way.
 - Matching rules are in `backend/app/match.py`: words many schemes share ("national", "matric") only count as a phrase,
   and a tie returns `matches` for the user to pick from.
 - Deliverables state: demo script docs/demo-video-script.md, contribution note skeleton
