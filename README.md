@@ -52,6 +52,8 @@ echo "GEMINI_API_KEY=..." > .env
 # open http://localhost:8377 (the first boot takes a while to fetch and read the notices)
 ```
 
+To use Postgres, add `DATABASE_URL=postgresql://...` to `.env`. Run the tests with `python -m unittest`.
+
 More detail: [DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md)
 
 ## Team
